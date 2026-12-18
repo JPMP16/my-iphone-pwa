@@ -1848,5 +1848,205 @@ const MGA_SALITA = [
     "simbolo": "💇",
     "larawan": "https://openmoji.org/data/color/svg/1F487.svg",
     "pinagmulan": "https://openmoji.org/library/emoji-1F487/"
+  },
+  {
+    "salita": "bagyo",
+    "bigkas": "ba-gyo",
+    "kategorya": "Panahon",
+    "kahulugan": "Isang malakas na hangin na may kasamang ulan.",
+    "halimbawa": "Nagtigil ang mga klase dahil sa bagyo.",
+    "simbolo": "🌀",
+    "larawan": "https://openmoji.org/data/color/svg/1F300.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F300/"
+  },
+  {
+    "salita": "niyebe",
+    "bigkas": "ni-ye-be",
+    "kategorya": "Panahon",
+    "kahulugan": "Puting yelo na bumabagsak mula sa langit.",
+    "halimbawa": "Niyebe ang bumabagsak sa bundok.",
+    "simbolo": "❄️",
+    "larawan": "https://openmoji.org/data/color/svg/2744.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-2744/"
+  },
+  {
+    "salita": "kidlat",
+    "bigkas": "ki-dlat",
+    "kategorya": "Panahon",
+    "kahulugan": "Maliwanag na liwanag na nagmumula sa ulap.",
+    "halimbawa": "Nakakita ako ng kidlat.",
+    "simbolo": "⚡",
+    "larawan": "https://openmoji.org/data/color/svg/26A1.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-26A1/"
+  },
+  {
+    "salita": "kulog",
+    "bigkas": "ku-log",
+    "kategorya": "Panahon",
+    "kahulugan": "Malakas na tunog na kasabay ng kidlat.",
+    "halimbawa": "Nakinig ako sa kulog.",
+    "simbolo": "🌩️",
+    "larawan": "https://openmoji.org/data/color/svg/1F329.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F329/"
+  },
+  {
+    "salita": "hamog",
+    "bigkas": "ha-mog",
+    "kategorya": "Panahon",
+    "kahulugan": "Maliliit na patak ng tubig sa halaman.",
+    "halimbawa": "May hamog sa mga dahon.",
+    "simbolo": "💧",
+    "larawan": "https://openmoji.org/data/color/svg/1F4A7.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4A7/"
+  },
+  {
+    "salita": "init",
+    "bigkas": "i-nit",
+    "kategorya": "Panahon",
+    "kahulugan": "Mainit na kondisyon ng hangin o panahon.",
+    "halimbawa": "Init ang hangin ngayong hapon.",
+    "simbolo": "🔥",
+    "larawan": "https://openmoji.org/data/color/svg/1F525.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F525/"
+  },
+  {
+    "salita": "lamig",
+    "bigkas": "la-mig",
+    "kategorya": "Panahon",
+    "kahulugan": "Malamig na kondisyon ng hangin o panahon.",
+    "halimbawa": "Lamig ang hangin sa bundok.",
+    "simbolo": "🥶",
+    "larawan": "https://openmoji.org/data/color/svg/1F976.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F976/"
+  },
+  {
+    "salita": "maaraw",
+    "bigkas": "ma-a-raw",
+    "kategorya": "Panahon",
+    "kahulugan": "May sikat ng araw at kaunting ulap.",
+    "halimbawa": "Maaraw ang araw ngayong umaga.",
+    "simbolo": "☀️",
+    "larawan": "https://openmoji.org/data/color/svg/2600.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-2600/"
+  },
+  {
+    "salita": "maulan",
+    "bigkas": "ma-u-lan",
+    "kategorya": "Panahon",
+    "kahulugan": "May malakas na ulan.",
+    "halimbawa": "Maulan ang panahon bukas.",
+    "simbolo": "🌧️",
+    "larawan": "https://openmoji.org/data/color/svg/1F327.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F327/"
+  },
+  {
+    "salita": "maalap",
+    "bigkas": "ma-a-lap",
+    "kategorya": "Panahon",
+    "kahulugan": "Maraming ulap sa langit.",
+    "halimbawa": "Maalap ang langit kanina.",
+    "simbolo": "☁️",
+    "larawan": "https://openmoji.org/data/color/svg/2601.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-2601/"
+  },
+  {
+    "salita": "sasakyan",
+    "bigkas": "sa-sak-yan",
+    "kategorya": "Transportasyon",
+    "kahulugan": "Isang bagay na ginagamit sa pagbibiyahe.",
+    "halimbawa": "Sasakyan ang bus.",
+    "simbolo": "🚗",
+    "larawan": "https://openmoji.org/data/color/svg/1F697.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F697/"
+  },
+  {
+    "salita": "bus",
+    "bigkas": "bus",
+    "kategorya": "Transportasyon",
+    "kahulugan": "Isang sasakyan na may maraming pasahero.",
+    "halimbawa": "Sumakay ako ng bus.",
+    "simbolo": "🚌",
+    "larawan": "https://openmoji.org/data/color/svg/1F68C.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F68C/"
+  },
+  {
+    "salita": "jeepney",
+    "bigkas": "jeep-ney",
+    "kategorya": "Transportasyon",
+    "kahulugan": "Isang sikat na sasakyan sa Pilipinas.",
+    "halimbawa": "Sumakay ako ng jeepney.",
+    "simbolo": "🚐",
+    "larawan": "https://openmoji.org/data/color/svg/1F690.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F690/"
+  },
+  {
+    "salita": "tren",
+    "bigkas": "tren",
+    "kategorya": "Transportasyon",
+    "kahulugan": "Isang sasakyan na dumadaan sa riles.",
+    "halimbawa": "Sumakay ako ng tren.",
+    "simbolo": "🚆",
+    "larawan": "https://openmoji.org/data/color/svg/1F686.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F686/"
+  },
+  {
+    "salita": "eroplano",
+    "bigkas": "e-ro-pla-no",
+    "kategorya": "Transportasyon",
+    "kahulugan": "Isang sasakyan na lumilipad sa himpapawid.",
+    "halimbawa": "Eroplano ang ginamit namin.",
+    "simbolo": "✈️",
+    "larawan": "https://openmoji.org/data/color/svg/2708.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-2708/"
+  },
+  {
+    "salita": "bisikleta",
+    "bigkas": "bi-sik-le-ta",
+    "kategorya": "Transportasyon",
+    "kahulugan": "Isang sasakyan na may dalawang gulong at pinapagalaw ng paa.",
+    "halimbawa": "Bisikleta ang ginamit ko.",
+    "simbolo": "🚲",
+    "larawan": "https://openmoji.org/data/color/svg/1F6B2.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F6B2/"
+  },
+  {
+    "salita": "motorsiklo",
+    "bigkas": "mo-tor-sik-lo",
+    "kategorya": "Transportasyon",
+    "kahulugan": "Isang sasakyan na may dalawang gulong at makina.",
+    "halimbawa": "Motorsiklo ang sumunod sa akin.",
+    "simbolo": "🏍️",
+    "larawan": "https://openmoji.org/data/color/svg/1F3CD.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3CD/"
+  },
+  {
+    "salita": "taksi",
+    "bigkas": "tak-si",
+    "kategorya": "Transportasyon",
+    "kahulugan": "Isang sasakyan na maaaring upahan.",
+    "halimbawa": "Tumawag ako ng taksi.",
+    "simbolo": "🚕",
+    "larawan": "https://openmoji.org/data/color/svg/1F695.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F695/"
+  },
+  {
+    "salita": "bangka",
+    "bigkas": "ban-ka",
+    "kategorya": "Transportasyon",
+    "kahulugan": "Isang sasakyan na dumadaan sa tubig.",
+    "halimbawa": "Bangka ang ginamit namin sa ilog.",
+    "simbolo": "⛵",
+    "larawan": "https://openmoji.org/data/color/svg/26F5.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-26F5/"
+  },
+  {
+    "salita": "traysikel",
+    "bigkas": "trays-i-kel",
+    "kategorya": "Transportasyon",
+    "kahulugan": "Isang sasakyan na may tatlong gulong at katabi.",
+    "halimbawa": "Sumakay ako ng traysikel.",
+    "simbolo": "🛺",
+    "larawan": "https://openmoji.org/data/color/svg/1F6FA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F6FA/"
   }
 ];

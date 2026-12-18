@@ -26,13 +26,14 @@
     <button id="tab-test" class="tab" type="button" aria-selected="false">Pagsusulit</button>
     <button id="tab-profiles" class="tab" type="button" aria-selected="false">Mga Tao</button>
     <button id="tab-dictionary" class="tab" type="button" aria-selected="false">Diksyunaryo</button>
+    <button id="tab-collection" class="tab" type="button" aria-selected="false">Koleksyon</button>
   </nav>
   <main>
     <div id="cards-view">
       <section class="impormasyon" aria-label="Impormasyon ng kard">
-        <p id="bilang" class="bilang" aria-live="polite">1 / 205</p>
-        <progress id="pag-unlad" max="205" value="1" aria-label="Pag-unlad"></progress>
-        <p id="nalalaman" class="nalalaman">Nalaman na: 0 / 205</p>
+        <p id="bilang" class="bilang" aria-live="polite">1 / 215</p>
+        <progress id="pag-unlad" max="215" value="1" aria-label="Pag-unlad"></progress>
+        <p id="nalalaman" class="nalalaman">Nalaman na: 0 / 215</p>
       </section>
       <div class="category-controls">
         <button id="card-category-button" type="button" aria-expanded="false" aria-controls="card-category-list">Piliin ang Kategorya</button>
@@ -122,6 +123,13 @@
       <button id="dictionary-back" type="button">Bumalik sa Kard</button>
       <p id="dictionary-status" class="status" role="status" aria-live="polite">Hanapin ang salita.</p>
       <div id="dictionary-results" class="dictionary-results"></div>
+    </section>
+    <section id="collection-view" class="collection-view" aria-label="Koleksyon ng Kard" hidden>
+      <h2>Koleksyon ng Kard</h2>
+      <p id="collection-profile" class="test-meta"></p>
+      <p class="label">Kulay ng Antas</p>
+      <div id="collection-legend" class="collection-legend" aria-label="Kulay ng antas"></div>
+      <div id="collection-list" class="collection-list"></div>
     </section>
     <p id="status" class="status" role="status" aria-live="polite"></p>
   </main>

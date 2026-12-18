@@ -59,6 +59,11 @@ const dictionarySearch = document.getElementById('dictionary-search');
 const dictionaryBack = document.getElementById('dictionary-back');
 const dictionaryStatus = document.getElementById('dictionary-status');
 const dictionaryResults = document.getElementById('dictionary-results');
+const collectionView = document.getElementById('collection-view');
+const tabCollection = document.getElementById('tab-collection');
+const collectionProfile = document.getElementById('collection-profile');
+const collectionLegend = document.getElementById('collection-legend');
+const collectionList = document.getElementById('collection-list');
 
 const kategories = [...new Set(MGA_SALITA.map(word => word.kategorya))];
 let profiles = [];
@@ -689,6 +694,9 @@ function switchProfile(id) {
   if (currentView === 'test') {
     pickTestWord();
   }
+  if (currentView === 'collection') {
+    renderCollection();
+  }
   renderProfileList();
   profileStatus.textContent = `Napili ang ${profile.pangalan}.`;
 }
@@ -720,8 +728,61 @@ function addProfile() {
   if (currentView === 'test') {
     pickTestWord();
   }
+  if (currentView === 'collection') {
+    renderCollection();
+  }
   renderProfileList();
   profileStatus.textContent = `Nagdagdag ng ${name}.`;
+}
+
+function getCardLevel(word) {
+  const record = antas[word.salita];
+  return record ? Math.min(8, Math.max(1, Number(record.antas) || 1)) : 1;
+}
+
+function renderCollectionLegend() {
+  collectionLegend.replaceChildren();
+  for (let level = 1; level <= 8; level += 1) {
+    const item = document.createElement('span');
+    item.className = `legend-item antas-${level}`;
+    item.textContent = `Antas ${level}`;
+    collectionLegend.appendChild(item);
+  }
+}
+
+function renderCollection() {
+  syncCurrentProfile();
+  saveProfiles();
+  const profile = getCurrentProfile();
+  collectionProfile.textContent = profile ? `Tao: ${profile.pangalan}` : '';
+  renderCollectionLegend();
+  collectionList.replaceChildren();
+  kategories.forEach(category => {
+    const categoryWords = MGA_SALITA.filter(word => word.kategorya === category);
+    const details = document.createElement('details');
+    details.className = 'collection-category';
+    details.open = category === kategories[0];
+    const summary = document.createElement('summary');
+    summary.textContent = `${category} (${categoryWords.length})`;
+    details.appendChild(summary);
+    const grid = document.createElement('div');
+    grid.className = 'collection-grid';
+    categoryWords.forEach(word => {
+      const level = getCardLevel(word);
+      const item = document.createElement('div');
+      item.className = `collection-card antas-${level}`;
+      const wordElement = document.createElement('span');
+      wordElement.textContent = capitalize(word.salita);
+      const levelElement = document.createElement('span');
+      levelElement.className = 'collection-level';
+      levelElement.textContent = `Antas: ${level}`;
+      item.appendChild(wordElement);
+      item.appendChild(levelElement);
+      grid.appendChild(item);
+    });
+    details.appendChild(grid);
+    collectionList.appendChild(details);
+  });
 }
 
 function switchView(view) {
@@ -730,18 +791,22 @@ function switchView(view) {
   const isTest = view === 'test';
   const isProfiles = view === 'profiles';
   const isDictionary = view === 'dictionary';
+  const isCollection = view === 'collection';
   cardsView.hidden = !isCards;
   testView.hidden = !isTest;
   profileView.hidden = !isProfiles;
   dictionaryView.hidden = !isDictionary;
+  collectionView.hidden = !isCollection;
   tabCards.classList.toggle('active', isCards);
   tabTest.classList.toggle('active', isTest);
   tabProfiles.classList.toggle('active', isProfiles);
   tabDictionary.classList.toggle('active', isDictionary);
+  tabCollection.classList.toggle('active', isCollection);
   tabCards.setAttribute('aria-selected', String(isCards));
   tabTest.setAttribute('aria-selected', String(isTest));
   tabProfiles.setAttribute('aria-selected', String(isProfiles));
   tabDictionary.setAttribute('aria-selected', String(isDictionary));
+  tabCollection.setAttribute('aria-selected', String(isCollection));
   if (isCards) {
     render();
   } else if (isTest) {
@@ -758,6 +823,9 @@ function switchView(view) {
       dictionaryResults.replaceChildren();
       dictionaryStatus.textContent = 'Hanapin ang salita.';
     }
+  } else if (isCollection) {
+    itigilPagsasalita();
+    renderCollection();
   }
 }
 
@@ -852,6 +920,7 @@ tabCards.addEventListener('click', () => switchView('cards'));
 tabTest.addEventListener('click', () => switchView('test'));
 tabProfiles.addEventListener('click', () => switchView('profiles'));
 tabDictionary.addEventListener('click', () => switchView('dictionary'));
+tabCollection.addEventListener('click', () => switchView('collection'));
 testCheck.addEventListener('click', checkTestAnswer);
 testNext.addEventListener('click', pickTestWord);
 testInput.addEventListener('keydown', event => {

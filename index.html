@@ -23,12 +23,12 @@
   </header>
   <main>
     <section class="impormasyon" aria-label="Impormasyon ng kard">
-      <p id="bilang" class="bilang" aria-live="polite">1 / 50</p>
-      <progress id="pag-unlad" max="50" value="1" aria-label="Pag-unlad"></progress>
-      <p id="nalalaman" class="nalalaman">Nalaman na: 0 / 50</p>
+      <p id="bilang" class="bilang" aria-live="polite">1 / 150</p>
+      <progress id="pag-unlad" max="150" value="1" aria-label="Pag-unlad"></progress>
+      <p id="nalalaman" class="nalalaman">Nalaman na: 0 / 150</p>
     </section>
     <section class="kard-saklaw" aria-label="Mga kard ng salita">
-      <article id="kard" class="kard" tabindex="0" role="button" aria-label="Ipakita ang kahulugan">
+      <article id="kard" class="kard" tabindex="0" role="group" aria-label="Kard ng salita">
         <div id="kard-loob" class="kard-loob">
           <div class="kard-mukha kard-harap" aria-hidden="false">
             <p id="kategorya" class="kategorya">Pagkain</p>
@@ -40,12 +40,24 @@
           </div>
           <div class="kard-mukha kard-likod" aria-hidden="true">
             <p id="kategorya-likod" class="kategorya">Pagkain</p>
-            <h2 id="salita" class="salita">Tinapay</h2>
+            <div class="salita-liner">
+              <h2 id="salita" class="salita">Tinapay</h2>
+              <button id="pakinggan" type="button" class="pakinggan">
+                <span aria-hidden="true">🔊</span>
+                <span>Pakinggan</span>
+              </button>
+            </div>
             <p id="bigkas" class="bigkas">ti-na-pay</p>
             <p class="label">Kahulugan</p>
             <p id="kahulugan" class="teksto"></p>
             <p class="label">Halimbawa</p>
-            <p id="halimbawa" class="teksto"></p>
+            <div class="halimbawa-liner">
+              <p id="halimbawa" class="teksto"></p>
+              <button id="pakinggan-halimbawa" type="button" class="pakinggan-halimbawa">
+                <span aria-hidden="true">🔊</span>
+                <span>Pakinggan ang Halimbawa</span>
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -56,7 +68,7 @@
       <button id="ipakita" type="button" class="pangunahin">Ipakita ang Kahulugan</button>
       <button id="nakaraan" type="button">Nakaraan</button>
       <button id="susunod" type="button">Susunod</button>
-      <button id="balalahin" type="button">Balahahin</button>
+      <button id="balasahin" type="button">Balasahin</button>
       <button id="alam" type="button" class="nalalaman-button">Alam Ko Na</button>
     </nav>
   </main>

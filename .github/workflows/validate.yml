@@ -1,0 +1,65 @@
+name: Validate PWA
+
+on:
+  push:
+    branches:
+      - "vibe/**"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check words.js
+          node --check sw.js
+      - name: Validate PWA files
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          required = [
+              'index.html', 'style.css', 'app.js', 'words.js', 'manifest.json',
+              'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png'
+          ]
+          for name in required:
+              assert Path(name).is_file(), name
+
+          text = Path('words.js').read_text(encoding='utf-8')
+          prefix = 'const MGA_SALITA = '
+          assert text.startswith(prefix) and text.rstrip().endswith(';')
+          words = json.loads(text[len(prefix):].rstrip()[:-1])
+          assert len(words) == 50
+          fields = {'salita', 'bigkas', 'kategorya', 'kahulugan', 'halimbawa', 'simbolo', 'larawan', 'pinagmulan'}
+          assert all(fields <= set(word) for word in words)
+          assert len({word['salita'] for word in words}) == 50
+
+          manifest = json.loads(Path('manifest.json').read_text(encoding='utf-8'))
+          assert manifest['display'] == 'standalone'
+          assert manifest['lang'] == 'tl'
+          for icon in manifest['icons']:
+              assert Path(icon['src']).is_file(), icon['src']
+
+          html = Path('index.html').read_text(encoding='utf-8')
+          for label in ['Ipakita ang Kahulugan', 'Susunod', 'Nakaraan', 'Balahahin', 'Alam Ko Na']:
+              assert label in html, label
+
+          print('PWA validation passed')
+          PY

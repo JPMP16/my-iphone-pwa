@@ -4,6 +4,16 @@ const KEY_PROFILES = 'tagalog-kard-profiles-v1';
 const KEY_CURRENT_PROFILE = 'tagalog-kard-current-profile-v1';
 const KEY_DICTIONARY_CACHE = 'tagalog-kard-dictionary-cache-v1';
 const INTERVALS = [1, 1, 1, 2, 4, 7, 14, 28];
+const KOLEKSYON_ANTAS = [
+  { simbolo: '⚪', klase: 'antas-1' },
+  { simbolo: '🔵', klase: 'antas-2' },
+  { simbolo: '🟢', klase: 'antas-3' },
+  { simbolo: '🟡', klase: 'antas-4' },
+  { simbolo: '🟠', klase: 'antas-5' },
+  { simbolo: '🔴', klase: 'antas-6' },
+  { simbolo: '🟣', klase: 'antas-7' },
+  { simbolo: '🌸', klase: 'antas-8' }
+];
 const kardElement = document.getElementById('kard');
 const kardLoob = document.getElementById('kard-loob');
 const harap = document.querySelector('.kard-harap');
@@ -808,14 +818,19 @@ function getCardLevel(word) {
   return record ? Math.min(8, Math.max(1, Number(record.antas) || 1)) : 1;
 }
 
+function getCollectionLevel(word) {
+  return getCardLevel(word) - 1;
+}
+
 function renderCollectionLegend() {
   collectionLegend.replaceChildren();
-  for (let level = 1; level <= 8; level += 1) {
+  KOLEKSYON_ANTAS.forEach((level, index) => {
     const item = document.createElement('span');
-    item.className = `legend-item antas-${level}`;
-    item.textContent = `Antas ${level}`;
+    item.className = `legend-item ${level.klase}`;
+    item.textContent = `${level.simbolo} Antas ${index}`;
+    item.setAttribute('aria-label', `Antas ${index}`);
     collectionLegend.appendChild(item);
-  }
+  });
 }
 
 function renderCollection() {
@@ -833,27 +848,30 @@ function renderCollection() {
     const summary = document.createElement('summary');
     const summaryTitle = document.createElement('span');
     summaryTitle.textContent = `${category} (${categoryWords.length})`;
-    const levelCounts = Array(9).fill(0);
+    const levelCounts = Array(KOLEKSYON_ANTAS.length).fill(0);
     categoryWords.forEach(word => {
-      levelCounts[getCardLevel(word)] += 1;
+      levelCounts[getCollectionLevel(word)] += 1;
     });
     const tracker = document.createElement('span');
     tracker.className = 'collection-level-tracker';
-    tracker.textContent = levelCounts.slice(1).map((count, index) => `Antas ${index + 1}: ${count}`).join(' · ');
+    tracker.textContent = KOLEKSYON_ANTAS.map((level, index) => `${level.simbolo} ${levelCounts[index]}`).join(' · ');
+    tracker.setAttribute('aria-label', KOLEKSYON_ANTAS.map((level, index) => `Antas ${index}: ${levelCounts[index]}`).join(', '));
     summary.appendChild(summaryTitle);
     summary.appendChild(tracker);
     details.appendChild(summary);
     const grid = document.createElement('div');
     grid.className = 'collection-grid';
     categoryWords.forEach(word => {
-      const level = getCardLevel(word);
+      const level = getCollectionLevel(word);
+      const levelInfo = KOLEKSYON_ANTAS[level];
       const item = document.createElement('div');
-      item.className = `collection-card antas-${level}`;
+      item.className = `collection-card ${levelInfo.klase}`;
       const wordElement = document.createElement('span');
       wordElement.textContent = capitalize(word.salita);
       const levelElement = document.createElement('span');
       levelElement.className = 'collection-level';
-      levelElement.textContent = `Antas: ${level}`;
+      levelElement.textContent = `${levelInfo.simbolo} Antas: ${level}`;
+      levelElement.setAttribute('aria-label', `Antas ${level}`);
       item.appendChild(wordElement);
       item.appendChild(levelElement);
       grid.appendChild(item);

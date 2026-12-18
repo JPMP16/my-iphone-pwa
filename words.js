@@ -2048,5 +2048,105 @@ const MGA_SALITA = [
     "simbolo": "🛺",
     "larawan": "https://openmoji.org/data/color/svg/1F6FA.svg",
     "pinagmulan": "https://openmoji.org/library/emoji-1F6FA/"
+  },
+  {
+    "salita": "puti",
+    "bigkas": "pu-ti",
+    "kategorya": "Kulay",
+    "kahulugan": "Kulay ng niyebe o bulutong.",
+    "halimbawa": "Puti ang damit ko.",
+    "simbolo": "⚪",
+    "larawan": "https://openmoji.org/data/color/svg/26AA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-26AA/"
+  },
+  {
+    "salita": "kayumanggi",
+    "bigkas": "ka-yu-mang-gi",
+    "kategorya": "Kulay",
+    "kahulugan": "Kulay ng tsokolate o lupa.",
+    "halimbawa": "Kayumanggi ang kulay ng tsokolate.",
+    "simbolo": "🟤",
+    "larawan": "https://openmoji.org/data/color/svg/1F7E4.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F7E4/"
+  },
+  {
+    "salita": "lila",
+    "bigkas": "li-la",
+    "kategorya": "Kulay",
+    "kahulugan": "Kulay na pinaghalong pula at asul.",
+    "halimbawa": "Lila ang bulaklak.",
+    "simbolo": "🟣",
+    "larawan": "https://openmoji.org/data/color/svg/1F7E3.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F7E3/"
+  },
+  {
+    "salita": "rosas",
+    "bigkas": "ro-sas",
+    "kategorya": "Kulay",
+    "kahulugan": "Kulay na katulad ng bulaklak na rosas.",
+    "halimbawa": "Rosas ang damit ko.",
+    "simbolo": "🌸",
+    "larawan": "https://openmoji.org/data/color/svg/1F338.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F338/"
+  },
+  {
+    "salita": "kahel",
+    "bigkas": "ka-hel",
+    "kategorya": "Kulay",
+    "kahulugan": "Kulay ng prutas na kahel.",
+    "halimbawa": "Kahel ang kulay ng prutas.",
+    "simbolo": "🟠",
+    "larawan": "https://openmoji.org/data/color/svg/1F7E0.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F7E0/"
+  },
+  {
+    "salita": "walis",
+    "bigkas": "wa-lis",
+    "kategorya": "Trabaho",
+    "kahulugan": "Kagamitan na ginagamit sa pagwawalis.",
+    "halimbawa": "Walis ang ginamit ko sa paglinis.",
+    "simbolo": "🧹",
+    "larawan": "https://openmoji.org/data/color/svg/1F9F9.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9F9/"
+  },
+  {
+    "salita": "lubid",
+    "bigkas": "lu-bid",
+    "kategorya": "Trabaho",
+    "kahulugan": "Mahaba at matibay na hibla na ginagamit sa pagbubuklod.",
+    "halimbawa": "Lubid ang ginamit sa pagbubuklod.",
+    "simbolo": "🪢",
+    "larawan": "https://openmoji.org/data/color/svg/1FAA2.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1FAA2/"
+  },
+  {
+    "salita": "karton",
+    "bigkas": "kar-ton",
+    "kategorya": "Trabaho",
+    "kahulugan": "Matigas na papel na ginagamit sa pag-iimpake.",
+    "halimbawa": "Karton ang ginamit sa kahon.",
+    "simbolo": "📦",
+    "larawan": "https://openmoji.org/data/color/svg/1F4E6.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4E6/"
+  },
+  {
+    "salita": "pluma",
+    "bigkas": "plu-ma",
+    "kategorya": "Trabaho",
+    "kahulugan": "Kagamitan na ginagamit sa pagsusulat.",
+    "halimbawa": "Pluma ang ginamit ko.",
+    "simbolo": "🖊️",
+    "larawan": "https://openmoji.org/data/color/svg/1F58A.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F58A/"
+  },
+  {
+    "salita": "lakaran",
+    "bigkas": "la-kar-an",
+    "kategorya": "Trabaho",
+    "kahulugan": "Isang aklat na ginagamit sa pagsusulat at pagtatala.",
+    "halimbawa": "Lakaran ang ginamit sa klase.",
+    "simbolo": "📓",
+    "larawan": "https://openmoji.org/data/color/svg/1F4D3.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4D3/"
   }
 ];

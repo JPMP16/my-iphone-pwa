@@ -46,13 +46,15 @@ jobs:
           prefix = 'const MGA_SALITA = '
           assert text.startswith(prefix) and text.rstrip().endswith(';')
           words = json.loads(text[len(prefix):].rstrip()[:-1])
-          assert len(words) == 205
+          assert len(words) == 215
           fields = {'salita', 'bigkas', 'kategorya', 'kahulugan', 'halimbawa', 'simbolo', 'larawan', 'pinagmulan'}
           assert all(fields <= set(word) for word in words)
-          assert len({word['salita'] for word in words}) == 205
+          assert len({word['salita'] for word in words}) == 215
           assert sum(word['kategorya'] == 'Pandiwa' for word in words) == 35
           assert sum(word['kategorya'] == 'Panahon' for word in words) == 10
           assert sum(word['kategorya'] == 'Transportasyon' for word in words) == 10
+          assert sum(word['kategorya'] == 'Kulay' for word in words) == 10
+          assert sum(word['kategorya'] == 'Trabaho' for word in words) == 10
 
           manifest = json.loads(Path('manifest.json').read_text(encoding='utf-8'))
           assert manifest['display'] == 'standalone'
@@ -61,7 +63,7 @@ jobs:
               assert Path(icon['src']).is_file(), icon['src']
 
           html = Path('index.html').read_text(encoding='utf-8')
-          for label in ['Ipakita ang Kahulugan', 'Susunod', 'Nakaraan', 'Balasahin', 'Alam Ko Na', 'Pakinggan', 'Pakinggan ang Halimbawa', 'Mga Kard', 'Pagsusulit', 'Suriin', 'I-type ang salita', 'Sagot', 'Piliin ang Kategorya', 'Mga Tao', 'Pangalan', 'Magdagdag ng Tao', 'I-type ang pangalan', 'Diksyunaryo', 'Hanapin ang salita', 'Hanapin', 'Bumalik sa Kard']:
+          for label in ['Ipakita ang Kahulugan', 'Susunod', 'Nakaraan', 'Balasahin', 'Alam Ko Na', 'Pakinggan', 'Pakinggan ang Halimbawa', 'Mga Kard', 'Pagsusulit', 'Suriin', 'I-type ang salita', 'Sagot', 'Piliin ang Kategorya', 'Mga Tao', 'Pangalan', 'Magdagdag ng Tao', 'I-type ang pangalan', 'Diksyunaryo', 'Hanapin ang salita', 'Hanapin', 'Bumalik sa Kard', 'Koleksyon', 'Kulay ng Antas']:
               assert label in html, label
 
           print('PWA validation passed')

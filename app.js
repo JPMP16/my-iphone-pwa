@@ -2,6 +2,7 @@ const KEY_NALALAMAN = 'tagalog-kard-nalaman-v1';
 const KEY_ANTIAS = 'tagalog-kard-antias-v1';
 const KEY_PROFILES = 'tagalog-kard-profiles-v1';
 const KEY_CURRENT_PROFILE = 'tagalog-kard-current-profile-v1';
+const KEY_DICTIONARY_CACHE = 'tagalog-kard-dictionary-cache-v1';
 const INTERVALS = [1, 1, 1, 2, 4, 7, 14, 28];
 const kardElement = document.getElementById('kard');
 const kardLoob = document.getElementById('kard-loob');
@@ -82,6 +83,38 @@ let touchStart = null;
 let suppressClick = false;
 let speechId = 0;
 let warnedNoTagalogVoice = false;
+let dictionarySearchId = 0;
+let dictionaryCache = loadDictionaryCache();
+
+function loadDictionaryCache() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY_DICTIONARY_CACHE) || '{}');
+    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveDictionaryCache() {
+  try {
+    const queries = Object.keys(dictionaryCache);
+    if (queries.length > 100) {
+      queries.slice(0, queries.length - 100).forEach(query => delete dictionaryCache[query]);
+    }
+    localStorage.setItem(KEY_DICTIONARY_CACHE, JSON.stringify(dictionaryCache));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function cacheDictionaryResults(query, results) {
+  if (!results.length) {
+    return;
+  }
+  dictionaryCache[query] = results.slice(0, 20);
+  saveDictionaryCache();
+}
 
 function loadLearned() {
   try {
@@ -266,10 +299,6 @@ function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function tagalogComUrl(word) {
-  return `https://www.tagalog.com/monolingual-dictionary/${encodeURIComponent(word)}`;
-}
-
 function renderClickableText(element, text) {
   element.replaceChildren();
   text.split(/(\s+)/).forEach(part => {
@@ -300,29 +329,59 @@ function openDictionary(word) {
   switchView('dictionary');
 }
 
-function performDictionarySearch() {
+async function performDictionarySearch() {
   const query = dictionaryInput.value.trim().toLowerCase();
+  const searchId = ++dictionarySearchId;
   if (!query) {
     dictionaryResults.replaceChildren();
     dictionaryStatus.textContent = 'I-type ang salita.';
     return;
   }
-  const exact = MGA_SALITA.filter(word => word.salita === query);
-  const results = exact.length ? exact : MGA_SALITA.filter(word => word.salita.includes(query));
-  renderDictionaryResults(results, query);
+  const exact = MGA_SALITA.filter(word => word.salita.toLowerCase() === query);
+  const localResults = exact.length ? exact : MGA_SALITA.filter(word => word.salita.toLowerCase().includes(query));
+  if (localResults.length) {
+    renderDictionaryResults(localResults, query);
+    return;
+  }
+  const cachedResults = Array.isArray(dictionaryCache[query]) ? dictionaryCache[query] : [];
+  if (cachedResults.length) {
+    renderDictionaryResults(cachedResults, query);
+    dictionaryStatus.textContent = `${cachedResults.length} naka-imbak na resulta.`;
+  } else {
+    dictionaryResults.replaceChildren();
+    dictionaryStatus.textContent = 'Hanap sa diksyunaryo...';
+  }
+  try {
+    const response = await fetch(`api/dictionary?query=${encodeURIComponent(query)}`, {
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) {
+      throw new Error('Hindi ma-access ang diksyunaryo.');
+    }
+    const data = await response.json();
+    const onlineResults = Array.isArray(data.entries) ? data.entries : [];
+    if (searchId !== dictionarySearchId) {
+      return;
+    }
+    if (onlineResults.length) {
+      cacheDictionaryResults(query, onlineResults);
+      renderDictionaryResults(onlineResults, query);
+    } else if (!cachedResults.length) {
+      renderDictionaryResults([], query);
+    }
+  } catch {
+    if (searchId !== dictionarySearchId || cachedResults.length) {
+      return;
+    }
+    dictionaryResults.replaceChildren();
+    dictionaryStatus.textContent = 'Hindi makakonekta sa diksyunaryo. Subukang muli sa ibang oras.';
+  }
 }
 
 function renderDictionaryResults(results, query) {
   dictionaryResults.replaceChildren();
   if (!results.length) {
-    dictionaryStatus.textContent = `Walang nahanap na “${query}” sa lokal na diksyunaryo.`;
-    const link = document.createElement('a');
-    link.className = 'dictionary-external';
-    link.href = tagalogComUrl(query);
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = 'Hanapin sa tagalog.com';
-    dictionaryResults.appendChild(link);
+    dictionaryStatus.textContent = `Walang nahanap na “${query}”. Subukang maghanap ng ibang spelling.`;
     return;
   }
   dictionaryStatus.textContent = `${results.length} nahanap na salita.`;
@@ -331,34 +390,43 @@ function renderDictionaryResults(results, query) {
     card.className = 'dictionary-card';
     const heading = document.createElement('h3');
     heading.textContent = capitalize(word.salita);
-    const meta = document.createElement('p');
-    meta.className = 'test-meta';
-    meta.textContent = `${word.kategorya} · ${word.bigkas}`;
-    const definitionLabel = document.createElement('p');
-    definitionLabel.className = 'label';
-    definitionLabel.textContent = 'Kahulugan';
-    const definition = document.createElement('p');
-    definition.className = 'teksto';
-    definition.textContent = word.kahulugan;
-    const exampleLabel = document.createElement('p');
-    exampleLabel.className = 'label';
-    exampleLabel.textContent = 'Halimbawa';
-    const example = document.createElement('p');
-    example.className = 'teksto';
-    example.textContent = word.halimbawa;
-    const link = document.createElement('a');
-    link.className = 'dictionary-external';
-    link.href = tagalogComUrl(word.salita);
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = 'Tingnan sa tagalog.com';
     card.appendChild(heading);
-    card.appendChild(meta);
-    card.appendChild(definitionLabel);
-    card.appendChild(definition);
-    card.appendChild(exampleLabel);
-    card.appendChild(example);
-    card.appendChild(link);
+    const metaParts = [word.kategorya, word.bigkas].filter(Boolean);
+    if (metaParts.length) {
+      const meta = document.createElement('p');
+      meta.className = 'test-meta';
+      meta.textContent = metaParts.join(' · ');
+      card.appendChild(meta);
+    }
+    if (word.kahulugan) {
+      const definitionLabel = document.createElement('p');
+      definitionLabel.className = 'label';
+      definitionLabel.textContent = 'Kahulugan';
+      const definition = document.createElement('p');
+      definition.className = 'teksto';
+      definition.textContent = word.kahulugan;
+      card.appendChild(definitionLabel);
+      card.appendChild(definition);
+    }
+    if (word.halimbawa) {
+      const exampleLabel = document.createElement('p');
+      exampleLabel.className = 'label';
+      exampleLabel.textContent = 'Halimbawa';
+      const example = document.createElement('p');
+      example.className = 'teksto';
+      example.textContent = word.halimbawa;
+      card.appendChild(exampleLabel);
+      card.appendChild(example);
+    }
+    if (word.dictionarySource) {
+      const link = document.createElement('a');
+      link.className = 'dictionary-external';
+      link.href = word.dictionarySource;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Pinagmulan: Diksiyonaryo.ph';
+      card.appendChild(link);
+    }
     dictionaryResults.appendChild(card);
   });
 }
@@ -477,13 +545,13 @@ function shuffleArray(items) {
   }
 }
 
-function loadCategory(newIndex, shouldShuffle = false, startAtEnd = false) {
+function loadCategory(newIndex, shouldShuffle = false, startAtEnd = false, randomStart = false) {
   categoryIndex = (newIndex + kategories.length) % kategories.length;
   lista = MGA_SALITA.filter(word => word.kategorya === kategories[categoryIndex]);
   if (shouldShuffle) {
     shuffleArray(lista);
   }
-  indeks = startAtEnd ? lista.length - 1 : 0;
+  indeks = randomStart ? Math.floor(Math.random() * lista.length) : startAtEnd ? lista.length - 1 : 0;
   nakabaliktad = false;
   cardCategoryButton.textContent = `Kategorya: ${kategories[categoryIndex]}`;
   cardCategoryList.hidden = true;
@@ -761,9 +829,19 @@ function renderCollection() {
     const categoryWords = MGA_SALITA.filter(word => word.kategorya === category);
     const details = document.createElement('details');
     details.className = 'collection-category';
-    details.open = category === kategories[0];
+    details.open = false;
     const summary = document.createElement('summary');
-    summary.textContent = `${category} (${categoryWords.length})`;
+    const summaryTitle = document.createElement('span');
+    summaryTitle.textContent = `${category} (${categoryWords.length})`;
+    const levelCounts = Array(9).fill(0);
+    categoryWords.forEach(word => {
+      levelCounts[getCardLevel(word)] += 1;
+    });
+    const tracker = document.createElement('span');
+    tracker.className = 'collection-level-tracker';
+    tracker.textContent = levelCounts.slice(1).map((count, index) => `Antas ${index + 1}: ${count}`).join(' · ');
+    summary.appendChild(summaryTitle);
+    summary.appendChild(tracker);
     details.appendChild(summary);
     const grid = document.createElement('div');
     grid.className = 'collection-grid';
@@ -957,4 +1035,4 @@ buildCategoryOptions(cardCategoryList, false, selectCardCategory);
 buildCategoryOptions(testCategoryList, true, selectTestCategory);
 testCategoryButton.textContent = 'Lahat ng Kategorya';
 initializeProfiles();
-loadCategory(0, false);
+loadCategory(Math.floor(Math.random() * kategories.length), false, false, true);

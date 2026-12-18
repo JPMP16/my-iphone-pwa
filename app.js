@@ -1,5 +1,7 @@
 const KEY_NALALAMAN = 'tagalog-kard-nalaman-v1';
 const KEY_ANTIAS = 'tagalog-kard-antias-v1';
+const KEY_PROFILES = 'tagalog-kard-profiles-v1';
+const KEY_CURRENT_PROFILE = 'tagalog-kard-current-profile-v1';
 const INTERVALS = [1, 1, 1, 2, 4, 7, 14, 28];
 const kardElement = document.getElementById('kard');
 const kardLoob = document.getElementById('kard-loob');
@@ -27,8 +29,14 @@ const pakingganButton = document.getElementById('pakinggan');
 const pakingganHalimbawaButton = document.getElementById('pakinggan-halimbawa');
 const cardsView = document.getElementById('cards-view');
 const testView = document.getElementById('test-view');
+const profileView = document.getElementById('profile-view');
 const tabCards = document.getElementById('tab-cards');
 const tabTest = document.getElementById('tab-test');
+const tabProfiles = document.getElementById('tab-profiles');
+const cardCategoryButton = document.getElementById('card-category-button');
+const cardCategoryList = document.getElementById('card-category-list');
+const testCategoryButton = document.getElementById('test-category-button');
+const testCategoryList = document.getElementById('test-category-list');
 const testImageWrap = document.getElementById('test-image-wrap');
 const testSimbolo = document.getElementById('test-simbolo');
 const testLarawan = document.getElementById('test-larawan');
@@ -38,20 +46,30 @@ const testInput = document.getElementById('test-input');
 const testCheck = document.getElementById('test-check');
 const testFeedback = document.getElementById('test-feedback');
 const testNext = document.getElementById('test-next');
+const profileList = document.getElementById('profile-list');
+const currentProfile = document.getElementById('current-profile');
+const profileStats = document.getElementById('profile-stats');
+const profileNameInput = document.getElementById('profile-name-input');
+const profileAdd = document.getElementById('profile-add');
+const profileStatus = document.getElementById('profile-status');
 
 const kategories = [...new Set(MGA_SALITA.map(word => word.kategorya))];
+let profiles = [];
+let currentProfileId = null;
+let nalalaman = new Set();
+let antas = {};
 let lista = [];
 let categoryIndex = 0;
 let indeks = 0;
 let nakabaliktad = false;
-let nalalaman = loadLearned();
-let antas = loadAntas();
 let currentView = 'cards';
+let testCategory = 'Lahat';
 let testWord = null;
 let testAnswered = false;
 let touchStart = null;
 let suppressClick = false;
 let speechId = 0;
+let warnedNoTagalogVoice = false;
 
 function loadLearned() {
   try {
@@ -60,19 +78,6 @@ function loadLearned() {
   } catch {
     return new Set();
   }
-}
-
-function saveLearned() {
-  try {
-    localStorage.setItem(KEY_NALALAMAN, JSON.stringify([...nalalaman]));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function defaultRecord() {
-  return { antas: 1, hulingAraw: null, araw: null, bilang: 0 };
 }
 
 function loadAntas() {
@@ -84,13 +89,102 @@ function loadAntas() {
   }
 }
 
-function saveAntas() {
+function generateProfileId() {
+  if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+    return window.crypto.randomUUID();
+  }
+  return `profile-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function normalizeProfile(profile) {
+  return {
+    id: String(profile.id),
+    pangalan: String(profile.pangalan),
+    nalalaman: Array.isArray(profile.nalalaman) ? profile.nalalaman : [],
+    antas: profile.antas && typeof profile.antas === 'object' && !Array.isArray(profile.antas) ? profile.antas : {}
+  };
+}
+
+function loadProfiles() {
+  let saved = [];
   try {
-    localStorage.setItem(KEY_ANTIAS, JSON.stringify(antas));
+    const parsed = JSON.parse(localStorage.getItem(KEY_PROFILES) || '[]');
+    if (Array.isArray(parsed)) {
+      saved = parsed.filter(profile => profile && profile.id && profile.pangalan).map(normalizeProfile);
+    }
+  } catch {
+    saved = [];
+  }
+  if (!saved.length) {
+    const legacyLearned = loadLearned();
+    const legacyAntas = loadAntas();
+    saved = [{
+      id: generateProfileId(),
+      pangalan: 'Una',
+      nalalaman: [...legacyLearned],
+      antas: legacyAntas
+    }];
+    try {
+      localStorage.removeItem(KEY_NALALAMAN);
+      localStorage.removeItem(KEY_ANTIAS);
+    } catch {
+    }
+  }
+  return saved;
+}
+
+function saveProfiles() {
+  try {
+    localStorage.setItem(KEY_PROFILES, JSON.stringify(profiles));
     return true;
   } catch {
     return false;
   }
+}
+
+function getCurrentProfile() {
+  return profiles.find(profile => profile.id === currentProfileId) || profiles[0] || null;
+}
+
+function syncCurrentProfile() {
+  const profile = getCurrentProfile();
+  if (profile) {
+    profile.nalalaman = [...nalalaman];
+    profile.antas = antas;
+  }
+}
+
+function initializeProfiles() {
+  profiles = loadProfiles();
+  let savedId = null;
+  try {
+    savedId = localStorage.getItem(KEY_CURRENT_PROFILE);
+  } catch {
+  }
+  const profile = profiles.find(item => item.id === savedId) || profiles[0];
+  currentProfileId = profile.id;
+  nalalaman = new Set(profile.nalalaman);
+  antas = profile.antas;
+  try {
+    localStorage.setItem(KEY_CURRENT_PROFILE, currentProfileId);
+  } catch {
+  }
+  saveProfiles();
+  renderProfileList();
+}
+
+function saveLearned() {
+  syncCurrentProfile();
+  return saveProfiles();
+}
+
+function saveAntas() {
+  syncCurrentProfile();
+  return saveProfiles();
+}
+
+function defaultRecord() {
+  return { antas: 1, hulingAraw: null, araw: null, bilang: 0 };
 }
 
 function getRecord(word) {
@@ -169,6 +263,7 @@ function piliinTinig() {
     voices.find(voice => voice.lang.toLowerCase() === 'tl-ph') ||
     voices.find(voice => voice.lang.toLowerCase().startsWith('fil')) ||
     voices.find(voice => voice.lang.toLowerCase().startsWith('tl')) ||
+    voices.find(voice => /filipino|tagalog/i.test(voice.name)) ||
     null;
 }
 
@@ -197,6 +292,10 @@ function magsalita(text, element) {
     utterance.lang = voice.lang;
   } else {
     utterance.lang = 'fil-PH';
+    if (!warnedNoTagalogVoice) {
+      statusElement.textContent = 'Walang Tagalog na boses sa aparatong ito; gamit ang default na boses.';
+      warnedNoTagalogVoice = true;
+    }
   }
   utterance.rate = 0.9;
   utterance.onstart = () => {
@@ -277,6 +376,9 @@ function loadCategory(newIndex, shouldShuffle = false, startAtEnd = false) {
   }
   indeks = startAtEnd ? lista.length - 1 : 0;
   nakabaliktad = false;
+  cardCategoryButton.textContent = `Kategorya: ${kategories[categoryIndex]}`;
+  cardCategoryList.hidden = true;
+  cardCategoryButton.setAttribute('aria-expanded', 'false');
   render();
 }
 
@@ -325,6 +427,48 @@ function markLearned() {
   statusElement.textContent = saved ? `Nalaman na ang “${word.salita}”.` : 'Nalaman na, pero hindi ma-imbak sa aparatong ito.';
 }
 
+function categoryLabel(category) {
+  return category === 'Lahat' ? 'Lahat ng Kategorya' : category;
+}
+
+function buildCategoryOptions(container, includeAll, onSelect) {
+  container.replaceChildren();
+  const options = includeAll ? ['Lahat', ...kategories] : kategories;
+  options.forEach(category => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = categoryLabel(category);
+    button.addEventListener('click', () => onSelect(category));
+    container.appendChild(button);
+  });
+}
+
+function toggleCategoryList(button, list) {
+  const willOpen = list.hidden;
+  list.hidden = !willOpen;
+  button.setAttribute('aria-expanded', String(willOpen));
+}
+
+function selectCardCategory(category) {
+  const index = kategories.indexOf(category);
+  if (index < 0) {
+    return;
+  }
+  loadCategory(index, true);
+  cardCategoryList.hidden = true;
+  cardCategoryButton.setAttribute('aria-expanded', 'false');
+  statusElement.textContent = `Napili ang kategoryang ${category}.`;
+}
+
+function selectTestCategory(category) {
+  testCategory = category;
+  testCategoryButton.textContent = category === 'Lahat' ? 'Lahat ng Kategorya' : `Kategorya: ${category}`;
+  testCategoryList.hidden = true;
+  testCategoryButton.setAttribute('aria-expanded', 'false');
+  testWord = null;
+  pickTestWord();
+}
+
 function updateTestMeta() {
   if (!testWord) {
     testCount.textContent = '';
@@ -343,7 +487,9 @@ function renderTest() {
     testInput.disabled = true;
     testCheck.disabled = true;
     testNext.hidden = true;
-    testFeedback.textContent = 'Nakatapos ka na ng lahat para sa araw na ito.';
+    testFeedback.textContent = testCategory === 'Lahat'
+      ? 'Nakatapos ka na ng lahat para sa araw na ito.'
+      : `Wala nang aralin sa ${testCategory} para sa araw na ito.`;
     updateTestMeta();
     return;
   }
@@ -361,7 +507,9 @@ function renderTest() {
 }
 
 function pickTestWord() {
-  const dueWords = MGA_SALITA.filter(isDue);
+  const dueWords = MGA_SALITA.filter(word =>
+    (testCategory === 'Lahat' || word.kategorya === testCategory) && isDue(word)
+  );
   if (!dueWords.length) {
     testWord = null;
     renderTest();
@@ -396,27 +544,104 @@ function checkTestAnswer() {
   updateTestMeta();
 }
 
-function switchView(view) {
-  currentView = view;
-  const isCards = view === 'cards';
-  cardsView.hidden = !isCards;
-  testView.hidden = isCards;
-  tabCards.classList.toggle('active', isCards);
-  tabTest.classList.toggle('active', !isCards);
-  tabCards.setAttribute('aria-selected', String(isCards));
-  tabTest.setAttribute('aria-selected', String(!isCards));
-  if (isCards) {
-    render();
-  } else {
-    itigilPagsasalita();
-    pickTestWord();
+function renderProfileList() {
+  syncCurrentProfile();
+  saveProfiles();
+  profileList.replaceChildren();
+  profiles.forEach(profile => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const isCurrent = profile.id === currentProfileId;
+    button.className = `profile-item${isCurrent ? ' active' : ''}`;
+    button.textContent = `${profile.pangalan} — ${profile.nalalaman.length} nalalaman${isCurrent ? ' (Kasalukuyan)' : ''}`;
+    button.setAttribute('aria-pressed', String(isCurrent));
+    button.addEventListener('click', () => switchProfile(profile.id));
+    profileList.appendChild(button);
+  });
+  const profile = getCurrentProfile();
+  if (profile) {
+    currentProfile.textContent = `Kasalukuyang tao: ${profile.pangalan}`;
+    const leveled = Object.values(antas).filter(record => record && record.antas > 1).length;
+    profileStats.textContent = `Nalaman na: ${nalalaman.size} / ${MGA_SALITA.length} · Antas na nakataas: ${leveled}`;
   }
 }
 
-function handleImageSpeak(event) {
-  event.stopPropagation();
-  if (!suppressClick && currentView === 'cards') {
-    magsalita(lista[indeks].salita, event.currentTarget);
+function switchProfile(id) {
+  const profile = profiles.find(item => item.id === id);
+  if (!profile) {
+    return;
+  }
+  syncCurrentProfile();
+  saveProfiles();
+  currentProfileId = profile.id;
+  try {
+    localStorage.setItem(KEY_CURRENT_PROFILE, currentProfileId);
+  } catch {
+  }
+  nalalaman = new Set(profile.nalalaman);
+  antas = profile.antas;
+  testWord = null;
+  render();
+  if (currentView === 'test') {
+    pickTestWord();
+  }
+  renderProfileList();
+  profileStatus.textContent = `Napili ang ${profile.pangalan}.`;
+}
+
+function addProfile() {
+  const name = profileNameInput.value.trim();
+  if (!name) {
+    profileStatus.textContent = 'I-type ang pangalan.';
+    return;
+  }
+  if (profiles.some(profile => profile.pangalan.toLowerCase() === name.toLowerCase())) {
+    profileStatus.textContent = 'May tao na sa pangalang iyon.';
+    return;
+  }
+  syncCurrentProfile();
+  const profile = { id: generateProfileId(), pangalan: name, nalalaman: [], antas: {} };
+  profiles.push(profile);
+  currentProfileId = profile.id;
+  try {
+    localStorage.setItem(KEY_CURRENT_PROFILE, currentProfileId);
+  } catch {
+  }
+  nalalaman = new Set();
+  antas = {};
+  testWord = null;
+  saveProfiles();
+  profileNameInput.value = '';
+  render();
+  if (currentView === 'test') {
+    pickTestWord();
+  }
+  renderProfileList();
+  profileStatus.textContent = `Nagdagdag ng ${name}.`;
+}
+
+function switchView(view) {
+  currentView = view;
+  const isCards = view === 'cards';
+  const isTest = view === 'test';
+  const isProfiles = view === 'profiles';
+  cardsView.hidden = !isCards;
+  testView.hidden = !isTest;
+  profileView.hidden = !isProfiles;
+  tabCards.classList.toggle('active', isCards);
+  tabTest.classList.toggle('active', isTest);
+  tabProfiles.classList.toggle('active', isProfiles);
+  tabCards.setAttribute('aria-selected', String(isCards));
+  tabTest.setAttribute('aria-selected', String(isTest));
+  tabProfiles.setAttribute('aria-selected', String(isProfiles));
+  if (isCards) {
+    render();
+  } else if (isTest) {
+    itigilPagsasalita();
+    pickTestWord();
+  } else if (isProfiles) {
+    itigilPagsasalita();
+    renderProfileList();
   }
 }
 
@@ -436,15 +661,14 @@ function imageEvents() {
 }
 
 imageEvents();
-larawan.addEventListener('click', handleImageSpeak);
-simbolo.addEventListener('click', handleImageSpeak);
 
 kardElement.addEventListener('click', event => {
-  if (event.target.closest('button, a, img, .simbolo')) {
+  if (event.target.closest('button, a')) {
     return;
   }
   if (!suppressClick) {
     toggleFlip();
+    magsalita(lista[indeks].salita, kardElement);
   }
 });
 
@@ -454,7 +678,10 @@ kardElement.addEventListener('keydown', event => {
   }
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
-    toggleFlip();
+    if (!suppressClick) {
+      toggleFlip();
+      magsalita(lista[indeks].salita, kardElement);
+    }
   }
 });
 
@@ -499,14 +726,24 @@ pakingganButton.addEventListener('click', () => {
 pakingganHalimbawaButton.addEventListener('click', () => {
   magsalita(lista[indeks].halimbawa, pakingganHalimbawaButton);
 });
+cardCategoryButton.addEventListener('click', () => toggleCategoryList(cardCategoryButton, cardCategoryList));
+testCategoryButton.addEventListener('click', () => toggleCategoryList(testCategoryButton, testCategoryList));
 tabCards.addEventListener('click', () => switchView('cards'));
 tabTest.addEventListener('click', () => switchView('test'));
+tabProfiles.addEventListener('click', () => switchView('profiles'));
 testCheck.addEventListener('click', checkTestAnswer);
 testNext.addEventListener('click', pickTestWord);
 testInput.addEventListener('keydown', event => {
   if (event.key === 'Enter') {
     event.preventDefault();
     checkTestAnswer();
+  }
+});
+profileAdd.addEventListener('click', addProfile);
+profileNameInput.addEventListener('keydown', event => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    addProfile();
   }
 });
 
@@ -518,4 +755,8 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+buildCategoryOptions(cardCategoryList, false, selectCardCategory);
+buildCategoryOptions(testCategoryList, true, selectTestCategory);
+testCategoryButton.textContent = 'Lahat ng Kategorya';
+initializeProfiles();
 loadCategory(0, false);

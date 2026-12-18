@@ -205,6 +205,58 @@ progress {
   overflow-wrap: anywhere;
 }
 
+.salita-liner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pakinggan,
+.pakinggan-halimbawa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+}
+
+.pakinggan {
+  min-height: 2.75rem;
+  font-size: 1rem;
+}
+
+.pakinggan-halimbawa {
+  min-height: 2.5rem;
+  font-size: 0.9rem;
+}
+
+.halimbawa-liner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.halimbawa-liner .teksto {
+  flex: 1 1 10rem;
+}
+
+.nagsasalita {
+  animation: pulse 900ms ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
 .bigkas {
   margin: 0.5rem 0 1rem;
   color: var(--muta);
@@ -261,7 +313,7 @@ progress {
 }
 
 #ipakita,
-#balalahin,
+#balasahin,
 #alam {
   grid-column: 1 / -1;
 }
@@ -296,5 +348,9 @@ noscript p {
 @media (prefers-reduced-motion: reduce) {
   .kard-loob {
     transition: none;
+  }
+
+  .nagsasalita {
+    animation: none;
   }
 }

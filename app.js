@@ -19,8 +19,10 @@ const pinagmulan = document.getElementById('pinagmulan');
 const ipakitaButton = document.getElementById('ipakita');
 const nakaraanButton = document.getElementById('nakaraan');
 const susunodButton = document.getElementById('susunod');
-const balalahinButton = document.getElementById('balalahin');
+const balasahinButton = document.getElementById('balasahin');
 const alamButton = document.getElementById('alam');
+const pakingganButton = document.getElementById('pakinggan');
+const pakingganHalimbawaButton = document.getElementById('pakinggan-halimbawa');
 
 let lista = [...MGA_SALITA];
 let indeks = 0;
@@ -28,6 +30,7 @@ let nakabaliktad = false;
 let nalalaman = loadLearned();
 let touchStart = null;
 let suppressClick = false;
+let speechId = 0;
 
 function loadLearned() {
   try {
@@ -51,15 +54,75 @@ function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+function piliinTinig() {
+  if (!('speechSynthesis' in window)) {
+    return null;
+  }
+  const voices = window.speechSynthesis.getVoices();
+  return voices.find(voice => voice.lang.toLowerCase() === 'fil-ph') ||
+    voices.find(voice => voice.lang.toLowerCase() === 'tl-ph') ||
+    voices.find(voice => voice.lang.toLowerCase().startsWith('fil')) ||
+    voices.find(voice => voice.lang.toLowerCase().startsWith('tl')) ||
+    null;
+}
+
+function itigilPagsasalita() {
+  speechId += 1;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  document.querySelectorAll('.nagsasalita').forEach(button => {
+    button.classList.remove('nagsasalita');
+  });
+}
+
+function magsalita(text, button) {
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    statusElement.textContent = 'Hindi suportado ang pagbigkas sa aparatong ito.';
+    return;
+  }
+  itigilPagsasalita();
+  const currentId = speechId;
+  const utterance = new SpeechSynthesisUtterance(text);
+  const voice = piliinTinig();
+  if (voice) {
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+  } else {
+    utterance.lang = 'fil-PH';
+  }
+  utterance.rate = 0.9;
+  utterance.onstart = () => {
+    if (currentId === speechId) {
+      button.classList.add('nagsasalita');
+    }
+  };
+  utterance.onend = () => {
+    if (currentId === speechId) {
+      button.classList.remove('nagsasalita');
+    }
+  };
+  utterance.onerror = () => {
+    if (currentId === speechId) {
+      button.classList.remove('nagsasalita');
+    }
+  };
+  window.speechSynthesis.speak(utterance);
+}
+
 function updateFlip() {
   kardLoob.classList.toggle('nakabaliktad', nakabaliktad);
   harap.setAttribute('aria-hidden', String(nakabaliktad));
   likod.setAttribute('aria-hidden', String(!nakabaliktad));
-  kardElement.setAttribute('aria-label', nakabaliktad ? 'Ipakita ang larawan' : 'Ipakita ang kahulugan');
+  kardElement.setAttribute('aria-label', nakabaliktad ? 'Kard ng kahulugan' : 'Kard ng larawan');
+  likod.querySelectorAll('button').forEach(button => {
+    button.tabIndex = nakabaliktad ? 0 : -1;
+  });
   ipakitaButton.textContent = nakabaliktad ? 'Ipakita ang Larawan' : 'Ipakita ang Kahulugan';
 }
 
 function render() {
+  itigilPagsasalita();
   const word = lista[indeks];
   bilang.textContent = `${indeks + 1} / ${lista.length}`;
   pagUnlad.max = lista.length;
@@ -110,7 +173,7 @@ function shuffleCards() {
   indeks = 0;
   nakabaliktad = false;
   render();
-  statusElement.textContent = 'Na-balahihin na ang mga kard.';
+  statusElement.textContent = 'Na-balasahin na ang mga kard.';
 }
 
 function markLearned() {
@@ -136,13 +199,19 @@ function imageEvents() {
   });
 }
 
-kardElement.addEventListener('click', () => {
+kardElement.addEventListener('click', event => {
+  if (event.target.closest('button, a')) {
+    return;
+  }
   if (!suppressClick) {
     toggleFlip();
   }
 });
 
 kardElement.addEventListener('keydown', event => {
+  if (event.target !== kardElement) {
+    return;
+  }
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
     toggleFlip();
@@ -182,8 +251,14 @@ kardElement.addEventListener('touchcancel', () => {
 ipakitaButton.addEventListener('click', toggleFlip);
 nakaraanButton.addEventListener('click', previousCard);
 susunodButton.addEventListener('click', nextCard);
-balalahinButton.addEventListener('click', shuffleCards);
+balasahinButton.addEventListener('click', shuffleCards);
 alamButton.addEventListener('click', markLearned);
+pakingganButton.addEventListener('click', () => {
+  magsalita(lista[indeks].salita, pakingganButton);
+});
+pakingganHalimbawaButton.addEventListener('click', () => {
+  magsalita(lista[indeks].halimbawa, pakingganHalimbawaButton);
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

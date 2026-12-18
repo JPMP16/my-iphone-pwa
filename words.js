@@ -498,5 +498,1005 @@ const MGA_SALITA = [
     "simbolo": "🤸",
     "larawan": "https://openmoji.org/data/color/svg/1F938.svg",
     "pinagmulan": "https://openmoji.org/library/emoji-1F938/"
+  },
+  {
+    "salita": "itlog",
+    "bigkas": "i-tlog",
+    "kategorya": "Pagkain",
+    "kahulugan": "Pagkain na galing sa manok.",
+    "halimbawa": "Kumain ako ng itlog.",
+    "simbolo": "🥚",
+    "larawan": "https://openmoji.org/data/color/svg/1F95A.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F95A/"
+  },
+  {
+    "salita": "karne",
+    "bigkas": "kar-ne",
+    "kategorya": "Pagkain",
+    "kahulugan": "Pagkain na galing sa hayop.",
+    "halimbawa": "May karne sa pinggan.",
+    "simbolo": "🍖",
+    "larawan": "https://openmoji.org/data/color/svg/1F356.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F356/"
+  },
+  {
+    "salita": "sabaw",
+    "bigkas": "sa-baw",
+    "kategorya": "Pagkain",
+    "kahulugan": "Malambot na pagkain na may maraming tubig.",
+    "halimbawa": "May sabaw sa mangkok.",
+    "simbolo": "🍲",
+    "larawan": "https://openmoji.org/data/color/svg/1F372.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F372/"
+  },
+  {
+    "salita": "tsokolate",
+    "bigkas": "tso-ko-la-te",
+    "kategorya": "Pagkain",
+    "kahulugan": "Matamis na pagkain na madilim ang kulay.",
+    "halimbawa": "Gusto ko ng tsokolate.",
+    "simbolo": "🍫",
+    "larawan": "https://openmoji.org/data/color/svg/1F36B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F36B/"
+  },
+  {
+    "salita": "keso",
+    "bigkas": "ke-so",
+    "kategorya": "Pagkain",
+    "kahulugan": "Puting pagkain na gawa sa gatas.",
+    "halimbawa": "May keso sa tinapay.",
+    "simbolo": "🧀",
+    "larawan": "https://openmoji.org/data/color/svg/1F9C0.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9C0/"
+  },
+  {
+    "salita": "mantikilya",
+    "bigkas": "man-ti-kil-ya",
+    "kategorya": "Pagkain",
+    "kahulugan": "Mantika na gawa sa gatas.",
+    "halimbawa": "Maglagay ka ng mantikilya sa tinapay.",
+    "simbolo": "🧈",
+    "larawan": "https://openmoji.org/data/color/svg/1F9C8.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9C8/"
+  },
+  {
+    "salita": "gulay",
+    "bigkas": "gu-lay",
+    "kategorya": "Pagkain",
+    "kahulugan": "Pagkain na galing sa halaman.",
+    "halimbawa": "Kumain ako ng gulay.",
+    "simbolo": "🥬",
+    "larawan": "https://openmoji.org/data/color/svg/1F96C.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F96C/"
+  },
+  {
+    "salita": "kamatis",
+    "bigkas": "ka-ma-tis",
+    "kategorya": "Pagkain",
+    "kahulugan": "Pulang gulay na ginagamit sa lutuin.",
+    "halimbawa": "May kamatis sa sabaw.",
+    "simbolo": "🍅",
+    "larawan": "https://openmoji.org/data/color/svg/1F345.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F345/"
+  },
+  {
+    "salita": "sibuyas",
+    "bigkas": "si-buy-as",
+    "kategorya": "Pagkain",
+    "kahulugan": "Gulay na may matapang na amoy.",
+    "halimbawa": "Maglagay ka ng sibuyas sa adobo.",
+    "simbolo": "🧅",
+    "larawan": "https://openmoji.org/data/color/svg/1F9C5.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9C5/"
+  },
+  {
+    "salita": "bawang",
+    "bigkas": "ba-wang",
+    "kategorya": "Pagkain",
+    "kahulugan": "Puting gulay na may matapang na amoy.",
+    "halimbawa": "May bawang sa adobo.",
+    "simbolo": "🧄",
+    "larawan": "https://openmoji.org/data/color/svg/1F9C4.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9C4/"
+  },
+  {
+    "salita": "mangga",
+    "bigkas": "man-ga",
+    "kategorya": "Pagkain",
+    "kahulugan": "Madilaw na prutas na matamis.",
+    "halimbawa": "Kumain ako ng mangga.",
+    "simbolo": "🥭",
+    "larawan": "https://openmoji.org/data/color/svg/1F96D.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F96D/"
+  },
+  {
+    "salita": "pakwan",
+    "bigkas": "pak-wan",
+    "kategorya": "Pagkain",
+    "kahulugan": "Malaking prutas na berde sa labas at pula sa loob.",
+    "halimbawa": "May pakwan sa mesa.",
+    "simbolo": "🍉",
+    "larawan": "https://openmoji.org/data/color/svg/1F349.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F349/"
+  },
+  {
+    "salita": "kamote",
+    "bigkas": "ka-mo-te",
+    "kategorya": "Pagkain",
+    "kahulugan": "Madilaw na ugat na ginagawang pagkain.",
+    "halimbawa": "May kamote sa hardin.",
+    "simbolo": "🍠",
+    "larawan": "https://openmoji.org/data/color/svg/1F360.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F360/"
+  },
+  {
+    "salita": "niyog",
+    "bigkas": "ni-yog",
+    "kategorya": "Pagkain",
+    "kahulugan": "Malaking prutas na may matigas na takip at puting laman.",
+    "halimbawa": "Uminom ako ng tubig ng niyog.",
+    "simbolo": "🥥",
+    "larawan": "https://openmoji.org/data/color/svg/1F965.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F965/"
+  },
+  {
+    "salita": "ubas",
+    "bigkas": "u-bas",
+    "kategorya": "Pagkain",
+    "kahulugan": "Maliit na prutas na madalas na lila o berde.",
+    "halimbawa": "May ubas sa pinggan.",
+    "simbolo": "🍇",
+    "larawan": "https://openmoji.org/data/color/svg/1F347.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F347/"
+  },
+  {
+    "salita": "dalandan",
+    "bigkas": "da-la-dan",
+    "kategorya": "Pagkain",
+    "kahulugan": "Madilaw na prutas na maasim.",
+    "halimbawa": "Uminom ako ng katas ng dalandan.",
+    "simbolo": "🍊",
+    "larawan": "https://openmoji.org/data/color/svg/1F34A.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F34A/"
+  },
+  {
+    "salita": "pinya",
+    "bigkas": "pi-nya",
+    "kategorya": "Pagkain",
+    "kahulugan": "Madilaw na prutas na may matulis na balat.",
+    "halimbawa": "Kumain ako ng pinya.",
+    "simbolo": "🍍",
+    "larawan": "https://openmoji.org/data/color/svg/1F34D.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F34D/"
+  },
+  {
+    "salita": "limon",
+    "bigkas": "li-mon",
+    "kategorya": "Pagkain",
+    "kahulugan": "Madilaw na prutas na napakaasim.",
+    "halimbawa": "Maglagay ka ng limon sa tsa.",
+    "simbolo": "🍋",
+    "larawan": "https://openmoji.org/data/color/svg/1F34B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F34B/"
+  },
+  {
+    "salita": "kanin",
+    "bigkas": "ka-nin",
+    "kategorya": "Pagkain",
+    "kahulugan": "Pagkain na gawa sa bigas.",
+    "halimbawa": "Kumain ako ng kanin.",
+    "simbolo": "🍚",
+    "larawan": "https://openmoji.org/data/color/svg/1F35A.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F35A/"
+  },
+  {
+    "salita": "tsa",
+    "bigkas": "tsa",
+    "kategorya": "Pagkain",
+    "kahulugan": "Mainit na inuming gawa sa dahon.",
+    "halimbawa": "Uminom ako ng tsa sa umaga.",
+    "simbolo": "🍵",
+    "larawan": "https://openmoji.org/data/color/svg/1F375.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F375/"
+  },
+  {
+    "salita": "toro",
+    "bigkas": "to-ro",
+    "kategorya": "Hayop",
+    "kahulugan": "Lalaki ng baka.",
+    "halimbawa": "May toro sa bukid.",
+    "simbolo": "🐂",
+    "larawan": "https://openmoji.org/data/color/svg/1F402.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F402/"
+  },
+  {
+    "salita": "kambing",
+    "bigkas": "kam-bing",
+    "kategorya": "Hayop",
+    "kahulugan": "Hayop na alaga na may sungay.",
+    "halimbawa": "May kambing sa bukid.",
+    "simbolo": "🐐",
+    "larawan": "https://openmoji.org/data/color/svg/1F410.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F410/"
+  },
+  {
+    "salita": "tupa",
+    "bigkas": "tu-pa",
+    "kategorya": "Hayop",
+    "kahulugan": "Hayop na alaga na may mabalahibong katawan.",
+    "halimbawa": "May tupa sa bukid.",
+    "simbolo": "🐑",
+    "larawan": "https://openmoji.org/data/color/svg/1F411.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F411/"
+  },
+  {
+    "salita": "usa",
+    "bigkas": "u-sa",
+    "kategorya": "Hayop",
+    "kahulugan": "Hayop na may sungay at mabilis tumakbo.",
+    "halimbawa": "May usa sa gubat.",
+    "simbolo": "🦌",
+    "larawan": "https://openmoji.org/data/color/svg/1F98C.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F98C/"
+  },
+  {
+    "salita": "oso",
+    "bigkas": "o-so",
+    "kategorya": "Hayop",
+    "kahulugan": "Malaking hayop na mahilig kumain ng prutas at isda.",
+    "halimbawa": "May oso sa gubat.",
+    "simbolo": "🐻",
+    "larawan": "https://openmoji.org/data/color/svg/1F43B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F43B/"
+  },
+  {
+    "salita": "kuneho",
+    "bigkas": "ku-ne-ho",
+    "kategorya": "Hayop",
+    "kahulugan": "Maliit na hayop na mahilig kumain ng karot.",
+    "halimbawa": "May kuneho sa hardin.",
+    "simbolo": "🐇",
+    "larawan": "https://openmoji.org/data/color/svg/1F407.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F407/"
+  },
+  {
+    "salita": "daga",
+    "bigkas": "da-ga",
+    "kategorya": "Hayop",
+    "kahulugan": "Maliit na hayop na may mahabang buntot.",
+    "halimbawa": "May daga sa bahay.",
+    "simbolo": "🐁",
+    "larawan": "https://openmoji.org/data/color/svg/1F401.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F401/"
+  },
+  {
+    "salita": "dagit",
+    "bigkas": "da-git",
+    "kategorya": "Hayop",
+    "kahulugan": "Malaking daga na may matalas na ngipin.",
+    "halimbawa": "May dagit sa kusina.",
+    "simbolo": "🐀",
+    "larawan": "https://openmoji.org/data/color/svg/1F400.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F400/"
+  },
+  {
+    "salita": "ahas",
+    "bigkas": "a-has",
+    "kategorya": "Hayop",
+    "kahulugan": "Hayop na walang paa at gumagapang.",
+    "halimbawa": "May ahas sa gubat.",
+    "simbolo": "🐍",
+    "larawan": "https://openmoji.org/data/color/svg/1F40D.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F40D/"
+  },
+  {
+    "salita": "butiki",
+    "bigkas": "bu-ti-ki",
+    "kategorya": "Hayop",
+    "kahulugan": "Maliit na hayop na may buntot at gumagapang sa pader.",
+    "halimbawa": "May butiki sa pader.",
+    "simbolo": "🦎",
+    "larawan": "https://openmoji.org/data/color/svg/1F98E.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F98E/"
+  },
+  {
+    "salita": "pagong",
+    "bigkas": "pa-gong",
+    "kategorya": "Hayop",
+    "kahulugan": "Hayop na may matigas na takip sa likod.",
+    "halimbawa": "May pagong sa dagat.",
+    "simbolo": "🐢",
+    "larawan": "https://openmoji.org/data/color/svg/1F422.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F422/"
+  },
+  {
+    "salita": "langgam",
+    "bigkas": "lang-gam",
+    "kategorya": "Hayop",
+    "kahulugan": "Maliit na hayop na mahilig magtrabaho nang sama-sama.",
+    "halimbawa": "May langgam sa asukal.",
+    "simbolo": "🐜",
+    "larawan": "https://openmoji.org/data/color/svg/1F41C.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F41C/"
+  },
+  {
+    "salita": "pating",
+    "bigkas": "pa-ting",
+    "kategorya": "Hayop",
+    "kahulugan": "Malaking isda na may matalas na ngipin.",
+    "halimbawa": "May pating sa dagat.",
+    "simbolo": "🦈",
+    "larawan": "https://openmoji.org/data/color/svg/1F988.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F988/"
+  },
+  {
+    "salita": "balyena",
+    "bigkas": "bal-ye-na",
+    "kategorya": "Hayop",
+    "kahulugan": "Napakalaking isda na nakatira sa dagat.",
+    "halimbawa": "May balyena sa dagat.",
+    "simbolo": "🐋",
+    "larawan": "https://openmoji.org/data/color/svg/1F40B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F40B/"
+  },
+  {
+    "salita": "hipon",
+    "bigkas": "hi-pon",
+    "kategorya": "Hayop",
+    "kahulugan": "Maliit na hayop na nakatira sa dagat.",
+    "halimbawa": "Kumain kami ng hipon.",
+    "simbolo": "🦐",
+    "larawan": "https://openmoji.org/data/color/svg/1F990.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F990/"
+  },
+  {
+    "salita": "paa",
+    "bigkas": "pa-a",
+    "kategorya": "Katawan",
+    "kahulugan": "Bahagi ng katawan na ginagamit sa paglalakad.",
+    "halimbawa": "Masakit ang paa ko.",
+    "simbolo": "🦶",
+    "larawan": "https://openmoji.org/data/color/svg/1F9B6.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9B6/"
+  },
+  {
+    "salita": "bisig",
+    "bigkas": "bi-sig",
+    "kategorya": "Katawan",
+    "kahulugan": "Bahagi ng katawan na ginagamit sa pag-abot at paghawak.",
+    "halimbawa": "Masakit ang bisig ko.",
+    "simbolo": "💪",
+    "larawan": "https://openmoji.org/data/color/svg/1F4AA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4AA/"
+  },
+  {
+    "salita": "tainga",
+    "bigkas": "ta-i-nga",
+    "kategorya": "Katawan",
+    "kahulugan": "Bahagi ng katawan na ginagamit sa pandinig.",
+    "halimbawa": "Masakit ang tainga ko.",
+    "simbolo": "👂",
+    "larawan": "https://openmoji.org/data/color/svg/1F442.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F442/"
+  },
+  {
+    "salita": "ngipin",
+    "bigkas": "ngi-pin",
+    "kategorya": "Katawan",
+    "kahulugan": "Matalas na bahagi ng bibig na ginagamit sa paghati ng pagkain.",
+    "halimbawa": "Masakit ang ngipin ko.",
+    "simbolo": "🦷",
+    "larawan": "https://openmoji.org/data/color/svg/1F9B7.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9B7/"
+  },
+  {
+    "salita": "dila",
+    "bigkas": "di-la",
+    "kategorya": "Katawan",
+    "kahulugan": "Bahagi ng bibig na ginagamit sa pagdama at pagsasalita.",
+    "halimbawa": "May dila ang bawat tao.",
+    "simbolo": "👅",
+    "larawan": "https://openmoji.org/data/color/svg/1F445.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F445/"
+  },
+  {
+    "salita": "palamigan",
+    "bigkas": "pa-la-mi-gang",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na nagpapanatiling malamig ng pagkain.",
+    "halimbawa": "Malalamig ang pagkain sa palamigan.",
+    "simbolo": "🧊",
+    "larawan": "https://openmoji.org/data/color/svg/1F9CA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9CA/"
+  },
+  {
+    "salita": "lababo",
+    "bigkas": "la-ba-bo",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na pinaghugasan ng kamay at pinggan.",
+    "halimbawa": "Hugasan ang kamay sa lababo.",
+    "simbolo": "🚰",
+    "larawan": "https://openmoji.org/data/color/svg/1F6B0.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F6B0/"
+  },
+  {
+    "salita": "labigan",
+    "bigkas": "la-bi-gang",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na pinag-uulanan at pinagliligoan.",
+    "halimbawa": "Malinis ang labigan.",
+    "simbolo": "🛁",
+    "larawan": "https://openmoji.org/data/color/svg/1F6C1.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F6C1/"
+  },
+  {
+    "salita": "kumot",
+    "bigkas": "ku-mot",
+    "kategorya": "Bahay",
+    "kahulugan": "Telang pinagtatakpan sa pagtulog.",
+    "halimbawa": "Malambot ang kumot.",
+    "simbolo": "🛌",
+    "larawan": "https://openmoji.org/data/color/svg/1F6CC.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F6CC/"
+  },
+  {
+    "salita": "ilaw",
+    "bigkas": "i-law",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na nagbibigay ng liwanag.",
+    "halimbawa": "Buksan ang ilaw.",
+    "simbolo": "💡",
+    "larawan": "https://openmoji.org/data/color/svg/1F4A1.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4A1/"
+  },
+  {
+    "salita": "bentilador",
+    "bigkas": "ben-ti-la-dor",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na nagpapalamig ng hangin.",
+    "halimbawa": "Buksan ang bentilador.",
+    "simbolo": "💨",
+    "larawan": "https://openmoji.org/data/color/svg/1F4A8.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4A8/"
+  },
+  {
+    "salita": "telebisyon",
+    "bigkas": "te-le-bis-yon",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na nagpapakita ng programa at pelikula.",
+    "halimbawa": "Manonood ako ng telebisyon.",
+    "simbolo": "📺",
+    "larawan": "https://openmoji.org/data/color/svg/1F4FA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4FA/"
+  },
+  {
+    "salita": "radyo",
+    "bigkas": "rad-yo",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na naghahatid ng musika at balita.",
+    "halimbawa": "May radyo sa kusina.",
+    "simbolo": "📻",
+    "larawan": "https://openmoji.org/data/color/svg/1F4FB.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4FB/"
+  },
+  {
+    "salita": "telepono",
+    "bigkas": "te-le-pon-o",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na ginagamit sa pakikipag-usap.",
+    "halimbawa": "May telepono sa mesa.",
+    "simbolo": "📱",
+    "larawan": "https://openmoji.org/data/color/svg/1F4F1.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4F1/"
+  },
+  {
+    "salita": "kompyuter",
+    "bigkas": "kom-pyut-er",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na ginagamit sa pagsulat at pag-aaral.",
+    "halimbawa": "May kompyuter sa bahay.",
+    "simbolo": "💻",
+    "larawan": "https://openmoji.org/data/color/svg/1F4BB.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4BB/"
+  },
+  {
+    "salita": "pinggan",
+    "bigkas": "ping-gan",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na pinaglalagyan ng pagkain.",
+    "halimbawa": "May pinggan sa mesa.",
+    "simbolo": "🍽",
+    "larawan": "https://openmoji.org/data/color/svg/1F37D.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F37D/"
+  },
+  {
+    "salita": "baso",
+    "bigkas": "ba-so",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na pinag-uulanan ng inumin.",
+    "halimbawa": "May baso sa mesa.",
+    "simbolo": "🥛",
+    "larawan": "https://openmoji.org/data/color/svg/1F95B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F95B/"
+  },
+  {
+    "salita": "kutsara",
+    "bigkas": "kut-sa-ra",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na ginagamit sa pagkain ng sabaw.",
+    "halimbawa": "May kutsara sa pinggan.",
+    "simbolo": "🥄",
+    "larawan": "https://openmoji.org/data/color/svg/1F944.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F944/"
+  },
+  {
+    "salita": "tinidor",
+    "bigkas": "ti-ni-dor",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na ginagamit sa pagkain ng karne at gulay.",
+    "halimbawa": "May tinidor sa mesa.",
+    "simbolo": "🍴",
+    "larawan": "https://openmoji.org/data/color/svg/1F374.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F374/"
+  },
+  {
+    "salita": "palayok",
+    "bigkas": "pa-la-yok",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na ginagamit sa pagluluto ng sabaw.",
+    "halimbawa": "May sabaw sa palayok.",
+    "simbolo": "🍲",
+    "larawan": "https://openmoji.org/data/color/svg/1F372.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F372/"
+  },
+  {
+    "salita": "kawali",
+    "bigkas": "ka-wa-li",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na ginagamit sa pagprito ng pagkain.",
+    "halimbawa": "May itlog sa kawali.",
+    "simbolo": "🍳",
+    "larawan": "https://openmoji.org/data/color/svg/1F373.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F373/"
+  },
+  {
+    "salita": "mangkok",
+    "bigkas": "man-kok",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na pinaglalagyan ng kanin at sabaw.",
+    "halimbawa": "May kanin sa mangkok.",
+    "simbolo": "🥣",
+    "larawan": "https://openmoji.org/data/color/svg/1F963.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F963/"
+  },
+  {
+    "salita": "botelya",
+    "bigkas": "bo-te-lya",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na pinaglalagyan ng inumin.",
+    "halimbawa": "May tubig sa botelya.",
+    "simbolo": "🍾",
+    "larawan": "https://openmoji.org/data/color/svg/1F37E.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F37E/"
+  },
+  {
+    "salita": "bayong",
+    "bigkas": "ba-yong",
+    "kategorya": "Bahay",
+    "kahulugan": "Kagamitan na pinaglalagyan ng damit at bagay.",
+    "halimbawa": "May bayong sa bahay.",
+    "simbolo": "🧺",
+    "larawan": "https://openmoji.org/data/color/svg/1F9FA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9FA/"
+  },
+  {
+    "salita": "sabon",
+    "bigkas": "sa-bon",
+    "kategorya": "Bahay",
+    "kahulugan": "Pampaligo na naglilinis ng katawan.",
+    "halimbawa": "May sabon sa banyo.",
+    "simbolo": "🧼",
+    "larawan": "https://openmoji.org/data/color/svg/1F9FC.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9FC/"
+  },
+  {
+    "salita": "apoy",
+    "bigkas": "a-poy",
+    "kategorya": "Kalikasan",
+    "kahulugan": "Mainit na bagay na nagliliwanag at nagsusunog.",
+    "halimbawa": "May apoy sa kalan.",
+    "simbolo": "🔥",
+    "larawan": "https://openmoji.org/data/color/svg/1F525.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F525/"
+  },
+  {
+    "salita": "lupa",
+    "bigkas": "lu-pa",
+    "kategorya": "Kalikasan",
+    "kahulugan": "Malambot na bahagi ng mundo na pinagtatamnan.",
+    "halimbawa": "May halaman sa lupa.",
+    "simbolo": "🟤",
+    "larawan": "https://openmoji.org/data/color/svg/1F7E4.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F7E4/"
+  },
+  {
+    "salita": "damo",
+    "bigkas": "da-mo",
+    "kategorya": "Kalikasan",
+    "kahulugan": "Mababang halaman na tumutubo sa lupa.",
+    "halimbawa": "May damo sa hardin.",
+    "simbolo": "🌱",
+    "larawan": "https://openmoji.org/data/color/svg/1F331.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F331/"
+  },
+  {
+    "salita": "halaman",
+    "bigkas": "ha-la-man",
+    "kategorya": "Kalikasan",
+    "kahulugan": "Halamang may ugat, sanga, at dahon.",
+    "halimbawa": "May halaman sa hardin.",
+    "simbolo": "🪴",
+    "larawan": "https://openmoji.org/data/color/svg/1FAB4.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1FAB4/"
+  },
+  {
+    "salita": "bulaklak",
+    "bigkas": "bu-la-klak",
+    "kategorya": "Kalikasan",
+    "kahulugan": "Bahagi ng halaman na may magandang kulay at amoy.",
+    "halimbawa": "May bulaklak sa hardin.",
+    "simbolo": "🌻",
+    "larawan": "https://openmoji.org/data/color/svg/1F33B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F33B/"
+  },
+  {
+    "salita": "dahon",
+    "bigkas": "da-hon",
+    "kategorya": "Kalikasan",
+    "kahulugan": "Bahagi ng halaman na ginagamit sa paghinga at pagkain.",
+    "halimbawa": "May berde na dahon.",
+    "simbolo": "🍃",
+    "larawan": "https://openmoji.org/data/color/svg/1F343.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F343/"
+  },
+  {
+    "salita": "lawa",
+    "bigkas": "la-wa",
+    "kategorya": "Kalikasan",
+    "kahulugan": "Malawak na tubig na napapalibutan ng lupa.",
+    "halimbawa": "May lawa sa bundok.",
+    "simbolo": "🏞",
+    "larawan": "https://openmoji.org/data/color/svg/1F3DE.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3DE/"
+  },
+  {
+    "salita": "talon",
+    "bigkas": "ta-lon",
+    "kategorya": "Kalikasan",
+    "kahulugan": "Tubig na bumabagsak mula sa mataas na lugar.",
+    "halimbawa": "May talon sa bundok.",
+    "simbolo": "🌊",
+    "larawan": "https://openmoji.org/data/color/svg/1F30A.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F30A/"
+  },
+  {
+    "salita": "buhangin",
+    "bigkas": "bu-han-gin",
+    "kategorya": "Kalikasan",
+    "kahulugan": "Maliit na butil na nakukuha sa baybayin.",
+    "halimbawa": "May buhangin sa baybayin.",
+    "simbolo": "🏖",
+    "larawan": "https://openmoji.org/data/color/svg/1F3D6.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3D6/"
+  },
+  {
+    "salita": "bato",
+    "bigkas": "ba-to",
+    "kategorya": "Kalikasan",
+    "kahulugan": "Matigas na bagay na nakukuha sa lupa at bundok.",
+    "halimbawa": "May bato sa ilog.",
+    "simbolo": "🪨",
+    "larawan": "https://openmoji.org/data/color/svg/1FAA8.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1FAA8/"
+  },
+  {
+    "salita": "uminom",
+    "bigkas": "u-mi-nom",
+    "kategorya": "Kilos",
+    "kahulugan": "Kilos na pag-inom ng inumin.",
+    "halimbawa": "Uminom ako ng tubig.",
+    "simbolo": "🥤",
+    "larawan": "https://openmoji.org/data/color/svg/1F964.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F964/"
+  },
+  {
+    "salita": "magluto",
+    "bigkas": "mag-lu-to",
+    "kategorya": "Kilos",
+    "kahulugan": "Kilos na paghahanda ng pagkain.",
+    "halimbawa": "Magluto ako ng adobo.",
+    "simbolo": "🍳",
+    "larawan": "https://openmoji.org/data/color/svg/1F373.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F373/"
+  },
+  {
+    "salita": "maghugas",
+    "bigkas": "mag-hu-gas",
+    "kategorya": "Kilos",
+    "kahulugan": "Kilos na paglilinis gamit ang tubig at sabon.",
+    "halimbawa": "Maghugas ako ng kamay.",
+    "simbolo": "🧼",
+    "larawan": "https://openmoji.org/data/color/svg/1F9FC.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9FC/"
+  },
+  {
+    "salita": "gumising",
+    "bigkas": "gu-gi-sig",
+    "kategorya": "Kilos",
+    "kahulugan": "Kilos na paggising mula sa pagtulog.",
+    "halimbawa": "Gumising ako sa umaga.",
+    "simbolo": "⏰",
+    "larawan": "https://openmoji.org/data/color/svg/23F0.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-23F0/"
+  },
+  {
+    "salita": "magbasa",
+    "bigkas": "mag-ba-sa",
+    "kategorya": "Kilos",
+    "kahulugan": "Kilos na pagbabasa ng libro.",
+    "halimbawa": "Magbasa ako ng libro.",
+    "simbolo": "📚",
+    "larawan": "https://openmoji.org/data/color/svg/1F4DA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4DA/"
+  },
+  {
+    "salita": "magsulat",
+    "bigkas": "mag-su-lat",
+    "kategorya": "Kilos",
+    "kahulugan": "Kilos na pagsulat ng salita at pangungusap.",
+    "halimbawa": "Magsulat ako sa papel.",
+    "simbolo": "✍",
+    "larawan": "https://openmoji.org/data/color/svg/270D.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-270D/"
+  },
+  {
+    "salita": "magsalita",
+    "bigkas": "mag-sa-li-ta",
+    "kategorya": "Kilos",
+    "kahulugan": "Kilos na pagpapahayag ng salita.",
+    "halimbawa": "Magsalita ako ng Tagalog.",
+    "simbolo": "🗣",
+    "larawan": "https://openmoji.org/data/color/svg/1F5E3.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F5E3/"
+  },
+  {
+    "salita": "maglakbay",
+    "bigkas": "mag-lak-bay",
+    "kategorya": "Kilos",
+    "kahulugan": "Kilos na pagpunta sa malayong lugar.",
+    "halimbawa": "Maglakbay ako sa probinsya.",
+    "simbolo": "✈",
+    "larawan": "https://openmoji.org/data/color/svg/2708.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-2708/"
+  },
+  {
+    "salita": "sumakay",
+    "bigkas": "su-mak-ay",
+    "kategorya": "Kilos",
+    "kahulugan": "Kilos na pagsakay sa sasakyan o hayop.",
+    "halimbawa": "Sumakay ako sa sasakyan.",
+    "simbolo": "🚗",
+    "larawan": "https://openmoji.org/data/color/svg/1F697.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F697/"
+  },
+  {
+    "salita": "magdamit",
+    "bigkas": "mag-da-mit",
+    "kategorya": "Kilos",
+    "kahulugan": "Kilos na pagsusuot ng damit.",
+    "halimbawa": "Magdamit ako sa umaga.",
+    "simbolo": "👕",
+    "larawan": "https://openmoji.org/data/color/svg/1F455.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F455/"
+  },
+  {
+    "salita": "libro",
+    "bigkas": "li-bro",
+    "kategorya": "Klase",
+    "kahulugan": "Kagamitan na may mga pahina ng kaalaman at kuwento.",
+    "halimbawa": "May libro sa bag.",
+    "simbolo": "📖",
+    "larawan": "https://openmoji.org/data/color/svg/1F4D6.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4D6/"
+  },
+  {
+    "salita": "lapis",
+    "bigkas": "la-pis",
+    "kategorya": "Klase",
+    "kahulugan": "Kagamitan na ginagamit sa pagsulat at pagguhit.",
+    "halimbawa": "May lapis sa papel.",
+    "simbolo": "✏",
+    "larawan": "https://openmoji.org/data/color/svg/270F.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-270F/"
+  },
+  {
+    "salita": "papel",
+    "bigkas": "pa-pel",
+    "kategorya": "Klase",
+    "kahulugan": "Manipis na pinagtatamaan ng sulat at guhit.",
+    "halimbawa": "Magsulat ako sa papel.",
+    "simbolo": "📄",
+    "larawan": "https://openmoji.org/data/color/svg/1F4C4.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4C4/"
+  },
+  {
+    "salita": "bag",
+    "bigkas": "bag",
+    "kategorya": "Klase",
+    "kahulugan": "Kagamitan na pinaglalagyan ng libro at gamit.",
+    "halimbawa": "Dalhin ang bag sa klase.",
+    "simbolo": "🎒",
+    "larawan": "https://openmoji.org/data/color/svg/1F392.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F392/"
+  },
+  {
+    "salita": "panulat",
+    "bigkas": "pa-nu-lat",
+    "kategorya": "Klase",
+    "kahulugan": "Kagamitan na ginagamit sa pagsulat ng tinta.",
+    "halimbawa": "May panulat sa nota.",
+    "simbolo": "🖊",
+    "larawan": "https://openmoji.org/data/color/svg/1F58A.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F58A/"
+  },
+  {
+    "salita": "krayola",
+    "bigkas": "kra-yo-la",
+    "kategorya": "Klase",
+    "kahulugan": "Kulay na ginagamit sa pagguhit.",
+    "halimbawa": "May krayola sa kahon.",
+    "simbolo": "🖍",
+    "larawan": "https://openmoji.org/data/color/svg/1F58D.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F58D/"
+  },
+  {
+    "salita": "kahon",
+    "bigkas": "ka-hon",
+    "kategorya": "Klase",
+    "kahulugan": "Kagamitan na pinaglalagyan ng gamit sa klase.",
+    "halimbawa": "May krayola sa kahon.",
+    "simbolo": "📦",
+    "larawan": "https://openmoji.org/data/color/svg/1F4E6.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4E6/"
+  },
+  {
+    "salita": "abako",
+    "bigkas": "a-ba-ko",
+    "kategorya": "Klase",
+    "kahulugan": "Kagamitan na ginagamit sa pagbilang.",
+    "halimbawa": "Gamitin ang abako sa pagbilang.",
+    "simbolo": "🧮",
+    "larawan": "https://openmoji.org/data/color/svg/1F9EE.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9EE/"
+  },
+  {
+    "salita": "mapa",
+    "bigkas": "ma-pa",
+    "kategorya": "Klase",
+    "kahulugan": "Larawan ng lupa at karagatan.",
+    "halimbawa": "May mapa sa pader.",
+    "simbolo": "🗺",
+    "larawan": "https://openmoji.org/data/color/svg/1F5FA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F5FA/"
+  },
+  {
+    "salita": "nota",
+    "bigkas": "no-ta",
+    "kategorya": "Klase",
+    "kahulugan": "Kagamitan na pinagtatamaan ng sulat at aralin.",
+    "halimbawa": "May nota ako sa bag.",
+    "simbolo": "📓",
+    "larawan": "https://openmoji.org/data/color/svg/1F4D3.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4D3/"
+  },
+  {
+    "salita": "pula",
+    "bigkas": "pu-la",
+    "kategorya": "Kulay",
+    "kahulugan": "Kulay na katulad ng dugo.",
+    "halimbawa": "May pulang mansanas.",
+    "simbolo": "🔴",
+    "larawan": "https://openmoji.org/data/color/svg/1F534.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F534/"
+  },
+  {
+    "salita": "asul",
+    "bigkas": "a-sul",
+    "kategorya": "Kulay",
+    "kahulugan": "Kulay ng langit sa maaraw na araw.",
+    "halimbawa": "May asul na lobo.",
+    "simbolo": "🔵",
+    "larawan": "https://openmoji.org/data/color/svg/1F535.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F535/"
+  },
+  {
+    "salita": "berde",
+    "bigkas": "ber-de",
+    "kategorya": "Kulay",
+    "kahulugan": "Kulay ng dahon at damo.",
+    "halimbawa": "May berde na dahon.",
+    "simbolo": "🟢",
+    "larawan": "https://openmoji.org/data/color/svg/1F7E2.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F7E2/"
+  },
+  {
+    "salita": "dilaw",
+    "bigkas": "di-law",
+    "kategorya": "Kulay",
+    "kahulugan": "Kulay ng saging na hinog.",
+    "halimbawa": "May dilaw na saging.",
+    "simbolo": "🟡",
+    "larawan": "https://openmoji.org/data/color/svg/1F7E1.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F7E1/"
+  },
+  {
+    "salita": "itim",
+    "bigkas": "i-tim",
+    "kategorya": "Kulay",
+    "kahulugan": "Kulay ng gabing madilim.",
+    "halimbawa": "May itim na aso.",
+    "simbolo": "⬛",
+    "larawan": "https://openmoji.org/data/color/svg/2B1B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-2B1B/"
+  },
+  {
+    "salita": "martilyo",
+    "bigkas": "mar-ti-lyo",
+    "kategorya": "Trabaho",
+    "kahulugan": "Kagamitan na ginagamit sa pagsuntok ng pako.",
+    "halimbawa": "May martilyo sa kahon.",
+    "simbolo": "🔨",
+    "larawan": "https://openmoji.org/data/color/svg/1F528.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F528/"
+  },
+  {
+    "salita": "kutsilyo",
+    "bigkas": "kut-si-lyo",
+    "kategorya": "Trabaho",
+    "kahulugan": "Kagamitan na ginagamit sa paghiwa ng pagkain.",
+    "halimbawa": "May kutsilyo sa kusina.",
+    "simbolo": "🔪",
+    "larawan": "https://openmoji.org/data/color/svg/1F52A.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F52A/"
+  },
+  {
+    "salita": "lagari",
+    "bigkas": "la-ga-ri",
+    "kategorya": "Trabaho",
+    "kahulugan": "Kagamitan na ginagamit sa pagputol ng kahoy.",
+    "halimbawa": "May lagari sa kahon.",
+    "simbolo": "🪚",
+    "larawan": "https://openmoji.org/data/color/svg/1F9DA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9DA/"
+  },
+  {
+    "salita": "pako",
+    "bigkas": "pa-ko",
+    "kategorya": "Trabaho",
+    "kahulugan": "Maliit na metal na ginagamit sa pagsuntok ng kahoy.",
+    "halimbawa": "May pako sa pader.",
+    "simbolo": "📌",
+    "larawan": "https://openmoji.org/data/color/svg/1F4CC.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4CC/"
+  },
+  {
+    "salita": "yabo",
+    "bigkas": "ya-bo",
+    "kategorya": "Trabaho",
+    "kahulugan": "Kagamitan na ginagamit sa paghihigpit ng turnilyo.",
+    "halimbawa": "May yabo sa kahon.",
+    "simbolo": "🔧",
+    "larawan": "https://openmoji.org/data/color/svg/1F527.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F527/"
   }
 ];

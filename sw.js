@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tagalog-kard-v2';
+const CACHE_NAME = 'tagalog-kard-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -33,14 +33,6 @@ self.addEventListener('fetch', event => {
   }
 
   const url = new URL(event.request.url);
-
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
   const isLocal = url.origin === self.location.origin;
   const isImage = event.request.destination === 'image' && /(^|\.)(openmoji\.org|wikimedia\.org)$/.test(url.hostname);
 
@@ -49,17 +41,24 @@ self.addEventListener('fetch', event => {
   }
 
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      const network = fetch(event.request)
-        .then(response => {
-          if (response && (response.ok || response.type === 'opaque')) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+    fetch(event.request)
+      .then(response => {
+        if (response && (response.ok || response.type === 'opaque')) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() =>
+        caches.match(event.request).then(cached => {
+          if (cached) {
+            return cached;
           }
-          return response;
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return Response.error();
         })
-        .catch(() => cached);
-      return cached || network;
-    })
+      )
   );
 });

@@ -1498,5 +1498,355 @@ const MGA_SALITA = [
     "simbolo": "🔧",
     "larawan": "https://openmoji.org/data/color/svg/1F527.svg",
     "pinagmulan": "https://openmoji.org/library/emoji-1F527/"
+  },
+  {
+    "salita": "kumanta",
+    "bigkas": "ku-man-ta",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pag-awit ng kanta.",
+    "halimbawa": "Kumanta ako ng paborito kong kanta.",
+    "simbolo": "🎤",
+    "larawan": "https://openmoji.org/data/color/svg/1F3A4.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3A4/"
+  },
+  {
+    "salita": "sumayaw",
+    "bigkas": "su-ma-sayaw",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na paggalaw ng katawan sa musika.",
+    "halimbawa": "Sumayaw ako sa pista.",
+    "simbolo": "💃",
+    "larawan": "https://openmoji.org/data/color/svg/1F483.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F483/"
+  },
+  {
+    "salita": "maglaba",
+    "bigkas": "mag-la-ba",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na paglalaba ng damit.",
+    "halimbawa": "Maglaba ako ng damit.",
+    "simbolo": "🧺",
+    "larawan": "https://openmoji.org/data/color/svg/1F9FA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9FA/"
+  },
+  {
+    "salita": "maglinis",
+    "bigkas": "mag-li-nis",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na paglilinis ng bahay o bagay.",
+    "halimbawa": "Maglinis ako ng kwarto.",
+    "simbolo": "🧹",
+    "larawan": "https://openmoji.org/data/color/svg/1F9F9.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9F9/"
+  },
+  {
+    "salita": "magtanim",
+    "bigkas": "mag-ta-nim",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagtanim ng halaman.",
+    "halimbawa": "Magtanim ako ng halaman.",
+    "simbolo": "🌱",
+    "larawan": "https://openmoji.org/data/color/svg/1F331.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F331/"
+  },
+  {
+    "salita": "mag-ani",
+    "bigkas": "mag-a-ni",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pag-ani ng prutas at gulay.",
+    "halimbawa": "Mag-ani kami ng mangga.",
+    "simbolo": "🌾",
+    "larawan": "https://openmoji.org/data/color/svg/1F33E.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F33E/"
+  },
+  {
+    "salita": "magtanong",
+    "bigkas": "mag-ta-nong",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagtatanong.",
+    "halimbawa": "Magtanong ako sa guro.",
+    "simbolo": "❓",
+    "larawan": "https://openmoji.org/data/color/svg/2753.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-2753/"
+  },
+  {
+    "salita": "magsagot",
+    "bigkas": "mag-sa-got",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagsagot sa tanong.",
+    "halimbawa": "Magsagot ako sa tanong.",
+    "simbolo": "💬",
+    "larawan": "https://openmoji.org/data/color/svg/1F4AC.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4AC/"
+  },
+  {
+    "salita": "magbigay",
+    "bigkas": "mag-bi-gay",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagbibigay ng bagay.",
+    "halimbawa": "Magbigay ako ng regalo.",
+    "simbolo": "🎁",
+    "larawan": "https://openmoji.org/data/color/svg/1F381.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F381/"
+  },
+  {
+    "salita": "tumanggap",
+    "bigkas": "tu-mang-gap",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagtanggap ng bagay.",
+    "halimbawa": "Tumanggap ako ng regalo.",
+    "simbolo": "📥",
+    "larawan": "https://openmoji.org/data/color/svg/1F4E5.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4E5/"
+  },
+  {
+    "salita": "magbenta",
+    "bigkas": "mag-ben-ta",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagbebenta ng bagay.",
+    "halimbawa": "Magbenta ako ng prutas.",
+    "simbolo": "💵",
+    "larawan": "https://openmoji.org/data/color/svg/1F4B5.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4B5/"
+  },
+  {
+    "salita": "bumili",
+    "bigkas": "bu-mi-li",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagbili ng bagay.",
+    "halimbawa": "Bumili ako ng tinapay.",
+    "simbolo": "🛒",
+    "larawan": "https://openmoji.org/data/color/svg/1F6D2.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F6D2/"
+  },
+  {
+    "salita": "maghanap",
+    "bigkas": "mag-ha-nap",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na paghahanap ng bagay.",
+    "halimbawa": "Maghanap ako ng aking bag.",
+    "simbolo": "🔍",
+    "larawan": "https://openmoji.org/data/color/svg/1F50D.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F50D/"
+  },
+  {
+    "salita": "magtipon",
+    "bigkas": "mag-ti-pon",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagtitipon ng tao o bagay.",
+    "halimbawa": "Magtipon kami sa hardin.",
+    "simbolo": "🤝",
+    "larawan": "https://openmoji.org/data/color/svg/1F91D.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F91D/"
+  },
+  {
+    "salita": "maghintay",
+    "bigkas": "mag-hin-tay",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na paghihintay.",
+    "halimbawa": "Maghintay ako sa bangketa.",
+    "simbolo": "⏳",
+    "larawan": "https://openmoji.org/data/color/svg/23F3.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-23F3/"
+  },
+  {
+    "salita": "magmadali",
+    "bigkas": "mag-ma-da-li",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagkamadali.",
+    "halimbawa": "Magmadali ka na.",
+    "simbolo": "🏃",
+    "larawan": "https://openmoji.org/data/color/svg/1F3C3.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3C3/"
+  },
+  {
+    "salita": "magsaya",
+    "bigkas": "mag-sa-ya",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagsasaya ng puso.",
+    "halimbawa": "Magsaya kami sa pista.",
+    "simbolo": "😊",
+    "larawan": "https://openmoji.org/data/color/svg/1F60A.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F60A/"
+  },
+  {
+    "salita": "magalit",
+    "bigkas": "ma-ga-lit",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagkaalit.",
+    "halimbawa": "Magalit ako sa kanya.",
+    "simbolo": "😠",
+    "larawan": "https://openmoji.org/data/color/svg/1F620.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F620/"
+  },
+  {
+    "salita": "magpasalamat",
+    "bigkas": "mag-pa-sa-la-mat",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagpapasalamat.",
+    "halimbawa": "Magpasalamat ako sa iyo.",
+    "simbolo": "🙏",
+    "larawan": "https://openmoji.org/data/color/svg/1F64F.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F64F/"
+  },
+  {
+    "salita": "magpaalam",
+    "bigkas": "mag-pa-a-lam",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagpaalam.",
+    "halimbawa": "Magpaalam ako sa aking kaibigan.",
+    "simbolo": "👋",
+    "larawan": "https://openmoji.org/data/color/svg/1F44B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F44B/"
+  },
+  {
+    "salita": "bumati",
+    "bigkas": "bu-ma-ti",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagbati sa iba.",
+    "halimbawa": "Bumati ako sa aking kaklase.",
+    "simbolo": "👋",
+    "larawan": "https://openmoji.org/data/color/svg/1F44B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F44B/"
+  },
+  {
+    "salita": "magbilang",
+    "bigkas": "mag-bi-lang",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagbilang.",
+    "halimbawa": "Magbilang ako ng hanggang sampu.",
+    "simbolo": "🔢",
+    "larawan": "https://openmoji.org/data/color/svg/1F522.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F522/"
+  },
+  {
+    "salita": "magkuenta",
+    "bigkas": "mag-ku-en-ta",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagkuenta ng bilang.",
+    "halimbawa": "Magkuenta ako ng pera.",
+    "simbolo": "🧮",
+    "larawan": "https://openmoji.org/data/color/svg/1F9EE.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9EE/"
+  },
+  {
+    "salita": "magisip",
+    "bigkas": "ma-gis-ip",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pag-iisip.",
+    "halimbawa": "Magisip ako ng sagot.",
+    "simbolo": "🤔",
+    "larawan": "https://openmoji.org/data/color/svg/1F914.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F914/"
+  },
+  {
+    "salita": "magpanaginip",
+    "bigkas": "mag-pa-na-gi-nip",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagpanaginip.",
+    "halimbawa": "Magpanaginip ako sa gabi.",
+    "simbolo": "💭",
+    "larawan": "https://openmoji.org/data/color/svg/1F4AD.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4AD/"
+  },
+  {
+    "salita": "magguhit",
+    "bigkas": "mag-gu-hit",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagguhit ng larawan.",
+    "halimbawa": "Magguhit ako ng larawan.",
+    "simbolo": "🖌️",
+    "larawan": "https://openmoji.org/data/color/svg/1F58C.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F58C/"
+  },
+  {
+    "salita": "magkulay",
+    "bigkas": "mag-ku-lay",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na paglagay ng kulay.",
+    "halimbawa": "Magkulay ako ng larawan.",
+    "simbolo": "🎨",
+    "larawan": "https://openmoji.org/data/color/svg/1F3A8.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3A8/"
+  },
+  {
+    "salita": "magmusika",
+    "bigkas": "mag-mu-si-ka",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na paggawa ng musika.",
+    "halimbawa": "Magmusika ako ng gitara.",
+    "simbolo": "🎵",
+    "larawan": "https://openmoji.org/data/color/svg/1F3B5.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3B5/"
+  },
+  {
+    "salita": "lumipad",
+    "bigkas": "lu-li-pad",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na paglipad sa himpapawid.",
+    "halimbawa": "Lumipad ang ibon.",
+    "simbolo": "✈️",
+    "larawan": "https://openmoji.org/data/color/svg/2708.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-2708/"
+  },
+  {
+    "salita": "sumisid",
+    "bigkas": "su-mi-sid",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na paglangoy sa ilalim ng tubig.",
+    "halimbawa": "Sumisid ako sa dagat.",
+    "simbolo": "🏊",
+    "larawan": "https://openmoji.org/data/color/svg/1F3CA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3CA/"
+  },
+  {
+    "salita": "tumayo",
+    "bigkas": "tu-ma-yow",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagtayo.",
+    "halimbawa": "Tumayo ako sa harap.",
+    "simbolo": "🧍",
+    "larawan": "https://openmoji.org/data/color/svg/1F9CD.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9CD/"
+  },
+  {
+    "salita": "umupo",
+    "bigkas": "u-mu-po",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pag-upo.",
+    "halimbawa": "Umupo ako sa upuan.",
+    "simbolo": "🪑",
+    "larawan": "https://openmoji.org/data/color/svg/1FA91.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1FA91/"
+  },
+  {
+    "salita": "humiga",
+    "bigkas": "hu-mi-ga",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pag-hihiga.",
+    "halimbawa": "Humiga ako sa kama.",
+    "simbolo": "🛏️",
+    "larawan": "https://openmoji.org/data/color/svg/1F6CF.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F6CF/"
+  },
+  {
+    "salita": "magpalit",
+    "bigkas": "mag-pa-lit",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagpapalit ng damit.",
+    "halimbawa": "Magpalit ako ng damit.",
+    "simbolo": "👕",
+    "larawan": "https://openmoji.org/data/color/svg/1F455.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F455/"
+  },
+  {
+    "salita": "magsuklay",
+    "bigkas": "mag-su-klay",
+    "kategorya": "Pandiwa",
+    "kahulugan": "Kilos na pagsuklay ng buhok.",
+    "halimbawa": "Magsuklay ako ng buhok.",
+    "simbolo": "💇",
+    "larawan": "https://openmoji.org/data/color/svg/1F487.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F487/"
   }
 ];

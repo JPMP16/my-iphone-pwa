@@ -359,6 +359,8 @@ noscript p {
 .tab {
   flex: 1;
   min-height: 3rem;
+  padding: 0.25rem;
+  font-size: 0.9rem;
 }
 
 .tab.active {
@@ -484,6 +486,89 @@ button:disabled {
 #profile-add {
   width: 100%;
   margin-top: 0.75rem;
+}
+
+.salita-button {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.salita-button:active,
+.word-link:active {
+  transform: none;
+}
+
+.word-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--pangunahin-madilim);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.word-link:focus-visible,
+.salita-button:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.dictionary-view {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.dictionary-view h2 {
+  margin: 0 0 0.75rem;
+  color: var(--pangunahin-madilim);
+  text-align: center;
+}
+
+#dictionary-search,
+#dictionary-back {
+  width: 100%;
+}
+
+#dictionary-back {
+  margin-top: 0.75rem;
+}
+
+.dictionary-results {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.dictionary-card {
+  padding: 1rem;
+  border: 1px solid var(--hangganan);
+  border-radius: 1rem;
+  background: var(--kard);
+}
+
+.dictionary-card h3 {
+  margin: 0;
+  color: var(--pangunahin-madilim);
+  font-size: 1.5rem;
+}
+
+.dictionary-external {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--pangunahin-madilim);
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {

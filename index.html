@@ -25,6 +25,7 @@
     <button id="tab-cards" class="tab active" type="button" aria-selected="true">Mga Kard</button>
     <button id="tab-test" class="tab" type="button" aria-selected="false">Pagsusulit</button>
     <button id="tab-profiles" class="tab" type="button" aria-selected="false">Mga Tao</button>
+    <button id="tab-dictionary" class="tab" type="button" aria-selected="false">Diksyunaryo</button>
   </nav>
   <main>
     <div id="cards-view">
@@ -51,7 +52,7 @@
             <div class="kard-mukha kard-likod" aria-hidden="true">
               <p id="kategorya-likod" class="kategorya">Pagkain</p>
               <div class="salita-liner">
-                <h2 id="salita" class="salita">Tinapay</h2>
+                <h2 class="salita"><button id="salita" type="button" class="salita-button">Tinapay</button></h2>
                 <button id="pakinggan" type="button" class="pakinggan">
                   <span aria-hidden="true">🔊</span>
                   <span>Pakinggan</span>
@@ -110,6 +111,17 @@
       <input id="profile-name-input" class="test-input" type="text" placeholder="I-type ang pangalan" autocomplete="off">
       <button id="profile-add" type="button" class="pangunahin">Magdagdag ng Tao</button>
       <p id="profile-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="dictionary-view" class="dictionary-view" aria-label="Diksyunaryo" hidden>
+      <h2>Diksyunaryo</h2>
+      <div class="dictionary-search">
+        <label for="dictionary-input" class="label">Hanapin ang salita</label>
+        <input id="dictionary-input" class="test-input" type="text" placeholder="I-type ang salita" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button id="dictionary-search" type="button" class="pangunahin">Hanapin</button>
+      </div>
+      <button id="dictionary-back" type="button">Bumalik sa Kard</button>
+      <p id="dictionary-status" class="status" role="status" aria-live="polite">Hanapin ang salita.</p>
+      <div id="dictionary-results" class="dictionary-results"></div>
     </section>
     <p id="status" class="status" role="status" aria-live="polite"></p>
   </main>

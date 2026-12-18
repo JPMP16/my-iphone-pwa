@@ -24,6 +24,7 @@
   <nav class="tabs" aria-label="Seksyon ng programa">
     <button id="tab-cards" class="tab active" type="button" aria-selected="true">Mga Kard</button>
     <button id="tab-test" class="tab" type="button" aria-selected="false">Pagsusulit</button>
+    <button id="tab-profiles" class="tab" type="button" aria-selected="false">Mga Tao</button>
   </nav>
   <main>
     <div id="cards-view">
@@ -32,6 +33,10 @@
         <progress id="pag-unlad" max="185" value="1" aria-label="Pag-unlad"></progress>
         <p id="nalalaman" class="nalalaman">Nalaman na: 0 / 185</p>
       </section>
+      <div class="category-controls">
+        <button id="card-category-button" type="button" aria-expanded="false" aria-controls="card-category-list">Piliin ang Kategorya</button>
+        <div id="card-category-list" class="category-list" hidden></div>
+      </div>
       <section class="kard-saklaw" aria-label="Mga kard ng salita">
         <article id="kard" class="kard" tabindex="0" role="group" aria-label="Kard ng salita">
           <div id="kard-loob" class="kard-loob">
@@ -41,7 +46,7 @@
                 <div id="simbolo" class="simbolo" aria-hidden="true">🍞</div>
                 <img id="larawan" class="larawan" alt="Larawan ng kard" decoding="async">
               </div>
-              <p class="tagubilin">Pindutin ang larawan para marinig ang salita o ang kard para makita ang kahulugan.</p>
+              <p class="tagubilin">Pindutin ang kard para baliktarin ito at marinig ang salita.</p>
             </div>
             <div class="kard-mukha kard-likod" aria-hidden="true">
               <p id="kategorya-likod" class="kategorya">Pagkain</p>
@@ -78,6 +83,10 @@
     </div>
     <section id="test-view" class="test-view" aria-label="Pagsusulit" hidden>
       <h2>Pagsusulit</h2>
+      <div class="category-controls">
+        <button id="test-category-button" type="button" aria-expanded="false" aria-controls="test-category-list">Piliin ang Kategorya</button>
+        <div id="test-category-list" class="category-list" hidden></div>
+      </div>
       <div class="test-card">
         <div id="test-image-wrap" class="larawan-saklaw test-image-wrap">
           <div id="test-simbolo" class="simbolo" aria-hidden="true">🍞</div>
@@ -91,6 +100,16 @@
         <p id="test-feedback" class="status" role="status" aria-live="polite"></p>
         <button id="test-next" type="button" hidden>Susunod</button>
       </div>
+    </section>
+    <section id="profile-view" class="profile-view" aria-label="Mga Tao" hidden>
+      <h2>Mga Tao</h2>
+      <p id="current-profile" class="test-meta"></p>
+      <p id="profile-stats" class="test-meta"></p>
+      <div id="profile-list" class="profile-list"></div>
+      <label for="profile-name-input" class="label">Pangalan</label>
+      <input id="profile-name-input" class="test-input" type="text" placeholder="I-type ang pangalan" autocomplete="off">
+      <button id="profile-add" type="button" class="pangunahin">Magdagdag ng Tao</button>
+      <p id="profile-status" class="status" role="status" aria-live="polite"></p>
     </section>
     <p id="status" class="status" role="status" aria-live="polite"></p>
   </main>

@@ -430,6 +430,62 @@ button:disabled {
   opacity: 0.6;
 }
 
+.category-controls {
+  max-width: 26rem;
+  margin: 0 auto 0.75rem;
+}
+
+.category-controls > button {
+  width: 100%;
+}
+
+.category-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--hangganan);
+  border-radius: 1rem;
+  background: var(--kard);
+}
+
+.category-list button {
+  min-height: 2.75rem;
+  font-size: 0.95rem;
+}
+
+.profile-view {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.profile-view h2 {
+  margin: 0 0 0.75rem;
+  color: var(--pangunahin-madilim);
+  text-align: center;
+}
+
+.profile-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.profile-item {
+  text-align: left;
+}
+
+.profile-item.active {
+  border-color: var(--pangunahin);
+  background: #ccfbf1;
+}
+
+#profile-add {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kard-loob {
     transition: none;

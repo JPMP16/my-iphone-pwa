@@ -21,56 +21,78 @@
     <h1>Mga Kard ng Salita</h1>
     <p>Matuto ng Tagalog</p>
   </header>
+  <nav class="tabs" aria-label="Seksyon ng programa">
+    <button id="tab-cards" class="tab active" type="button" aria-selected="true">Mga Kard</button>
+    <button id="tab-test" class="tab" type="button" aria-selected="false">Pagsusulit</button>
+  </nav>
   <main>
-    <section class="impormasyon" aria-label="Impormasyon ng kard">
-      <p id="bilang" class="bilang" aria-live="polite">1 / 150</p>
-      <progress id="pag-unlad" max="150" value="1" aria-label="Pag-unlad"></progress>
-      <p id="nalalaman" class="nalalaman">Nalaman na: 0 / 150</p>
-    </section>
-    <section class="kard-saklaw" aria-label="Mga kard ng salita">
-      <article id="kard" class="kard" tabindex="0" role="group" aria-label="Kard ng salita">
-        <div id="kard-loob" class="kard-loob">
-          <div class="kard-mukha kard-harap" aria-hidden="false">
-            <p id="kategorya" class="kategorya">Pagkain</p>
-            <div class="larawan-saklaw">
-              <div id="simbolo" class="simbolo" aria-hidden="true">🍞</div>
-              <img id="larawan" class="larawan" alt="Larawan ng kard" decoding="async">
+    <div id="cards-view">
+      <section class="impormasyon" aria-label="Impormasyon ng kard">
+        <p id="bilang" class="bilang" aria-live="polite">1 / 185</p>
+        <progress id="pag-unlad" max="185" value="1" aria-label="Pag-unlad"></progress>
+        <p id="nalalaman" class="nalalaman">Nalaman na: 0 / 185</p>
+      </section>
+      <section class="kard-saklaw" aria-label="Mga kard ng salita">
+        <article id="kard" class="kard" tabindex="0" role="group" aria-label="Kard ng salita">
+          <div id="kard-loob" class="kard-loob">
+            <div class="kard-mukha kard-harap" aria-hidden="false">
+              <p id="kategorya" class="kategorya">Pagkain</p>
+              <div class="larawan-saklaw">
+                <div id="simbolo" class="simbolo" aria-hidden="true">🍞</div>
+                <img id="larawan" class="larawan" alt="Larawan ng kard" decoding="async">
+              </div>
+              <p class="tagubilin">Pindutin ang larawan para marinig ang salita o ang kard para makita ang kahulugan.</p>
             </div>
-            <p class="tagubilin">Pindutin ang kard para makita ang kahulugan.</p>
+            <div class="kard-mukha kard-likod" aria-hidden="true">
+              <p id="kategorya-likod" class="kategorya">Pagkain</p>
+              <div class="salita-liner">
+                <h2 id="salita" class="salita">Tinapay</h2>
+                <button id="pakinggan" type="button" class="pakinggan">
+                  <span aria-hidden="true">🔊</span>
+                  <span>Pakinggan</span>
+                </button>
+              </div>
+              <p id="bigkas" class="bigkas">ti-na-pay</p>
+              <p class="label">Kahulugan</p>
+              <p id="kahulugan" class="teksto"></p>
+              <p class="label">Halimbawa</p>
+              <div class="halimbawa-liner">
+                <p id="halimbawa" class="teksto"></p>
+                <button id="pakinggan-halimbawa" type="button" class="pakinggan-halimbawa">
+                  <span aria-hidden="true">🔊</span>
+                  <span>Pakinggan ang Halimbawa</span>
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="kard-mukha kard-likod" aria-hidden="true">
-            <p id="kategorya-likod" class="kategorya">Pagkain</p>
-            <div class="salita-liner">
-              <h2 id="salita" class="salita">Tinapay</h2>
-              <button id="pakinggan" type="button" class="pakinggan">
-                <span aria-hidden="true">🔊</span>
-                <span>Pakinggan</span>
-              </button>
-            </div>
-            <p id="bigkas" class="bigkas">ti-na-pay</p>
-            <p class="label">Kahulugan</p>
-            <p id="kahulugan" class="teksto"></p>
-            <p class="label">Halimbawa</p>
-            <div class="halimbawa-liner">
-              <p id="halimbawa" class="teksto"></p>
-              <button id="pakinggan-halimbawa" type="button" class="pakinggan-halimbawa">
-                <span aria-hidden="true">🔊</span>
-                <span>Pakinggan ang Halimbawa</span>
-              </button>
-            </div>
-          </div>
+        </article>
+        <a id="pinagmulan" class="pinagmulan" href="#" target="_blank" rel="noopener noreferrer">Pinagmulan ng larawan</a>
+      </section>
+      <nav class="kontroles" aria-label="Butones ng kard">
+        <button id="ipakita" type="button" class="pangunahin">Ipakita ang Kahulugan</button>
+        <button id="nakaraan" type="button">Nakaraan</button>
+        <button id="susunod" type="button">Susunod</button>
+        <button id="balasahin" type="button">Balasahin</button>
+        <button id="alam" type="button" class="nalalaman-button">Alam Ko Na</button>
+      </nav>
+    </div>
+    <section id="test-view" class="test-view" aria-label="Pagsusulit" hidden>
+      <h2>Pagsusulit</h2>
+      <div class="test-card">
+        <div id="test-image-wrap" class="larawan-saklaw test-image-wrap">
+          <div id="test-simbolo" class="simbolo" aria-hidden="true">🍞</div>
+          <img id="test-larawan" class="larawan" alt="Larawan ng pagsusulit" decoding="async">
         </div>
-      </article>
-      <a id="pinagmulan" class="pinagmulan" href="#" target="_blank" rel="noopener noreferrer">Pinagmulan ng larawan</a>
+        <p id="test-count" class="test-meta"></p>
+        <p id="test-level" class="test-meta"></p>
+        <label for="test-input" class="label">Sagot</label>
+        <input id="test-input" class="test-input" type="text" placeholder="I-type ang salita" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button id="test-check" type="button" class="pangunahin">Suriin</button>
+        <p id="test-feedback" class="status" role="status" aria-live="polite"></p>
+        <button id="test-next" type="button" hidden>Susunod</button>
+      </div>
     </section>
     <p id="status" class="status" role="status" aria-live="polite"></p>
-    <nav class="kontroles" aria-label="Butones ng kard">
-      <button id="ipakita" type="button" class="pangunahin">Ipakita ang Kahulugan</button>
-      <button id="nakaraan" type="button">Nakaraan</button>
-      <button id="susunod" type="button">Susunod</button>
-      <button id="balasahin" type="button">Balasahin</button>
-      <button id="alam" type="button" class="nalalaman-button">Alam Ko Na</button>
-    </nav>
   </main>
   <footer>
     <p>Gumagana kahit walang internet.</p>

@@ -29,6 +29,7 @@ jobs:
           node --check app.js
           node --check words.js
           node --check sw.js
+          node --check api/dictionary.js
       - name: Validate PWA files
         run: |
           python3 - <<'PY'
@@ -37,7 +38,7 @@ jobs:
 
           required = [
               'index.html', 'style.css', 'app.js', 'words.js', 'manifest.json',
-              'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png'
+              'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'api/dictionary.js'
           ]
           for name in required:
               assert Path(name).is_file(), name

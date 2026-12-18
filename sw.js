@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tagalog-kard-v8';
+const CACHE_NAME = 'tagalog-kard-v9';
 const APP_SHELL = [
   './',
   './index.html',
@@ -34,7 +34,12 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(event.request.url);
   const isLocal = url.origin === self.location.origin;
+  const isApi = isLocal && /\/api\//.test(url.pathname);
   const isImage = event.request.destination === 'image' && /(^|\.)(openmoji\.org|wikimedia\.org)$/.test(url.hostname);
+
+  if (isApi) {
+    return;
+  }
 
   if (!isLocal && !isImage) {
     return;

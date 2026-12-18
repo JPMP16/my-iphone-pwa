@@ -1,0 +1,298 @@
+:root {
+  color-scheme: light;
+  --pangunahin: #0f766e;
+  --pangunahin-madilim: #115e59;
+  --background: #f1f5f9;
+  --kard: #ffffff;
+  --teks: #0f172a;
+  --muta: #475569;
+  --hangganan: #cbd5e1;
+  --tagumpay: #15803d;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--teks);
+  padding-top: calc(env(safe-area-inset-top) + 1rem);
+  padding-right: calc(env(safe-area-inset-right) + 1rem);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  padding-left: calc(env(safe-area-inset-left) + 1rem);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  min-height: 3.25rem;
+  border: 1px solid var(--hangganan);
+  border-radius: 0.9rem;
+  background: var(--kard);
+  color: var(--teks);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible,
+.kard:focus-visible,
+a:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+.header {
+  max-width: 26rem;
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--pangunahin-madilim);
+  font-size: clamp(1.8rem, 8vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.header p {
+  margin: 0.35rem 0 0;
+  color: var(--muta);
+  font-size: 1.05rem;
+}
+
+.impormasyon {
+  max-width: 26rem;
+  margin: 0 auto 0.75rem;
+  text-align: center;
+}
+
+.bilang {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 1rem;
+  margin: 0.5rem 0;
+  accent-color: var(--pangunahin);
+}
+
+.nalamanan {
+  margin: 0;
+  color: var(--muta);
+  font-weight: 700;
+}
+
+.kard-saklaw {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.kard {
+  height: clamp(25rem, 62vh, 34rem);
+  perspective: 1200px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.kard-loob {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 450ms ease;
+}
+
+.kard-loob.nakabaliktad {
+  transform: rotateY(180deg);
+}
+
+.kard-mukha {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.25rem;
+  border: 1px solid var(--hangganan);
+  border-radius: 1.5rem;
+  background: var(--kard);
+  box-shadow: 0 1rem 2rem rgb(15 23 42 / 12%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.kard-likod {
+  overflow-y: auto;
+  transform: rotateY(180deg);
+}
+
+.kategorya {
+  align-self: center;
+  margin: 0 0 0.75rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: #ccfbf1;
+  color: var(--pangunahin-madilim);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.larawan-saklaw {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #e2e8f0;
+}
+
+.simbolo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(6rem, 30vw, 9rem);
+}
+
+.larawan {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tagubilin {
+  margin: 0.85rem 0 0;
+  color: var(--muta);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.salita {
+  margin: 0;
+  color: var(--pangunahin-madilim);
+  font-size: clamp(2.6rem, 13vw, 4rem);
+  line-height: 1.05;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.bigkas {
+  margin: 0.5rem 0 1rem;
+  color: var(--muta);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.label {
+  margin: 0.75rem 0 0.2rem;
+  color: var(--pangunahin-madilim);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.teksto {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.pinagmulan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  color: var(--pangunahin-madilim);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.status {
+  max-width: 26rem;
+  min-height: 1.5rem;
+  margin: 0.25rem auto;
+  color: var(--tagumpay);
+  font-weight: 700;
+  text-align: center;
+}
+
+.status:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.kontroles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 26rem;
+  margin: 0.75rem auto 0;
+}
+
+#ipakita,
+#balalahin,
+#alam {
+  grid-column: 1 / -1;
+}
+
+.pangunahin {
+  border-color: var(--pangunahin);
+  background: var(--pangunahin);
+  color: #ffffff;
+}
+
+.nalamanan-button.nalaman {
+  border-color: var(--tagumpay);
+  background: var(--tagumpay);
+  color: #ffffff;
+}
+
+footer {
+  max-width: 26rem;
+  margin: 1.25rem auto 0;
+  color: var(--muta);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+noscript p {
+  max-width: 26rem;
+  margin: 1rem auto;
+  color: #b91c1c;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kard-loob {
+    transition: none;
+  }
+}

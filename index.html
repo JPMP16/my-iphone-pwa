@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Isang simpleng paraan ng pag-aaral ng Tagalog gamit ang mga kard.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Tagalog">
+  <title>Tagalog: Mga Kard ng Salita</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="words.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Mga Kard ng Salita</h1>
+    <p>Matuto ng Tagalog</p>
+  </header>
+  <main>
+    <section class="impormasyon" aria-label="Impormasyon ng kard">
+      <p id="bilang" class="bilang" aria-live="polite">1 / 50</p>
+      <progress id="pag-unlad" max="50" value="1" aria-label="Pag-unlad"></progress>
+      <p id="nalalaman" class="nalalaman">Nalaman na: 0 / 50</p>
+    </section>
+    <section class="kard-saklaw" aria-label="Mga kard ng salita">
+      <article id="kard" class="kard" tabindex="0" role="button" aria-label="Ipakita ang kahulugan">
+        <div id="kard-loob" class="kard-loob">
+          <div class="kard-mukha kard-harap" aria-hidden="false">
+            <p id="kategorya" class="kategorya">Pagkain</p>
+            <div class="larawan-saklaw">
+              <div id="simbolo" class="simbolo" aria-hidden="true">🍞</div>
+              <img id="larawan" class="larawan" alt="Larawan ng kard" decoding="async">
+            </div>
+            <p class="tagubilin">Pindutin ang kard para makita ang kahulugan.</p>
+          </div>
+          <div class="kard-mukha kard-likod" aria-hidden="true">
+            <p id="kategorya-likod" class="kategorya">Pagkain</p>
+            <h2 id="salita" class="salita">Tinapay</h2>
+            <p id="bigkas" class="bigkas">ti-na-pay</p>
+            <p class="label">Kahulugan</p>
+            <p id="kahulugan" class="teksto"></p>
+            <p class="label">Halimbawa</p>
+            <p id="halimbawa" class="teksto"></p>
+          </div>
+        </div>
+      </article>
+      <a id="pinagmulan" class="pinagmulan" href="#" target="_blank" rel="noopener noreferrer">Pinagmulan ng larawan</a>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <nav class="kontroles" aria-label="Butones ng kard">
+      <button id="ipakita" type="button" class="pangunahin">Ipakita ang Kahulugan</button>
+      <button id="nakaraan" type="button">Nakaraan</button>
+      <button id="susunod" type="button">Susunod</button>
+      <button id="balalahin" type="button">Balahahin</button>
+      <button id="alam" type="button" class="nalalaman-button">Alam Ko Na</button>
+    </nav>
+  </main>
+  <footer>
+    <p>Gumagana kahit walang internet.</p>
+  </footer>
+  <noscript><p>Kailangan ang suporta sa programa para gumana ang mga kard.</p></noscript>
+</body>
+</html>

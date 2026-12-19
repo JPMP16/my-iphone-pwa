@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tagalog-kard-v11';
+const CACHE_NAME = 'tagalog-kard-v12';
 const APP_SHELL = [
   './',
   './index.html',

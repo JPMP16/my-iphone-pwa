@@ -18,6 +18,14 @@ function authorized(req) {
   return cronHeader === secret || bearer === secret;
 }
 
+function logError(event, error) {
+  const statusCode = error && (error.statusCode || error.status);
+  console.error(event, JSON.stringify({
+    name: error && error.name ? error.name : 'Error',
+    statusCode: typeof statusCode === 'number' ? statusCode : null
+  }));
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method && !['GET', 'POST'].includes(req.method)) {
@@ -38,6 +46,8 @@ module.exports = async (req, res) => {
     webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
     const records = await listSubscriptions();
     const today = new Date();
+    const dueCount = records.filter(record => isNotificationDue(record, today)).length;
+    console.log('word-of-day-send-started', JSON.stringify({ subscriptions: records.length, due: dueCount }));
     const date = today.toISOString().slice(0, 10);
     let sent = 0;
     let failed = 0;
@@ -64,6 +74,7 @@ module.exports = async (req, res) => {
         sent += 1;
       } catch (error) {
         failed += 1;
+        logError('word-of-day-delivery-error', error);
         const statusCode = error.statusCode || error.status;
         if (statusCode === 404 || statusCode === 410) {
           try {
@@ -73,8 +84,10 @@ module.exports = async (req, res) => {
         }
       }
     }
+    console.log('word-of-day-send-completed', JSON.stringify({ sent, failed }));
     return res.status(200).json({ sent, failed });
-  } catch {
+  } catch (error) {
+    logError('word-of-day-send-error', error);
     return res.status(503).json({ error: 'Hindi maipadala ang abiso.' });
   }
 };

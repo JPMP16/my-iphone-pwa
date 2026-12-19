@@ -76,6 +76,14 @@ const tabCollection = document.getElementById('tab-collection');
 const collectionProfile = document.getElementById('collection-profile');
 const collectionLegend = document.getElementById('collection-legend');
 const collectionList = document.getElementById('collection-list');
+const wordView = document.getElementById('word-view');
+const wordBack = document.getElementById('word-back');
+const wordCard = document.getElementById('word-card');
+const wordCategory = document.getElementById('word-category');
+const wordTitle = document.getElementById('word-title');
+const wordSymbol = document.getElementById('word-symbol');
+const wordImage = document.getElementById('word-image');
+const wordDefinition = document.getElementById('word-definition');
 const notificationView = document.getElementById('notification-view');
 const tabNotifications = document.getElementById('tab-notifications');
 const notificationFrequency = document.getElementById('notification-frequency');
@@ -93,6 +101,7 @@ let categoryIndex = 0;
 let indeks = 0;
 let nakabaliktad = false;
 let currentView = 'cards';
+let collectionWord = null;
 let testCategory = 'Lahat';
 let testWord = null;
 let testAnswered = false;
@@ -146,7 +155,7 @@ function loadLearned() {
 function loadAntas() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY_ANTIAS) || '{}');
-    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    return normalizeAntas(saved);
   } catch {
     return {};
   }
@@ -164,7 +173,7 @@ function normalizeProfile(profile) {
     id: String(profile.id),
     pangalan: String(profile.pangalan),
     nalalaman: Array.isArray(profile.nalalaman) ? profile.nalalaman : [],
-    antas: profile.antas && typeof profile.antas === 'object' && !Array.isArray(profile.antas) ? profile.antas : {}
+    antas: normalizeAntas(profile.antas)
   };
 }
 
@@ -250,13 +259,40 @@ function defaultRecord() {
   return { antas: 1, hulingAraw: null, araw: null, bilang: 0 };
 }
 
-function getRecord(word) {
-  if (!antas[word]) {
-    antas[word] = defaultRecord();
+function clampAntas(value) {
+  return Math.min(8, Math.max(1, Number(value) || 1));
+}
+
+function normalizeAntasRecord(record) {
+  const base = defaultRecord();
+  if (typeof record === 'number') {
+    return { ...base, antas: clampAntas(record) };
   }
-  const record = antas[word];
-  record.antas = Math.min(8, Math.max(1, Number(record.antas) || 1));
-  record.bilang = Number(record.bilang) || 0;
+  if (!record || typeof record !== 'object' || Array.isArray(record)) {
+    return base;
+  }
+  return {
+    ...base,
+    ...record,
+    antas: clampAntas(record.antas ?? record.level),
+    bilang: Number(record.bilang) || 0
+  };
+}
+
+function normalizeAntas(records) {
+  const normalized = {};
+  if (!records || typeof records !== 'object' || Array.isArray(records)) {
+    return normalized;
+  }
+  Object.entries(records).forEach(([word, record]) => {
+    normalized[word] = normalizeAntasRecord(record);
+  });
+  return normalized;
+}
+
+function getRecord(word) {
+  const record = normalizeAntasRecord(antas[word]);
+  antas[word] = record;
   return record;
 }
 
@@ -309,7 +345,10 @@ function recordCorrect(word) {
     record.hulingAraw = today;
     leveledUp = record.antas > previousLevel;
   }
-  saveAntas();
+  const saved = saveAntas();
+  if (!saved) {
+    statusElement.textContent = 'Naitala ang antas, pero hindi ma-imbak sa aparatong ito.';
+  }
   scheduleNotificationSync();
   return { antas: record.antas, leveledUp };
 }
@@ -784,6 +823,9 @@ function switchProfile(id) {
   if (currentView === 'collection') {
     renderCollection();
   }
+  if (currentView === 'word' && collectionWord) {
+    openCollectionWord(collectionWord);
+  }
   renderProfileList();
   scheduleNotificationSync();
   profileStatus.textContent = `Napili ang ${profile.pangalan}.`;
@@ -819,14 +861,16 @@ function addProfile() {
   if (currentView === 'collection') {
     renderCollection();
   }
+  if (currentView === 'word' && collectionWord) {
+    openCollectionWord(collectionWord);
+  }
   renderProfileList();
   scheduleNotificationSync();
   profileStatus.textContent = `Nagdagdag ng ${name}.`;
 }
 
 function getCardLevel(word) {
-  const record = antas[word.salita];
-  return record ? Math.min(8, Math.max(1, Number(record.antas) || 1)) : 1;
+  return normalizeAntasRecord(antas[word.salita]).antas;
 }
 
 function getCollectionLevel(word) {
@@ -842,6 +886,20 @@ function renderCollectionLegend() {
     item.setAttribute('aria-label', `Antas ${index}`);
     collectionLegend.appendChild(item);
   });
+}
+
+function openCollectionWord(word) {
+  collectionWord = word;
+  const levelInfo = KOLEKSYON_ANTAS[getCollectionLevel(word)];
+  wordCard.className = `word-card ${levelInfo.klase}`;
+  wordCategory.textContent = word.kategorya;
+  wordTitle.textContent = capitalize(word.salita);
+  wordSymbol.textContent = word.simbolo;
+  wordImage.style.display = 'block';
+  wordImage.alt = `Larawan ng ${word.salita}`;
+  wordImage.src = word.larawan;
+  wordDefinition.textContent = word.kahulugan;
+  switchView('word');
 }
 
 function renderCollection() {
@@ -875,16 +933,14 @@ function renderCollection() {
     categoryWords.forEach(word => {
       const level = getCollectionLevel(word);
       const levelInfo = KOLEKSYON_ANTAS[level];
-      const item = document.createElement('div');
+      const item = document.createElement('button');
+      item.type = 'button';
       item.className = `collection-card ${levelInfo.klase}`;
+      item.setAttribute('aria-label', `Buksan ang ${word.salita}`);
       const wordElement = document.createElement('span');
       wordElement.textContent = capitalize(word.salita);
-      const levelElement = document.createElement('span');
-      levelElement.className = 'collection-level';
-      levelElement.textContent = `${levelInfo.simbolo} Antas: ${level}`;
-      levelElement.setAttribute('aria-label', `Antas ${level}`);
       item.appendChild(wordElement);
-      item.appendChild(levelElement);
+      item.addEventListener('click', () => openCollectionWord(word));
       grid.appendChild(item);
     });
     details.appendChild(grid);
@@ -1026,6 +1082,20 @@ async function enableNotifications() {
     if (!config.publicKey) {
       throw new Error('Walang public key.');
     }
+    if (config.configuration) {
+      if (!config.configuration.redis) {
+        notificationStatus.textContent = 'Hindi nakatakda ang imbakan ng abiso.';
+        return;
+      }
+      if (!config.configuration.vapid) {
+        notificationStatus.textContent = 'Hindi kumpleto ang VAPID na setting.';
+        return;
+      }
+      if (!config.configuration.cron) {
+        notificationStatus.textContent = 'Hindi nakatakda ang iskedyul ng abiso.';
+        return;
+      }
+    }
     const registration = await navigator.serviceWorker.ready;
     let subscription = await registration.pushManager.getSubscription();
     if (!subscription) {
@@ -1137,24 +1207,27 @@ function switchView(view) {
   const isProfiles = view === 'profiles';
   const isDictionary = view === 'dictionary';
   const isCollection = view === 'collection';
+  const isWord = view === 'word';
   const isNotifications = view === 'notifications';
+  const showCollectionTab = isCollection || isWord;
   cardsView.hidden = !isCards;
   testView.hidden = !isTest;
   profileView.hidden = !isProfiles;
   dictionaryView.hidden = !isDictionary;
   collectionView.hidden = !isCollection;
+  wordView.hidden = !isWord;
   notificationView.hidden = !isNotifications;
   tabCards.classList.toggle('active', isCards);
   tabTest.classList.toggle('active', isTest);
   tabProfiles.classList.toggle('active', isProfiles);
   tabDictionary.classList.toggle('active', isDictionary);
-  tabCollection.classList.toggle('active', isCollection);
+  tabCollection.classList.toggle('active', showCollectionTab);
   tabNotifications.classList.toggle('active', isNotifications);
   tabCards.setAttribute('aria-selected', String(isCards));
   tabTest.setAttribute('aria-selected', String(isTest));
   tabProfiles.setAttribute('aria-selected', String(isProfiles));
   tabDictionary.setAttribute('aria-selected', String(isDictionary));
-  tabCollection.setAttribute('aria-selected', String(isCollection));
+  tabCollection.setAttribute('aria-selected', String(showCollectionTab));
   tabNotifications.setAttribute('aria-selected', String(isNotifications));
   if (isCards) {
     render();
@@ -1175,6 +1248,8 @@ function switchView(view) {
   } else if (isCollection) {
     itigilPagsasalita();
     renderCollection();
+  } else if (isWord) {
+    itigilPagsasalita();
   } else if (isNotifications) {
     itigilPagsasalita();
     renderNotificationSettings();
@@ -1193,6 +1268,12 @@ function imageEvents() {
   });
   testLarawan.addEventListener('error', () => {
     testLarawan.style.display = 'none';
+  });
+  wordImage.addEventListener('load', () => {
+    wordImage.style.display = 'block';
+  });
+  wordImage.addEventListener('error', () => {
+    wordImage.style.display = 'none';
   });
 }
 
@@ -1294,6 +1375,7 @@ profileNameInput.addEventListener('keydown', event => {
 });
 dictionarySearch.addEventListener('click', performDictionarySearch);
 dictionaryBack.addEventListener('click', () => switchView('cards'));
+wordBack.addEventListener('click', () => switchView('collection'));
 dictionaryInput.addEventListener('keydown', event => {
   if (event.key === 'Enter') {
     event.preventDefault();

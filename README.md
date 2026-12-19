@@ -18,6 +18,12 @@ The Redis store contains the push endpoint, subscription keys, selected frequenc
 
 On iOS 16.4 or later, add the PWA to the Home Screen before enabling notifications. Push support and permission are controlled by the device and browser.
 
+### Debugging notifications
+
+Check **Vercel → Functions → `/api/notifications/send`** for `word-of-day-send-started` and `word-of-day-send-completed` logs. The logs contain subscription/due counts and safe error names/status codes, not credentials or subscription endpoints. `GET /api/notifications?action=config` also returns boolean configuration checks for Redis, VAPID, and cron.
+
+Common causes are missing `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` (a `REDIS_URL` alone is not sufficient), incomplete VAPID settings, a missing `CRON_SECRET`, a disabled frequency, or testing a preview rather than the production deployment.
+
 ### Local checks
 
 ```sh

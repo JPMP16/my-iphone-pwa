@@ -77,7 +77,7 @@ jobs:
               assert Path(icon['src']).is_file(), icon['src']
 
           html = Path('index.html').read_text(encoding='utf-8')
-          for label in ['Ipakita ang Kahulugan', 'Susunod', 'Nakaraan', 'Balasahin', 'Alam Ko Na', 'Pakinggan', 'Pakinggan ang Halimbawa', 'Mga Kard', 'Pagsusulit', 'Suriin', 'I-type ang salita', 'Sagot', 'Piliin ang Kategorya', 'Mga Tao', 'Pangalan', 'Magdagdag ng Tao', 'I-type ang pangalan', 'Diksyunaryo', 'Hanapin ang salita', 'Hanapin', 'Bumalik sa Kard', 'Koleksyon', 'Kulay ng Antas', 'Abiso', 'Salita ng Araw', 'Dalas ng Abiso', 'Buksan ang Abiso', 'Itigil ang Abiso']:
+          for label in ['Ipakita ang Kahulugan', 'Susunod', 'Nakaraan', 'Balasahin', 'Alam Ko Na', 'Pakinggan', 'Pakinggan ang Halimbawa', 'Mga Kard', 'Pagsusulit', 'Suriin', 'I-type ang salita', 'Sagot', 'Piliin ang Kategorya', 'Mga Tao', 'Pangalan', 'Magdagdag ng Tao', 'I-type ang pangalan', 'Diksyunaryo', 'Hanapin ang salita', 'Hanapin', 'Bumalik sa Kard', 'Koleksyon', 'Kulay ng Antas', 'Abiso', 'Salita ng Araw', 'Dalas ng Abiso', 'Buksan ang Abiso', 'Itigil ang Abiso', 'Bumalik sa Koleksyon']:
               assert label in html, label
 
           print('PWA validation passed')

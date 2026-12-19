@@ -581,6 +581,38 @@ button:disabled {
   font-weight: 700;
 }
 
+.word-view {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+#word-back {
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.word-card {
+  padding: 1.25rem;
+  border: 3px solid;
+  border-radius: 1.5rem;
+  background: var(--kard);
+}
+
+.word-title {
+  margin: 0 0 1rem;
+  color: var(--pangunahin-madilim);
+  font-size: clamp(2rem, 10vw, 3.5rem);
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.word-image-wrap {
+  flex: none;
+  height: 16rem;
+  margin-bottom: 1rem;
+}
+
 .collection-view {
   max-width: 26rem;
   margin: 0 auto;
@@ -648,8 +680,10 @@ button:disabled {
 .collection-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.5rem;
+  width: 100%;
+  text-align: left;
   min-height: 3rem;
   padding: 0.5rem;
   border: 3px solid;

@@ -51,10 +51,15 @@ module.exports = async (req, res) => {
   try {
     if (req.method === 'GET') {
       const publicKey = process.env.VAPID_PUBLIC_KEY;
+      const configuration = {
+        redis: Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN),
+        vapid: Boolean(publicKey && process.env.VAPID_PRIVATE_KEY && process.env.VAPID_SUBJECT),
+        cron: Boolean(process.env.CRON_SECRET)
+      };
       if (!publicKey) {
-        return res.status(503).json({ error: 'Hindi pa naka-configure ang server ng abiso.' });
+        return res.status(503).json({ error: 'Hindi pa naka-configure ang server ng abiso.', configuration });
       }
-      return res.status(200).json({ publicKey });
+      return res.status(200).json({ publicKey, configuration });
     }
     if (req.method === 'POST') {
       const body = await readBody(req);
@@ -92,7 +97,12 @@ module.exports = async (req, res) => {
     }
     res.setHeader('Allow', 'GET, POST, DELETE');
     return res.status(405).json({ error: 'Hindi suportado ang paraan na ito.' });
-  } catch {
+  } catch (error) {
+    const statusCode = error && (error.statusCode || error.status);
+    console.error('notification-subscription-error', JSON.stringify({
+      name: error && error.name ? error.name : 'Error',
+      statusCode: typeof statusCode === 'number' ? statusCode : null
+    }));
     return res.status(503).json({ error: 'Hindi ma-access ang imbakan ng abiso.' });
   }
 };

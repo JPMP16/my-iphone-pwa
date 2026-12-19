@@ -44,7 +44,7 @@ module.exports = async (req, res) => {
     return res.status(503).json({ error: 'Hindi pa naka-configure ang VAPID.' });
   }
   try {
-    const webpush = require('web-push');
+    const webpush = await import('web-push');
     webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
     const records = await listSubscriptions();
     const today = new Date();

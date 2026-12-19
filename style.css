@@ -303,6 +303,10 @@ progress {
   text-align: center;
 }
 
+.status.error {
+  color: #b91c1c;
+}
+
 .status:empty {
   min-height: 0;
   margin: 0;

@@ -4,6 +4,7 @@ const KEY_PROFILES = 'tagalog-kard-profiles-v1';
 const KEY_CURRENT_PROFILE = 'tagalog-kard-current-profile-v1';
 const KEY_DICTIONARY_CACHE = 'tagalog-kard-dictionary-cache-v1';
 const KEY_NOTIFICATION_FREQUENCY = 'tagalog-kard-notification-frequency-v1';
+const AUDIO_CACHE_NAME = 'tagalog-kard-audio-v1';
 const INTERVALS = [1, 1, 1, 2, 4, 7, 14, 28];
 const KOLEKSYON_ANTAS = [
   { simbolo: '⚪', klase: 'antas-1' },
@@ -110,6 +111,10 @@ let touchStart = null;
 let suppressClick = false;
 let speechId = 0;
 let warnedNoTagalogVoice = false;
+let activeAudio = null;
+let activeAudioUrl = null;
+const pendingSpeech = new Map();
+const prefetchedSpeech = new Set();
 let dictionarySearchId = 0;
 let dictionaryCache = loadDictionaryCache();
 let notificationSyncTimer = null;
@@ -503,23 +508,171 @@ function piliinTinig() {
     null;
 }
 
+function releaseAudio(audio, url) {
+  if (activeAudio === audio) {
+    activeAudio = null;
+  }
+  if (activeAudioUrl === url) {
+    activeAudioUrl = null;
+  }
+  URL.revokeObjectURL(url);
+}
+
 function itigilPagsasalita() {
   speechId += 1;
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
+  if (activeAudio) {
+    activeAudio.onended = null;
+    activeAudio.onerror = null;
+    activeAudio.pause();
+  }
+  if (activeAudioUrl) {
+    URL.revokeObjectURL(activeAudioUrl);
+  }
+  activeAudio = null;
+  activeAudioUrl = null;
   document.querySelectorAll('.nagsasalita').forEach(element => {
     element.classList.remove('nagsasalita');
   });
 }
 
-function magsalita(text, element) {
-  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-    statusElement.textContent = 'Hindi suportado ang pagbigkas sa aparatong ito.';
+function speechCacheKey(text) {
+  const url = new URL('api/speech', window.location.href);
+  url.searchParams.set('text', text);
+  return url.href;
+}
+
+async function getCachedSpeech(key) {
+  if (!('caches' in window)) {
+    return null;
+  }
+  try {
+    const cache = await window.caches.open(AUDIO_CACHE_NAME);
+    const response = await cache.match(key);
+    if (!response || !response.ok) {
+      return null;
+    }
+    const contentType = response.headers.get('Content-Type') || '';
+    if (!contentType.toLowerCase().startsWith('audio/')) {
+      return null;
+    }
+    const blob = await response.blob();
+    return blob.size ? blob : null;
+  } catch {
+    return null;
+  }
+}
+
+async function saveSpeech(key, blob, contentType) {
+  if (!('caches' in window)) {
     return;
   }
-  itigilPagsasalita();
-  const currentId = speechId;
+  try {
+    const cache = await window.caches.open(AUDIO_CACHE_NAME);
+    await cache.put(key, new Response(blob, {
+      status: 200,
+      headers: { 'Content-Type': contentType }
+    }));
+  } catch {
+  }
+}
+
+function getSpeechAudio(text) {
+  const key = speechCacheKey(text);
+  if (pendingSpeech.has(key)) {
+    return pendingSpeech.get(key);
+  }
+  const request = (async () => {
+    const cached = await getCachedSpeech(key);
+    if (cached) {
+      return cached;
+    }
+    if (navigator.onLine === false) {
+      return null;
+    }
+    try {
+      const response = await fetch(key, { headers: { Accept: 'audio/mpeg' } });
+      if (!response.ok) {
+        return null;
+      }
+      const contentType = response.headers.get('Content-Type') || '';
+      if (!contentType.toLowerCase().startsWith('audio/')) {
+        return null;
+      }
+      const blob = await response.blob();
+      if (!blob.size) {
+        return null;
+      }
+      await saveSpeech(key, blob, contentType);
+      return blob;
+    } catch {
+      return null;
+    }
+  })();
+  pendingSpeech.set(key, request);
+  request.then(() => pendingSpeech.delete(key), () => pendingSpeech.delete(key));
+  return request;
+}
+
+function prefetchSpeech(text) {
+  if (!text || navigator.onLine === false || prefetchedSpeech.has(text)) {
+    return;
+  }
+  prefetchedSpeech.add(text);
+  getSpeechAudio(text).catch(() => {
+  });
+}
+
+async function playSavedSpeech(blob, element, currentId) {
+  const url = URL.createObjectURL(blob);
+  let audio;
+  try {
+    audio = new Audio(url);
+  } catch {
+    URL.revokeObjectURL(url);
+    return false;
+  }
+  activeAudio = audio;
+  activeAudioUrl = url;
+  audio.onended = () => {
+    releaseAudio(audio, url);
+    if (currentId === speechId) {
+      element.classList.remove('nagsasalita');
+    }
+  };
+  audio.onerror = () => {
+    releaseAudio(audio, url);
+    if (currentId === speechId) {
+      element.classList.remove('nagsasalita');
+    }
+  };
+  try {
+    await audio.play();
+    if (currentId !== speechId) {
+      audio.pause();
+      releaseAudio(audio, url);
+      return true;
+    }
+    element.classList.add('nagsasalita');
+    return true;
+  } catch {
+    releaseAudio(audio, url);
+    if (currentId === speechId) {
+      element.classList.remove('nagsasalita');
+    }
+    return currentId !== speechId;
+  }
+}
+
+function magsalitaSaAparato(text, element, currentId) {
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    if (currentId === speechId) {
+      statusElement.textContent = 'Hindi suportado ang pagbigkas sa aparatong ito.';
+    }
+    return;
+  }
   const Utterance = window.SpeechSynthesisUtterance;
   const utterance = new Utterance(text);
   const voice = piliinTinig();
@@ -556,6 +709,30 @@ function magsalita(text, element) {
   window.speechSynthesis.speak(utterance);
 }
 
+async function magsalita(text, element) {
+  itigilPagsasalita();
+  const currentId = speechId;
+  let blob = null;
+  try {
+    blob = await getSpeechAudio(text);
+  } catch {
+  }
+  if (currentId !== speechId) {
+    return;
+  }
+  if (blob) {
+    let started = false;
+    try {
+      started = await playSavedSpeech(blob, element, currentId);
+    } catch {
+    }
+    if (started || currentId !== speechId) {
+      return;
+    }
+  }
+  magsalitaSaAparato(text, element, currentId);
+}
+
 function updateFlip() {
   kardLoob.classList.toggle('nakabaliktad', nakabaliktad);
   harap.setAttribute('aria-hidden', String(nakabaliktad));
@@ -590,6 +767,8 @@ function render() {
   alamButton.setAttribute('aria-pressed', String(isLearned));
   statusElement.textContent = '';
   updateFlip();
+  prefetchSpeech(word.salita);
+  prefetchSpeech(word.halimbawa);
 }
 
 function toggleFlip() {

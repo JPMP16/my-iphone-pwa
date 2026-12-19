@@ -14,7 +14,7 @@ The Redis store contains the push endpoint, subscription keys, selected frequenc
 
 ### Deployment
 
-`vercel.json` builds the static files into `dist` and schedules `/api/notifications/send` daily at `01:00 UTC`. Each subscription has its own frequency: daily, every two days, every seven days, or disabled. Vercel plan requirements for Cron and Redis should be confirmed in the project dashboard.
+`vercel.json` builds the static files into `dist` and schedules `/api/notifications/send` daily at `12:00 UTC` (midday UTC). Each subscription has its own frequency: daily, every two days, every seven days, or disabled. Vercel plan requirements for Cron and Redis should be confirmed in the project dashboard.
 
 On iOS 16.4 or later, add the PWA to the Home Screen before enabling notifications. Push support and permission are controlled by the device and browser.
 

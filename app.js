@@ -105,6 +105,7 @@ let collectionWord = null;
 let testCategory = 'Lahat';
 let testWord = null;
 let testAnswered = false;
+let testAdvanceTimer = null;
 let touchStart = null;
 let suppressClick = false;
 let speechId = 0;
@@ -715,7 +716,16 @@ function updateTestMeta() {
   testLevel.textContent = `Antas: ${record.antas}`;
 }
 
+function clearTestAdvance() {
+  if (testAdvanceTimer !== null) {
+    clearTimeout(testAdvanceTimer);
+    testAdvanceTimer = null;
+  }
+}
+
 function renderTest() {
+  clearTestAdvance();
+  testFeedback.classList.remove('error');
   if (!testWord) {
     testImageWrap.hidden = true;
     testInput.value = '';
@@ -742,6 +752,7 @@ function renderTest() {
 }
 
 function pickTestWord() {
+  clearTestAdvance();
   const dueWords = MGA_SALITA.filter(word =>
     (testCategory === 'Lahat' || word.kategorya === testCategory) && isDue(word)
   );
@@ -769,11 +780,18 @@ function checkTestAnswer() {
   const isCorrect = testInput.value.trim().toLowerCase() === testWord.salita;
   testInput.disabled = true;
   testCheck.disabled = true;
-  testNext.hidden = false;
+  testFeedback.classList.toggle('error', !isCorrect);
   if (isCorrect) {
     const result = recordCorrect(testWord);
     testFeedback.textContent = result.leveledUp ? `Tama! Antas na: ${result.antas}.` : 'Tama!';
+    testNext.hidden = true;
+    clearTestAdvance();
+    testAdvanceTimer = setTimeout(() => {
+      testAdvanceTimer = null;
+      pickTestWord();
+    }, 800);
   } else {
+    testNext.hidden = false;
     testFeedback.textContent = `Ang tamang salita ay “${testWord.salita}”.`;
   }
   updateTestMeta();
@@ -1201,6 +1219,7 @@ function loadInitialCard() {
 }
 
 function switchView(view) {
+  clearTestAdvance();
   currentView = view;
   const isCards = view === 'cards';
   const isTest = view === 'test';

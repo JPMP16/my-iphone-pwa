@@ -1,4 +1,3 @@
-const webpush = require('web-push');
 const {
   listSubscriptions,
   saveSubscription,
@@ -20,9 +19,11 @@ function authorized(req) {
 
 function logError(event, error) {
   const statusCode = error && (error.statusCode || error.status);
+  const code = error && typeof error.code === 'string' && /^[A-Z0-9_]+$/.test(error.code) ? error.code : null;
   console.error(event, JSON.stringify({
     name: error && error.name ? error.name : 'Error',
-    statusCode: typeof statusCode === 'number' ? statusCode : null
+    statusCode: typeof statusCode === 'number' ? statusCode : null,
+    code
   }));
 }
 
@@ -43,6 +44,7 @@ module.exports = async (req, res) => {
     return res.status(503).json({ error: 'Hindi pa naka-configure ang VAPID.' });
   }
   try {
+    const webpush = require('web-push');
     webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
     const records = await listSubscriptions();
     const today = new Date();

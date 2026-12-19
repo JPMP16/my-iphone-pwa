@@ -27,6 +27,7 @@
     <button id="tab-profiles" class="tab" type="button" aria-selected="false">Mga Tao</button>
     <button id="tab-dictionary" class="tab" type="button" aria-selected="false">Diksyunaryo</button>
     <button id="tab-collection" class="tab" type="button" aria-selected="false">Koleksyon</button>
+    <button id="tab-notifications" class="tab" type="button" aria-selected="false">Abiso</button>
   </nav>
   <main>
     <div id="cards-view">
@@ -130,6 +131,21 @@
       <p class="label">Kulay ng Antas</p>
       <div id="collection-legend" class="collection-legend" aria-label="Kulay ng antas"></div>
       <div id="collection-list" class="collection-list"></div>
+    </section>
+    <section id="notification-view" class="notification-view" aria-label="Abiso ng Salita ng Araw" hidden>
+      <h2>Salita ng Araw</h2>
+      <p class="test-meta">Piliin ang mga kard na may pinakamababang antas para sa paalala.</p>
+      <label for="notification-frequency" class="label">Dalas ng Abiso</label>
+      <select id="notification-frequency" class="test-input">
+        <option value="1">Araw-araw</option>
+        <option value="2">Tuwing 2 araw</option>
+        <option value="7">Tuwing 7 araw</option>
+        <option value="0">Hinding-hindi</option>
+      </select>
+      <button id="notification-enable" type="button" class="pangunahin">Buksan ang Abiso</button>
+      <button id="notification-disable" type="button" hidden>Itigil ang Abiso</button>
+      <p id="notification-status" class="status" role="status" aria-live="polite"></p>
+      <p class="test-meta">Sa iPhone, idagdag muna ang programa sa screen ng tahanan.</p>
     </section>
     <p id="status" class="status" role="status" aria-live="polite"></p>
   </main>

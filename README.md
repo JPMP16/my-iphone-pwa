@@ -1,1 +1,32 @@
 # my-iphone-pwa
+
+## Salita ng Araw web push
+
+The PWA can subscribe a device to personalized **Salita ng Araw** notifications. The sender chooses randomly from the words at the current profile's lowest card level, includes the word and its Tagalog description, and opens that flashcard when the notification is clicked.
+
+### Required services
+
+- A Vercel Redis integration powered by Upstash. Configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in the Vercel project environment.
+- A VAPID key pair generated locally with the `web-push` package. Set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `VAPID_SUBJECT` in Vercel. The private key must never be committed or exposed in the browser.
+- A strong random `CRON_SECRET` in Vercel. It protects the scheduled sender endpoint.
+
+The Redis store contains the push endpoint, subscription keys, selected frequency, profile identifier, and the word/level data needed for personalization. It does not contain VAPID private keys.
+
+### Deployment
+
+`vercel.json` builds the static files into `dist` and schedules `/api/notifications/send` daily at `01:00 UTC`. Each subscription has its own frequency: daily, every two days, every seven days, or disabled. Vercel plan requirements for Cron and Redis should be confirmed in the project dashboard.
+
+On iOS 16.4 or later, add the PWA to the Home Screen before enabling notifications. Push support and permission are controlled by the device and browser.
+
+### Local checks
+
+```sh
+npm ci
+npm test
+npm run check
+npm run build
+```
+
+## Tagalog speech fallback
+
+If the device has no Filipino voice, install one in its text-to-speech settings if available. Otherwise, use prerecorded word/example audio or a neural Tagalog text-to-speech provider through a backend. The browser's `speechSynthesis` API cannot create a missing Tagalog voice.

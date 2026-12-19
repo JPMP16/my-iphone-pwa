@@ -1,0 +1,14 @@
+{
+  "name": "my-iphone-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check app.js && node --check words.js && node --check sw.js && node --check api/dictionary.js && node --check api/notifications/index.js && node --check api/notifications/send.js && node --check lib/push-store.js && node --check lib/push-utils.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "web-push": "^4.0.0"
+  }
+}

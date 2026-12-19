@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tagalog-kard-v10';
+const CACHE_NAME = 'tagalog-kard-v11';
 const APP_SHELL = [
   './',
   './index.html',
@@ -25,6 +25,52 @@ self.addEventListener('activate', event => {
       .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener('push', event => {
+  let payload = {};
+  if (event.data) {
+    const text = event.data.text();
+    try {
+      payload = JSON.parse(text);
+    } catch {
+      payload = { body: text };
+    }
+  }
+  if (!payload || typeof payload !== 'object') {
+    payload = {};
+  }
+  const data = payload.data || {};
+  const icon = new URL(payload.icon || './icon-192.png', self.registration.scope).href;
+  const badge = new URL(payload.badge || './icon-192.png', self.registration.scope).href;
+  event.waitUntil(self.registration.showNotification(payload.title || 'Salita ng Araw', {
+    body: payload.body || '',
+    icon,
+    badge,
+    tag: payload.tag || 'salita-ng-araw',
+    data
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const data = event.notification.data || {};
+  const targetUrl = new URL(data.url || './', self.registration.scope).href;
+  event.waitUntil((async () => {
+    const windowClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of windowClients) {
+      if (client.url.startsWith(self.registration.scope)) {
+        await client.focus();
+        if (data.word) {
+          client.postMessage({ type: 'open-card', word: data.word });
+        } else if (typeof client.navigate === 'function') {
+          await client.navigate(targetUrl);
+        }
+        return;
+      }
+    }
+    await self.clients.openWindow(targetUrl);
+  })());
 });
 
 self.addEventListener('fetch', event => {

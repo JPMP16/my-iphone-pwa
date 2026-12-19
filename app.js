@@ -3,6 +3,7 @@ const KEY_ANTIAS = 'tagalog-kard-antias-v1';
 const KEY_PROFILES = 'tagalog-kard-profiles-v1';
 const KEY_CURRENT_PROFILE = 'tagalog-kard-current-profile-v1';
 const KEY_DICTIONARY_CACHE = 'tagalog-kard-dictionary-cache-v1';
+const KEY_NOTIFICATION_FREQUENCY = 'tagalog-kard-notification-frequency-v1';
 const INTERVALS = [1, 1, 1, 2, 4, 7, 14, 28];
 const KOLEKSYON_ANTAS = [
   { simbolo: '⚪', klase: 'antas-1' },
@@ -75,6 +76,12 @@ const tabCollection = document.getElementById('tab-collection');
 const collectionProfile = document.getElementById('collection-profile');
 const collectionLegend = document.getElementById('collection-legend');
 const collectionList = document.getElementById('collection-list');
+const notificationView = document.getElementById('notification-view');
+const tabNotifications = document.getElementById('tab-notifications');
+const notificationFrequency = document.getElementById('notification-frequency');
+const notificationEnable = document.getElementById('notification-enable');
+const notificationDisable = document.getElementById('notification-disable');
+const notificationStatus = document.getElementById('notification-status');
 
 const kategories = [...new Set(MGA_SALITA.map(word => word.kategorya))];
 let profiles = [];
@@ -95,6 +102,7 @@ let speechId = 0;
 let warnedNoTagalogVoice = false;
 let dictionarySearchId = 0;
 let dictionaryCache = loadDictionaryCache();
+let notificationSyncTimer = null;
 
 function loadDictionaryCache() {
   try {
@@ -302,6 +310,7 @@ function recordCorrect(word) {
     leveledUp = record.antas > previousLevel;
   }
   saveAntas();
+  scheduleNotificationSync();
   return { antas: record.antas, leveledUp };
 }
 
@@ -776,6 +785,7 @@ function switchProfile(id) {
     renderCollection();
   }
   renderProfileList();
+  scheduleNotificationSync();
   profileStatus.textContent = `Napili ang ${profile.pangalan}.`;
 }
 
@@ -810,6 +820,7 @@ function addProfile() {
     renderCollection();
   }
   renderProfileList();
+  scheduleNotificationSync();
   profileStatus.textContent = `Nagdagdag ng ${name}.`;
 }
 
@@ -881,6 +892,244 @@ function renderCollection() {
   });
 }
 
+function getNotificationFrequency() {
+  try {
+    const saved = localStorage.getItem(KEY_NOTIFICATION_FREQUENCY);
+    if (saved === null || saved === '') {
+      return 1;
+    }
+    const frequency = Number(saved);
+    return [0, 1, 2, 7].includes(frequency) ? frequency : 1;
+  } catch {
+    return 1;
+  }
+}
+
+function saveNotificationFrequency(frequency) {
+  try {
+    localStorage.setItem(KEY_NOTIFICATION_FREQUENCY, String(frequency));
+  } catch {
+  }
+}
+
+function pushNotificationsSupported() {
+  return 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window;
+}
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = window.atob(base64);
+  const output = new Uint8Array(rawData.length);
+  for (let index = 0; index < rawData.length; index += 1) {
+    output[index] = rawData.charCodeAt(index);
+  }
+  return output;
+}
+
+function getNotificationWords() {
+  return MGA_SALITA.map(word => ({
+    salita: word.salita,
+    kahulugan: word.kahulugan,
+    antas: getCardLevel(word)
+  }));
+}
+
+async function getPushSubscription() {
+  const registration = await navigator.serviceWorker.ready;
+  return registration.pushManager.getSubscription();
+}
+
+async function syncNotificationSubscription(subscription) {
+  const response = await fetch('api/notifications', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      subscription: subscription.toJSON(),
+      frequency: getNotificationFrequency(),
+      profileId: currentProfileId,
+      mgaSalita: getNotificationWords()
+    })
+  });
+  if (!response.ok) {
+    throw new Error('Hindi ma-imbak ang abiso.');
+  }
+}
+
+function scheduleNotificationSync() {
+  if (!pushNotificationsSupported() || window.Notification.permission !== 'granted') {
+    return;
+  }
+  clearTimeout(notificationSyncTimer);
+  notificationSyncTimer = setTimeout(async () => {
+    try {
+      const subscription = await getPushSubscription();
+      if (subscription) {
+        await syncNotificationSubscription(subscription);
+      }
+    } catch {
+    }
+  }, 1000);
+}
+
+async function renderNotificationSettings() {
+  notificationFrequency.value = String(getNotificationFrequency());
+  if (!pushNotificationsSupported()) {
+    notificationEnable.disabled = true;
+    notificationDisable.hidden = true;
+    notificationStatus.textContent = 'Hindi suportado ang abiso sa aparatong ito.';
+    return;
+  }
+  if (window.Notification.permission === 'denied') {
+    notificationEnable.disabled = true;
+    notificationDisable.hidden = true;
+    notificationStatus.textContent = 'Kailangan munang payagan ang abiso sa mga setting ng aparatong ito.';
+    return;
+  }
+  notificationEnable.disabled = false;
+  try {
+    const subscription = await getPushSubscription();
+    notificationDisable.hidden = !subscription;
+    notificationEnable.disabled = Boolean(subscription);
+    notificationStatus.textContent = subscription ? 'Naka-bukas ang abiso.' : '';
+  } catch {
+    notificationDisable.hidden = true;
+    notificationEnable.disabled = false;
+    notificationStatus.textContent = 'Hindi masuri ang kasalukuyang abiso.';
+  }
+}
+
+async function enableNotifications() {
+  if (!pushNotificationsSupported()) {
+    notificationStatus.textContent = 'Hindi suportado ang abiso sa aparatong ito.';
+    return;
+  }
+  const frequency = getNotificationFrequency();
+  if (!frequency) {
+    notificationStatus.textContent = 'Piliin muna ang dalas ng abiso.';
+    return;
+  }
+  notificationEnable.disabled = true;
+  let activated = false;
+  try {
+    const permission = await window.Notification.requestPermission();
+    if (permission !== 'granted') {
+      notificationStatus.textContent = 'Kailangan munang payagan ang abiso.';
+      return;
+    }
+    const configResponse = await fetch('api/notifications?action=config');
+    if (!configResponse.ok) {
+      notificationStatus.textContent = 'Hindi pa naka-configure ang server ng abiso.';
+      return;
+    }
+    const config = await configResponse.json();
+    if (!config.publicKey) {
+      throw new Error('Walang public key.');
+    }
+    const registration = await navigator.serviceWorker.ready;
+    let subscription = await registration.pushManager.getSubscription();
+    if (!subscription) {
+      subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(config.publicKey)
+      });
+    }
+    await syncNotificationSubscription(subscription);
+    saveNotificationFrequency(frequency);
+    activated = true;
+    notificationDisable.hidden = false;
+    notificationStatus.textContent = 'Naka-bukas ang abiso.';
+  } catch {
+    notificationStatus.textContent = window.Notification.permission === 'denied'
+      ? 'Kailangan munang payagan ang abiso sa mga setting ng aparatong ito.'
+      : 'Hindi maitakda ang abiso. Subukang muli.';
+    try {
+      const subscription = await getPushSubscription();
+      notificationDisable.hidden = !subscription;
+    } catch {
+    }
+  } finally {
+    notificationEnable.disabled = activated || !pushNotificationsSupported();
+  }
+}
+
+async function disableNotifications() {
+  let subscription = null;
+  try {
+    subscription = await getPushSubscription();
+  } catch {
+  }
+  if (subscription) {
+    try {
+      await fetch('api/notifications', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ endpoint: subscription.endpoint })
+      });
+    } catch {
+    }
+    try {
+      await subscription.unsubscribe();
+    } catch {
+      notificationStatus.textContent = 'Hindi maitigil ang abiso. Subukang muli.';
+      return;
+    }
+  }
+  saveNotificationFrequency(0);
+  notificationFrequency.value = '0';
+  notificationDisable.hidden = true;
+  notificationEnable.disabled = !pushNotificationsSupported();
+  notificationStatus.textContent = 'Naka-patay na ang abiso.';
+}
+
+async function changeNotificationFrequency() {
+  const frequency = Number(notificationFrequency.value);
+  saveNotificationFrequency(frequency);
+  if (!pushNotificationsSupported()) {
+    return;
+  }
+  try {
+    const subscription = await getPushSubscription();
+    if (!subscription) {
+      notificationStatus.textContent = frequency ? 'Naka-imbak ang dalas ng abiso.' : 'Naka-patay na ang abiso.';
+      return;
+    }
+    if (!frequency) {
+      await disableNotifications();
+      return;
+    }
+    await syncNotificationSubscription(subscription);
+    notificationStatus.textContent = 'Naitala ang bagong dalas.';
+  } catch {
+    notificationStatus.textContent = 'Hindi ma-update ang dalas ng abiso.';
+  }
+}
+
+function openCardByWord(wordName) {
+  const word = MGA_SALITA.find(item => item.salita === wordName);
+  if (!word) {
+    return false;
+  }
+  categoryIndex = kategories.indexOf(word.kategorya);
+  lista = MGA_SALITA.filter(item => item.kategorya === word.kategorya);
+  indeks = lista.findIndex(item => item.salita === word.salita);
+  nakabaliktad = true;
+  cardCategoryButton.textContent = `Kategorya: ${word.kategorya}`;
+  cardCategoryList.hidden = true;
+  cardCategoryButton.setAttribute('aria-expanded', 'false');
+  switchView('cards');
+  return true;
+}
+
+function loadInitialCard() {
+  const search = window.location ? window.location.search : '';
+  const linkedWord = new URLSearchParams(search).get('card');
+  if (linkedWord && openCardByWord(linkedWord)) {
+    return;
+  }
+  loadCategory(Math.floor(Math.random() * kategories.length), false, false, true);
+}
+
 function switchView(view) {
   currentView = view;
   const isCards = view === 'cards';
@@ -888,21 +1137,25 @@ function switchView(view) {
   const isProfiles = view === 'profiles';
   const isDictionary = view === 'dictionary';
   const isCollection = view === 'collection';
+  const isNotifications = view === 'notifications';
   cardsView.hidden = !isCards;
   testView.hidden = !isTest;
   profileView.hidden = !isProfiles;
   dictionaryView.hidden = !isDictionary;
   collectionView.hidden = !isCollection;
+  notificationView.hidden = !isNotifications;
   tabCards.classList.toggle('active', isCards);
   tabTest.classList.toggle('active', isTest);
   tabProfiles.classList.toggle('active', isProfiles);
   tabDictionary.classList.toggle('active', isDictionary);
   tabCollection.classList.toggle('active', isCollection);
+  tabNotifications.classList.toggle('active', isNotifications);
   tabCards.setAttribute('aria-selected', String(isCards));
   tabTest.setAttribute('aria-selected', String(isTest));
   tabProfiles.setAttribute('aria-selected', String(isProfiles));
   tabDictionary.setAttribute('aria-selected', String(isDictionary));
   tabCollection.setAttribute('aria-selected', String(isCollection));
+  tabNotifications.setAttribute('aria-selected', String(isNotifications));
   if (isCards) {
     render();
   } else if (isTest) {
@@ -922,6 +1175,9 @@ function switchView(view) {
   } else if (isCollection) {
     itigilPagsasalita();
     renderCollection();
+  } else if (isNotifications) {
+    itigilPagsasalita();
+    renderNotificationSettings();
   }
 }
 
@@ -1017,6 +1273,10 @@ tabTest.addEventListener('click', () => switchView('test'));
 tabProfiles.addEventListener('click', () => switchView('profiles'));
 tabDictionary.addEventListener('click', () => switchView('dictionary'));
 tabCollection.addEventListener('click', () => switchView('collection'));
+tabNotifications.addEventListener('click', () => switchView('notifications'));
+notificationEnable.addEventListener('click', enableNotifications);
+notificationDisable.addEventListener('click', disableNotifications);
+notificationFrequency.addEventListener('change', changeNotificationFrequency);
 testCheck.addEventListener('click', checkTestAnswer);
 testNext.addEventListener('click', pickTestWord);
 testInput.addEventListener('keydown', event => {
@@ -1042,6 +1302,11 @@ dictionaryInput.addEventListener('keydown', event => {
 });
 
 if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', event => {
+    if (event.data && event.data.type === 'open-card') {
+      openCardByWord(event.data.word);
+    }
+  });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {
       statusElement.textContent = 'Hindi maitakda ang suportang walang internet.';
@@ -1053,4 +1318,6 @@ buildCategoryOptions(cardCategoryList, false, selectCardCategory);
 buildCategoryOptions(testCategoryList, true, selectTestCategory);
 testCategoryButton.textContent = 'Lahat ng Kategorya';
 initializeProfiles();
-loadCategory(Math.floor(Math.random() * kategories.length), false, false, true);
+loadInitialCard();
+renderNotificationSettings();
+scheduleNotificationSync();

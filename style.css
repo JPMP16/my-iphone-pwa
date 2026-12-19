@@ -525,23 +525,32 @@ button:disabled {
   outline-offset: 2px;
 }
 
-.dictionary-view {
+.dictionary-view,
+.notification-view {
   max-width: 26rem;
   margin: 0 auto;
 }
 
-.dictionary-view h2 {
+.dictionary-view h2,
+.notification-view h2 {
   margin: 0 0 0.75rem;
   color: var(--pangunahin-madilim);
   text-align: center;
 }
 
 #dictionary-search,
-#dictionary-back {
+#dictionary-back,
+#notification-enable,
+#notification-disable {
   width: 100%;
 }
 
 #dictionary-back {
+  margin-top: 0.75rem;
+}
+
+#notification-enable,
+#notification-disable {
   margin-top: 0.75rem;
 }
 

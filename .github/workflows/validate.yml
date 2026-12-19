@@ -32,11 +32,13 @@ jobs:
           node --check words.js
           node --check sw.js
           node --check api/dictionary.js
+          node --check api/speech.js
           node --check api/notifications/index.js
           node --check api/notifications/send.js
           node --check lib/push-store.js
           node --check lib/push-utils.js
-      - name: Test notification helpers
+          node --check lib/speech-utils.js
+      - name: Run tests
         run: npm test
       - name: Build static PWA
         run: npm run build
@@ -49,8 +51,8 @@ jobs:
           required = [
               'index.html', 'style.css', 'app.js', 'words.js', 'manifest.json',
               'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'api/dictionary.js',
-              'api/notifications/index.js', 'api/notifications/send.js',
-              'lib/push-store.js', 'lib/push-utils.js', 'package.json', 'package-lock.json',
+              'api/speech.js', 'api/notifications/index.js', 'api/notifications/send.js',
+              'lib/push-store.js', 'lib/push-utils.js', 'lib/speech-utils.js', 'package.json', 'package-lock.json',
               'vercel.json', 'scripts/build.js'
           ]
           for name in required:

@@ -33,6 +33,14 @@ npm run check
 npm run build
 ```
 
-## Tagalog speech fallback
+## Online Tagalog speech and offline audio
 
-If the device has no Filipino voice, install one in its text-to-speech settings if available. Otherwise, use prerecorded word/example audio or a neural Tagalog text-to-speech provider through a backend. The browser's `speechSynthesis` API cannot create a missing Tagalog voice.
+The app checks its on-device audio cache first. While online, missing word and example clips are requested from `/api/speech` and successful MP3 responses are saved in Cache Storage for later offline playback. If a clip is not saved, the device is offline, or the request fails, the app uses the browser's `speechSynthesis` voice at a learner-friendly rate. Saved audio remains available when the service worker updates.
+
+To enable the generated Filipino voice, create an Azure AI Speech resource and configure these environment variables in Vercel:
+
+- `AZURE_SPEECH_KEY`: the Speech resource key; keep it server-only.
+- `AZURE_SPEECH_REGION`: the Speech resource region, such as `eastus`.
+- `AZURE_SPEECH_VOICE`: optional; defaults to `fil-PH-AngeloNeural`.
+
+The endpoint uses the Filipino neural voice and returns MP3 audio. Without these settings it returns a safe configuration error and the app continues to use the device voice. Do not commit the key or expose it in browser code. The browser's `speechSynthesis` API cannot create a missing Tagalog voice by itself.

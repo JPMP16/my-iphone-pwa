@@ -8,6 +8,7 @@ const files = [
   'style.css',
   'app.js',
   'words.js',
+  'audio-manifest.js',
   'manifest.json',
   'sw.js',
   'icon.svg',
@@ -20,3 +21,4 @@ fs.mkdirSync(output, { recursive: true });
 files.forEach(file => {
   fs.copyFileSync(path.join(root, file), path.join(output, file));
 });
+fs.cpSync(path.join(root, 'audio'), path.join(output, 'audio'), { recursive: true });

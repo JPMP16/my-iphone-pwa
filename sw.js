@@ -1,4 +1,6 @@
-const CACHE_NAME = 'tagalog-kard-v15';
+importScripts('./audio-manifest.js');
+
+const CACHE_NAME = 'tagalog-kard-v16';
 const AUDIO_CACHE_NAME = 'tagalog-kard-audio-v1';
 const APP_SHELL = [
   './',
@@ -6,10 +8,12 @@ const APP_SHELL = [
   './style.css',
   './app.js',
   './words.js',
+  './audio-manifest.js',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  ...self.AUDIO_FILES
 ];
 
 self.addEventListener('install', event => {

@@ -1,6 +1,6 @@
 importScripts('./audio-manifest.js');
 
-const CACHE_NAME = 'tagalog-kard-v16';
+const CACHE_NAME = 'tagalog-kard-v17';
 const AUDIO_CACHE_NAME = 'tagalog-kard-audio-v1';
 const APP_SHELL = [
   './',

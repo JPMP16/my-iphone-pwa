@@ -30,6 +30,8 @@ jobs:
         run: |
           node --check app.js
           node --check words.js
+          node --check grammar.js
+          node --check report-utils.js
           node --check sw.js
           node --check audio-manifest.js
           node --check api/dictionary.js
@@ -52,7 +54,7 @@ jobs:
           from pathlib import Path
 
           required = [
-              'index.html', 'style.css', 'app.js', 'words.js', 'manifest.json',
+              'index.html', 'style.css', 'app.js', 'words.js', 'grammar.js', 'report-utils.js', 'manifest.json',
               'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'audio-manifest.js', 'api/dictionary.js',
               'api/speech.js', 'api/notifications/index.js', 'api/notifications/send.js',
               'lib/push-store.js', 'lib/push-utils.js', 'lib/speech-utils.js', 'package.json', 'package-lock.json',
@@ -94,7 +96,7 @@ jobs:
               assert Path(icon['src']).is_file(), icon['src']
 
           html = Path('index.html').read_text(encoding='utf-8')
-          for label in ['Ipakita ang Kahulugan', 'Susunod', 'Nakaraan', 'Balasahin', 'Alam Ko Na', 'Pakinggan', 'Pakinggan ang Halimbawa', 'Mga Kard', 'Pagsusulit', 'Suriin', 'I-type ang salita', 'Sagot', 'Piliin ang Kategorya', 'Mga Tao', 'Pangalan', 'Magdagdag ng Tao', 'I-type ang pangalan', 'Diksyunaryo', 'Hanapin ang salita', 'Hanapin', 'Bumalik sa Kard', 'Koleksyon', 'Kulay ng Antas', 'Abiso', 'Salita ng Araw', 'Dalas ng Abiso', 'Buksan ang Abiso', 'Itigil ang Abiso', 'Bumalik sa Koleksyon']:
+          for label in ['Ipakita ang Kahulugan', 'Susunod', 'Nakaraan', 'Balasahin', 'Alam Ko Na', 'Pakinggan', 'Pakinggan ang Halimbawa', 'Mga Kard', 'Pagsusulit', 'Suriin', 'I-type ang salita', 'Sagot', 'Piliin ang Kategorya', 'Mga Tao', 'Pangalan', 'Magdagdag ng Tao', 'I-type ang pangalan', 'Diksyunaryo', 'Hanapin ang salita', 'Hanapin', 'Bumalik sa Kard', 'Koleksyon', 'Kulay ng Antas', 'Abiso', 'Salita ng Araw', 'Dalas ng Abiso', 'Buksan ang Abiso', 'Itigil ang Abiso', 'Bumalik sa Koleksyon', 'Balarila', 'Balarila ng Tagalog', 'Mga Ulat', 'Mga Ulat ng Kard', 'Iulat ang Kard', 'Sanggunian', 'Itabi at Buksan ang GitHub', 'Kanselahin']:
               assert label in html, label
 
           print('PWA validation passed')

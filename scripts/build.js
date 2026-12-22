@@ -8,6 +8,8 @@ const files = [
   'style.css',
   'app.js',
   'words.js',
+  'grammar.js',
+  'report-utils.js',
   'audio-manifest.js',
   'manifest.json',
   'sw.js',

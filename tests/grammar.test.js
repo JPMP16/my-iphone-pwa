@@ -11,11 +11,14 @@ function loadGrammar() {
   return context;
 }
 
-test('grammar library contains complete beginner lessons and sources', () => {
+test('grammar library contains 50 complete lessons across three levels and sources', () => {
   const { lessons, sources } = loadGrammar();
-  assert.equal(lessons.length, 17);
+  assert.equal(lessons.length, 50);
   assert.equal(new Set(lessons.map(lesson => lesson.id)).size, lessons.length);
+  const levels = new Set(lessons.map(lesson => lesson.antas));
+  assert.deepEqual([...levels].sort(), ['batayan', 'katamtaman', 'mabigat']);
   lessons.forEach(lesson => {
+    assert.ok(levels.has(lesson.antas));
     assert.ok(lesson.titulo);
     assert.ok(lesson.buod);
     assert.ok(lesson.paliwanag.length > 0);

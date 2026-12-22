@@ -354,25 +354,18 @@ noscript p {
   text-align: center;
 }
 
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.section-picker {
   max-width: 26rem;
   margin: 0 auto 1rem;
 }
 
-.tab {
-  flex: 1 1 30%;
-  min-height: 3rem;
-  padding: 0.25rem;
-  font-size: 0.9rem;
+.section-picker .label {
+  margin-top: 0;
+  text-align: center;
 }
 
-.tab.active {
-  border-color: var(--pangunahin);
-  background: var(--pangunahin);
-  color: #ffffff;
+.section-picker .test-input {
+  margin-bottom: 0;
 }
 
 .test-view {
@@ -763,10 +756,38 @@ button:disabled {
 }
 
 .grammar-lesson summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   padding: 0.85rem;
   color: var(--pangunahin-madilim);
   font-weight: 800;
   cursor: pointer;
+}
+
+.grammar-level {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #ccfbf1;
+  color: var(--pangunahin-madilim);
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.grammar-level.katamtaman {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.grammar-level.mabigat {
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .grammar-lesson summary:focus-visible {

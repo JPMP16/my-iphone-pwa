@@ -18,6 +18,26 @@ const MGA_ARALIN = [
     ]
   },
   {
+    id: 'mga-bantas-at-malalaking-titik',
+    antas: 'batayan',
+    titulo: 'Mga Bantas at Malalaking Titik',
+    buod: 'Ginagamit ang tuldok, kuwit, tandang tanong, at malalaking titik para organisahin ang pangungusap.',
+    paliwanag: [
+      'Gamitin ang tandang tanong sa tanong.',
+      'Gamitin ang malaking titik sa simula ng pangungusap at pangalan ng tao.'
+    ],
+    diyagram: [
+      { teksto: '.', label: 'Tuldok' },
+      { teksto: '?', label: 'Tandang tanong' },
+      { teksto: 'A', label: 'Malaking titik' }
+    ],
+    halimbawa: [
+      'Kumain si Ana.',
+      'Saan ka pupunta?',
+      'Si Maria ay kaibigan ko.'
+    ]
+  },
+  {
     id: 'si-sina-at-ang',
     antas: 'batayan',
     titulo: 'Si, Sina, at Ang',
@@ -57,6 +77,25 @@ const MGA_ARALIN = [
       'Kumain ng kanin ang bata.',
       'Sa paaralan ang bata.',
       'Para kay Ana ang regalo.'
+    ]
+  },
+  {
+    id: 'mga-pangngalan-at-maramihan',
+    antas: 'batayan',
+    titulo: 'Mga Pangngalan at Maramihan',
+    buod: 'Ang pangngalan ay pangalan ng tao, bagay, lugar, o hayop. Ginagamit ang “mga” at “sina” sa maramihan.',
+    paliwanag: [
+      'Gamitin ang “ang mga” sa karaniwang pangngalan at “sina” sa pangalan ng tao.',
+      'Halimbawa: ang mga bata at sina Ana at Ben.'
+    ],
+    diyagram: [
+      { teksto: 'ang mga bata', label: 'Maramihang pangngalan' }
+    ],
+    halimbawa: [
+      'Ang bata ay narito.',
+      'Ang mga bata ay narito.',
+      'Si Ana ay narito.',
+      'Sina Ana at Ben ay narito.'
     ]
   },
   {
@@ -146,41 +185,23 @@ const MGA_ARALIN = [
     ]
   },
   {
-    id: 'mga-aspekto-ng-pandiwa',
-    antas: 'katamtaman',
-    titulo: 'Mga Aspeto ng Pandiwa',
-    buod: 'Ipinapakita ng anyo ng pandiwa ang oras ng kilos: nakaraan, kasalukuyan, o hinaharap.',
+    id: 'may-at-wala',
+    antas: 'batayan',
+    titulo: 'May at Wala',
+    buod: 'Ginagamit ang “may” o “mayroon” para sabihing may bagay, at “wala” para sabihing walang bagay.',
     paliwanag: [
-      'Ang “na” ay karaniwang nagsasaad ng nakaraan.',
-      'Ang pag-uulit ng salita ay karaniwang kasalukuyan; may mga pandiwa na may espesyal na anyo para sa hinaharap.'
+      'Gamitin ang “mayroon” bago ang panghalip: “mayroon akong libro”.',
+      'Gamitin ang “wala” bago ang “ng” o panghalip: “walang tubig” at “wala akong libro”.'
     ],
     diyagram: [
-      { teksto: 'Kumain na', label: 'Nakaraan' },
-      { teksto: 'si Ana', label: 'Simuno' }
+      { teksto: 'Mayroon', label: 'May bagay' },
+      { teksto: 'akong', label: 'Panghalip' }
     ],
     halimbawa: [
-      'Kumain na si Ana.',
-      'Kumakain si Ana.',
-      'Kakain si Ana.'
-    ]
-  },
-  {
-    id: 'karaniwang-unlapi',
-    antas: 'katamtaman',
-    titulo: 'Karaniwang Unlapi',
-    buod: 'Ang unlapi ay titik na kalakip sa pandiwa; ipinapakita nito ang kilos at kung sino ang tumatanggap.',
-    paliwanag: [
-      'Karaniwang unlapi ang “um-”, “mag-”, “ma-”, “in-”, at “an-”.',
-      'Hindi lahat ng pandiwa ay sumusunod sa iisang porma.'
-    ],
-    diyagram: [
-      { teksto: 'Magluto', label: 'Gagawa ng kilos' },
-      { teksto: 'Niluto', label: 'Tinanggap ang kilos' }
-    ],
-    halimbawa: [
-      'Lumakad si Ana.',
-      'Magluto si Ana.',
-      'Niluto ni Ana ang kanin.'
+      'May tubig.',
+      'Mayroon akong libro.',
+      'Wala ng tubig.',
+      'Wala akong libro.'
     ]
   },
   {
@@ -202,65 +223,6 @@ const MGA_ARALIN = [
       'May tubig pa.',
       'Ako lang ang pupunta.',
       'Masaya ka, hindi ba?'
-    ]
-  },
-  {
-    id: 'may-at-wala',
-    antas: 'batayan',
-    titulo: 'May at Wala',
-    buod: 'Ginagamit ang “may” o “mayroon” para sabihing may bagay, at “wala” para sabihing walang bagay.',
-    paliwanag: [
-      'Gamitin ang “mayroon” bago ang panghalip: “mayroon akong libro”.',
-      'Gamitin ang “wala” bago ang “ng” o panghalip: “walang tubig” at “wala akong libro”.'
-    ],
-    diyagram: [
-      { teksto: 'Mayroon', label: 'May bagay' },
-      { teksto: 'akong', label: 'Panghalip' }
-    ],
-    halimbawa: [
-      'May tubig.',
-      'Mayroon akong libro.',
-      'Wala ng tubig.',
-      'Wala akong libro.'
-    ]
-  },
-  {
-    id: 'mga-pangngalan-at-maramihan',
-    antas: 'batayan',
-    titulo: 'Mga Pangngalan at Maramihan',
-    buod: 'Ang pangngalan ay pangalan ng tao, bagay, lugar, o hayop. Ginagamit ang “mga” at “sina” sa maramihan.',
-    paliwanag: [
-      'Gamitin ang “ang mga” sa karaniwang pangngalan at “sina” sa pangalan ng tao.',
-      'Halimbawa: ang mga bata at sina Ana at Ben.'
-    ],
-    diyagram: [
-      { teksto: 'ang mga bata', label: 'Maramihang pangngalan' }
-    ],
-    halimbawa: [
-      'Ang bata ay narito.',
-      'Ang mga bata ay narito.',
-      'Si Ana ay narito.',
-      'Sina Ana at Ben ay narito.'
-    ]
-  },
-  {
-    id: 'mga-pang-uri-at-paghahambing',
-    antas: 'katamtaman',
-    titulo: 'Mga Pang-uri at Paghahambing',
-    buod: 'Ang pang-uri ay naglalarawan ng pangngalan. Ginagamit ang “mas … kaysa” sa paghahambing at “pinaka-” sa pinakamataas na antas.',
-    paliwanag: [
-      'Halimbawa ng pang-uri: masaya, mabuti, at mabilis.',
-      'Halimbawa ng paghahambing: mas mabuti kaysa at pinakamabuti.'
-    ],
-    diyagram: [
-      { teksto: 'Mas', label: 'Mas mataas ang antas' },
-      { teksto: 'mabuti', label: 'Pang-uri' },
-      { teksto: 'kaysa', label: 'Kumpara' }
-    ],
-    halimbawa: [
-      'Masaya ang bata.',
-      'Si Ana ay mas mataas kaysa kay Ben.',
-      'Si Ana ay pinakamataas sa klase.'
     ]
   },
   {
@@ -326,24 +288,43 @@ const MGA_ARALIN = [
     ]
   },
   {
-    id: 'ituro-at-lokasyon',
+    id: 'pang-abay-ng-dalas-at-dami',
     antas: 'batayan',
-    titulo: 'Ituro at Lokasyon',
-    buod: 'Ginagamit ang “ito”, “iyan”, at “iyon” sa pagturo; ginagamit ang “dito”, “diyan”, at “doon” sa lugar.',
+    titulo: 'Pang-abay ng Dalas at Dami',
+    buod: 'Ginagamit ang “araw-araw”, “madalas”, “minsan”, “marami”, at “kaunti” para sa dalas at dami.',
     paliwanag: [
-      'Ang “ito” ay malapit sa nagsasalita; “iyan” ay malapit sa kausap; “iyon” ay malayo sa dalawa.',
-      'Halimbawa: Ito ang libro at nasaan ang bag?'
+      'Ang “marami” at “kaunti” ay para sa dami.',
+      'Ang “araw-araw” at “madalas” ay para sa dalas.'
     ],
     diyagram: [
-      { teksto: 'Ito', label: 'Malapit sa nagsasalita' },
-      { teksto: 'ang libro', label: 'Pangngalan' }
+      { teksto: 'araw-araw', label: 'Dalas' },
+      { teksto: 'marami', label: 'Dami' }
     ],
     halimbawa: [
-      'Ito ang libro.',
-      'Iyan ang bag.',
-      'Iyon ang bahay.',
-      'Dito ang paaralan.',
-      'Nasaan ang bag?'
+      'Araw-araw akong nag-aaral.',
+      'Minsan akong nanonood ng pelikula.',
+      'Marami ang tao.',
+      'Kaunti ang tubig.'
+    ]
+  },
+  {
+    id: 'mga-salitang-pang-dami',
+    antas: 'batayan',
+    titulo: 'Mga Salitang Pang-dami',
+    buod: 'Ginagamit ang “lahat”, “bawat”, “ilang”, at “kahit” para tukuyin ang dami o saklaw.',
+    paliwanag: [
+      'Ang “bawat” ay bawat isa at ang “kahit” ay kahit man lang.',
+      'Ang “ilang” ay nagtatanong o tumutukoy sa dami.'
+    ],
+    diyagram: [
+      { teksto: 'lahat', label: 'Buong grupo' },
+      { teksto: 'bawat', label: 'Bawat isa' }
+    ],
+    halimbawa: [
+      'Lahat ng bata ay narito.',
+      'Bawat araw ay may aralin.',
+      'Ilang tao ang dumating?',
+      'Kahit sino ay puwedeng sumali.'
     ]
   },
   {
@@ -365,6 +346,86 @@ const MGA_ARALIN = [
       'Tungkol sa bata ang kwento.',
       'Ayon sa guro ang aralin.',
       'Malapit sa bahay ang paaralan.'
+    ]
+  },
+  {
+    id: 'ituro-at-lokasyon',
+    antas: 'batayan',
+    titulo: 'Ituro at Lokasyon',
+    buod: 'Ginagamit ang “ito”, “iyan”, at “iyon” sa pagturo; ginagamit ang “dito”, “diyan”, at “doon” sa lugar.',
+    paliwanag: [
+      'Ang “ito” ay malapit sa nagsasalita; “iyan” ay malapit sa kausap; “iyon” ay malayo sa dalawa.',
+      'Halimbawa: Ito ang libro at nasaan ang bag?'
+    ],
+    diyagram: [
+      { teksto: 'Ito', label: 'Malapit sa nagsasalita' },
+      { teksto: 'ang libro', label: 'Pangngalan' }
+    ],
+    halimbawa: [
+      'Ito ang libro.',
+      'Iyan ang bag.',
+      'Iyon ang bahay.',
+      'Dito ang paaralan.',
+      'Nasaan ang bag?'
+    ]
+  },
+  {
+    id: 'mga-numero-oras-at-petsa',
+    antas: 'batayan',
+    titulo: 'Mga Numero, Oras, at Petsa',
+    buod: 'Ginagamit ang numero para sa dami, oras, araw, at petsa.',
+    paliwanag: [
+      'Ginagamit ang “ika-” sa numero ng pagkasunod-sunod at “alas” sa oras.',
+      'Halimbawa ng araw ang “Lunes” at “Martes”.'
+    ],
+    diyagram: [
+      { teksto: 'dalawa', label: 'Dami' },
+      { teksto: 'alas-singko', label: 'Oras' },
+      { teksto: 'Lunes', label: 'Araw' }
+    ],
+    halimbawa: [
+      'May dalawang tao.',
+      'Alas-singko ng umaga.',
+      'Bukas ay Lunes.',
+      'Ika-22 ng Disyembre.'
+    ]
+  },
+  {
+    id: 'mga-aspekto-ng-pandiwa',
+    antas: 'katamtaman',
+    titulo: 'Mga Aspeto ng Pandiwa',
+    buod: 'Ipinapakita ng anyo ng pandiwa ang oras ng kilos: nakaraan, kasalukuyan, o hinaharap.',
+    paliwanag: [
+      'Ang “na” ay karaniwang nagsasaad ng nakaraan.',
+      'Ang pag-uulit ng salita ay karaniwang kasalukuyan; may mga pandiwa na may espesyal na anyo para sa hinaharap.'
+    ],
+    diyagram: [
+      { teksto: 'Kumain na', label: 'Nakaraan' },
+      { teksto: 'si Ana', label: 'Simuno' }
+    ],
+    halimbawa: [
+      'Kumain na si Ana.',
+      'Kumakain si Ana.',
+      'Kakain si Ana.'
+    ]
+  },
+  {
+    id: 'karaniwang-unlapi',
+    antas: 'katamtaman',
+    titulo: 'Karaniwang Unlapi',
+    buod: 'Ang unlapi ay titik na kalakip sa pandiwa; ipinapakita nito ang kilos at kung sino ang tumatanggap.',
+    paliwanag: [
+      'Karaniwang unlapi ang “um-”, “mag-”, “ma-”, “in-”, at “an-”.',
+      'Hindi lahat ng pandiwa ay sumusunod sa iisang porma.'
+    ],
+    diyagram: [
+      { teksto: 'Magluto', label: 'Gagawa ng kilos' },
+      { teksto: 'Niluto', label: 'Tinanggap ang kilos' }
+    ],
+    halimbawa: [
+      'Lumakad si Ana.',
+      'Magluto si Ana.',
+      'Niluto ni Ana ang kanin.'
     ]
   },
   {
@@ -408,45 +469,6 @@ const MGA_ARALIN = [
     ]
   },
   {
-    id: 'pokus-ng-lokasyon-at-benepisyo',
-    antas: 'mabigat',
-    titulo: 'Pokus ng Lokasyon at Benepisyo',
-    buod: 'Sa pokus ng lokasyon, ang simuno ay lugar; sa pokus ng benepisyo, ang simuno ang nakikinabang.',
-    paliwanag: [
-      'Madalas gamitin ang “-an” o mga anyong may “pinag-” para sa mga pokus na ito.',
-      'Tingnan kung lugar o tao ang “ang” na simuno.'
-    ],
-    diyagram: [
-      { teksto: 'Binilhan', label: 'Lokasyon' },
-      { teksto: 'ng lalaki', label: 'Gumagawa' },
-      { teksto: 'ang tindahan', label: 'Simuno' }
-    ],
-    halimbawa: [
-      'Binilhan ng lalaki ng saging ang tindahan.',
-      'Ibinili ni Ana ng regalo ang bata.'
-    ]
-  },
-  {
-    id: 'pokus-ng-gamit-at-sanhi',
-    antas: 'mabigat',
-    titulo: 'Pokus ng Gamit at Sanhi',
-    buod: 'May mga pokus na tumutukoy sa gamit, sanhi, o kaugnayan ng kilos, hindi lang gumagawa o tinatanggap.',
-    paliwanag: [
-      'Halimbawa, ang “ipinam-” ay para sa gamit at ang “ikina-” ay para sa sanhi.',
-      'Ang “ang” na simuno ang magpapasya sa pokus.'
-    ],
-    diyagram: [
-      { teksto: 'Ipinamili', label: 'Gamit' },
-      { teksto: 'ng lalaki', label: 'Gumagawa' },
-      { teksto: 'ang pera', label: 'Simuno' }
-    ],
-    halimbawa: [
-      'Ipinamili ng lalaki ng saging ang pera.',
-      'Ikinatuwa ni Ana ang regalo.',
-      'Ikinalungkot ni Ben ang balita.'
-    ]
-  },
-  {
     id: 'pag-uulit-ng-salita',
     antas: 'katamtaman',
     titulo: 'Pag-uulit ng Salita',
@@ -466,25 +488,23 @@ const MGA_ARALIN = [
     ]
   },
   {
-    id: 'mga-katulong-na-salita',
-    antas: 'mabigat',
-    titulo: 'Mga Katulong na Salita',
-    buod: 'Ang katulong na salita ay nakakabit sa dulo ng ibang salita at nagbabago ng diin, galang, o relasyon.',
+    id: 'mga-pagbuo-ng-salita',
+    antas: 'katamtaman',
+    titulo: 'Pagbuo ng Salita',
+    buod: 'Maaari bumuo ng bagong salita sa pamamagitan ng unlapi, pag-uulit, at pagsasama ng ugat.',
     paliwanag: [
-      'Kabilang dito ang “-ba”, “-man”, “-din/-rin”, “-na”, “-pa”, “-lang”, at “-nga”.',
-      'May panauhang katulong din tulad ng “-ko”, “-mo”, “-niya”, “-namin”, “-niyo”, at “-nila”.'
+      'Halimbawa, “mag-” + “luto” ay “magluto”.',
+      'Halimbawa rin, “araw” + “araw” ay “araw-araw”.'
     ],
     diyagram: [
-      { teksto: 'Gusto', label: 'Pandiwa' },
-      { teksto: 'mo', label: 'Panauhan' },
-      { teksto: 'ba', label: 'Tanong' }
+      { teksto: 'mag', label: 'Unlapi' },
+      { teksto: 'luto', label: 'Ugat' },
+      { teksto: 'magluto', label: 'Bagong salita' }
     ],
     halimbawa: [
-      'Gusto mo ba?',
-      'Kumain na ako.',
-      'Siya rin ang darating.',
-      'Basahin mo ang libro.',
-      'Salamat po.'
+      'Magluto si Ana.',
+      'Araw-araw kaming naglalakad.',
+      'Magsulat si Ben ng liham.'
     ]
   },
   {
@@ -508,6 +528,26 @@ const MGA_ARALIN = [
     ]
   },
   {
+    id: 'mga-pang-uri-at-paghahambing',
+    antas: 'katamtaman',
+    titulo: 'Mga Pang-uri at Paghahambing',
+    buod: 'Ang pang-uri ay naglalarawan ng pangngalan. Ginagamit ang “mas … kaysa” sa paghahambing at “pinaka-” sa pinakamataas na antas.',
+    paliwanag: [
+      'Halimbawa ng pang-uri: masaya, mabuti, at mabilis.',
+      'Halimbawa ng paghahambing: mas mabuti kaysa at pinakamabuti.'
+    ],
+    diyagram: [
+      { teksto: 'Mas', label: 'Mas mataas ang antas' },
+      { teksto: 'mabuti', label: 'Pang-uri' },
+      { teksto: 'kaysa', label: 'Kumpara' }
+    ],
+    halimbawa: [
+      'Masaya ang bata.',
+      'Si Ana ay mas mataas kaysa kay Ben.',
+      'Si Ana ay pinakamataas sa klase.'
+    ]
+  },
+  {
     id: 'pagpapalakas-ng-pang-uri',
     antas: 'katamtaman',
     titulo: 'Pagpapalakas ng Pang-uri',
@@ -527,43 +567,22 @@ const MGA_ARALIN = [
     ]
   },
   {
-    id: 'pang-abay-ng-dalas-at-dami',
-    antas: 'batayan',
-    titulo: 'Pang-abay ng Dalas at Dami',
-    buod: 'Ginagamit ang “araw-araw”, “madalas”, “minsan”, “marami”, at “kaunti” para sa dalas at dami.',
+    id: 'mga-tambalan-ng-pangngalan',
+    antas: 'katamtaman',
+    titulo: 'Mga Tambalan ng Pangngalan',
+    buod: 'Ang tambalang pangngalan ay dalawang salita o higit pa na magkasama para bumuo ng isang konsepto.',
     paliwanag: [
-      'Ang “marami” at “kaunti” ay para sa dami.',
-      'Ang “araw-araw” at “madalas” ay para sa dalas.'
+      'Halimbawa, “bahay-kubo” at “punong-kahoy” ay tambalan.',
+      'Basahin ang buong konsepto, hindi lang ang huling salita.'
     ],
     diyagram: [
-      { teksto: 'araw-araw', label: 'Dalas' },
-      { teksto: 'marami', label: 'Dami' }
+      { teksto: 'bahay', label: 'Unang bahagi' },
+      { teksto: 'kubo', label: 'Ikalawang bahagi' }
     ],
     halimbawa: [
-      'Araw-araw akong nag-aaral.',
-      'Minsan akong nanonood ng pelikula.',
-      'Marami ang tao.',
-      'Kaunti ang tubig.'
-    ]
-  },
-  {
-    id: 'mga-salitang-pang-dami',
-    antas: 'batayan',
-    titulo: 'Mga Salitang Pang-dami',
-    buod: 'Ginagamit ang “lahat”, “bawat”, “ilang”, at “kahit” para tukuyin ang dami o saklaw.',
-    paliwanag: [
-      'Ang “bawat” ay bawat isa at ang “kahit” ay kahit man lang.',
-      'Ang “ilang” ay nagtatanong o tumutukoy sa dami.'
-    ],
-    diyagram: [
-      { teksto: 'lahat', label: 'Buong grupo' },
-      { teksto: 'bawat', label: 'Bawat isa' }
-    ],
-    halimbawa: [
-      'Lahat ng bata ay narito.',
-      'Bawat araw ay may aralin.',
-      'Ilang tao ang dumating?',
-      'Kahit sino ay puwedeng sumali.'
+      'Nasaan ang bahay-kubo?',
+      'Mataas ang punong-kahoy.',
+      'Ang bahay-kubo ay tradisyunal.'
     ]
   },
   {
@@ -684,25 +703,6 @@ const MGA_ARALIN = [
     ]
   },
   {
-    id: 'mga-di-tuwirang-tanong',
-    antas: 'mabigat',
-    titulo: 'Mga Di-tuwirang Tanong',
-    buod: 'Sa di-tuwirang tanong, ginagamit ang tanong na salita o “kung” depende sa uri ng sagot.',
-    paliwanag: [
-      'Gamitin ang “kung” para sa oo o hindi na sagot.',
-      'Gamitin ang tanong na salita para sa tiyak na impormasyon.'
-    ],
-    diyagram: [
-      { teksto: 'Tanong ko', label: 'Pangunahing pangungusap' },
-      { teksto: 'kung kumain ka na', label: 'Di-tuwirang tanong' }
-    ],
-    halimbawa: [
-      'Tanong ko kung kumain ka na.',
-      'Gusto kong malaman kung nasaan ka.',
-      'Hindi ko alam kung sino ang kumuha.'
-    ]
-  },
-  {
     id: 'pagsasalaysay-ng-sinabi',
     antas: 'katamtaman',
     titulo: 'Pagsasalaysay ng Sinabi',
@@ -720,123 +720,6 @@ const MGA_ARALIN = [
       'Sabi niya, kumain na siya.',
       'Tinatanong niya kung nandito ka.',
       'Sinabi ng guro na mag-aral kami.'
-    ]
-  },
-  {
-    id: 'mga-pangngalan-mula-sa-pandiwa',
-    antas: 'mabigat',
-    titulo: 'Pangngalan mula sa Pandiwa',
-    buod: 'Maaari gawing pangngalan ang pandiwa sa pamamagitan ng “pag-” at iba pang unlapi, tulad ng “pagkain” at “pagsulat”.',
-    paliwanag: [
-      'Ang pangngalang ito ay maaaring gamitin bilang paksa o bagay ng pangungusap.',
-      'Tingnan ang ugat ng pandiwa at ang unlapi na ginamit.'
-    ],
-    diyagram: [
-      { teksto: 'pag', label: 'Unlapi' },
-      { teksto: 'kain', label: 'Ugat' },
-      { teksto: 'pagkain', label: 'Pangngalan' }
-    ],
-    halimbawa: [
-      'Mahalaga ang pagkain.',
-      'Nagsulat si Ana ng liham.',
-      'Kailangan ng oras ang pagsulat.'
-    ]
-  },
-  {
-    id: 'mga-pangungusap-na-naglalarawan',
-    antas: 'mabigat',
-    titulo: 'Mga Pangungusap na Naglalarawan',
-    buod: 'Ginagamit ang “na” o “ng” para ikonekta ang pangngalan sa pangungusap na naglalarawan dito.',
-    paliwanag: [
-      'Halimbawa, “Ang libro na binili ko ay bago.”',
-      'Madalas kailangan ang tamang pokus ng pandiwa para maituring na simuno ang inilalarawan.'
-    ],
-    diyagram: [
-      { teksto: 'libro', label: 'Pangngalan' },
-      { teksto: 'na binili ko', label: 'Naglalarawan' }
-    ],
-    halimbawa: [
-      'Ang libro na binili ko ay bago.',
-      'Ang bahay na tinitirhan namin ay malapit sa paaralan.',
-      'Ang bata na kumakain ay si Ana.'
-    ]
-  },
-  {
-    id: 'paksa-at-komento',
-    antas: 'mabigat',
-    titulo: 'Paksa at Komento',
-    buod: 'Sa maraming pangungusap, ang paksa ang pinag-uusapan at ang komento ang nagsasabi tungkol dito.',
-    paliwanag: [
-      'Maaari baguhin ang ayus para bigyang-diin ang paksa o komento.',
-      'Mahalaga ang pananda at pokus sa pagbabago ng diin.'
-    ],
-    diyagram: [
-      { teksto: 'Masaya', label: 'Komento' },
-      { teksto: 'si Ana', label: 'Paksa' }
-    ],
-    halimbawa: [
-      'Masaya si Ana.',
-      'Si Ana, masaya.',
-      'Si Ben, kumain ng kanin.'
-    ]
-  },
-  {
-    id: 'mga-tungkulin-ng-salita-sa-kilos',
-    antas: 'mabigat',
-    titulo: 'Mga Tungkulin ng Salita sa Kilos',
-    buod: 'Bawat pangngalan sa pangungusap ay may tungkulin, tulad ng gumagawa, tinatamaan, lugar, o benepisyo.',
-    paliwanag: [
-      'Ang pananda na “ang”, “ng”, at “sa” ay tumutulong kilalanin ang relasyong ito.',
-      'Ang pokus ng pandiwa ang nagpapasya kung aling pangngalan ang simuno.'
-    ],
-    diyagram: [
-      { teksto: 'Bumili', label: 'Kilos' },
-      { teksto: 'ng lalaki', label: 'Gumagawa' },
-      { teksto: 'ang saging', label: 'Tinatamaan' }
-    ],
-    halimbawa: [
-      'Bumili ng saging ang lalaki.',
-      'Binili ng lalaki ang saging.',
-      'Bumili ng saging ang lalaki sa tindahan.'
-    ]
-  },
-  {
-    id: 'mga-pagbuo-ng-salita',
-    antas: 'katamtaman',
-    titulo: 'Pagbuo ng Salita',
-    buod: 'Maaari bumuo ng bagong salita sa pamamagitan ng unlapi, pag-uulit, at pagsasama ng ugat.',
-    paliwanag: [
-      'Halimbawa, “mag-” + “luto” ay “magluto”.',
-      'Halimbawa rin, “araw” + “araw” ay “araw-araw”.'
-    ],
-    diyagram: [
-      { teksto: 'mag', label: 'Unlapi' },
-      { teksto: 'luto', label: 'Ugat' },
-      { teksto: 'magluto', label: 'Bagong salita' }
-    ],
-    halimbawa: [
-      'Magluto si Ana.',
-      'Araw-araw kaming naglalakad.',
-      'Magsulat si Ben ng liham.'
-    ]
-  },
-  {
-    id: 'mga-tambalan-ng-pangngalan',
-    antas: 'katamtaman',
-    titulo: 'Mga Tambalan ng Pangngalan',
-    buod: 'Ang tambalang pangngalan ay dalawang salita o higit pa na magkasama para bumuo ng isang konsepto.',
-    paliwanag: [
-      'Halimbawa, “bahay-kubo” at “punong-kahoy” ay tambalan.',
-      'Basahin ang buong konsepto, hindi lang ang huling salita.'
-    ],
-    diyagram: [
-      { teksto: 'bahay', label: 'Unang bahagi' },
-      { teksto: 'kubo', label: 'Ikalawang bahagi' }
-    ],
-    halimbawa: [
-      'Nasaan ang bahay-kubo?',
-      'Mataas ang punong-kahoy.',
-      'Ang bahay-kubo ay tradisyunal.'
     ]
   },
   {
@@ -876,47 +759,6 @@ const MGA_ARALIN = [
       'Basa ni Ana ang libro.',
       'Basâ ang damit.',
       'Mabilis magbigkas ng Tagalog.'
-    ]
-  },
-  {
-    id: 'mga-bantas-at-malalaking-titik',
-    antas: 'batayan',
-    titulo: 'Mga Bantas at Malalaking Titik',
-    buod: 'Ginagamit ang tuldok, kuwit, tandang tanong, at malalaking titik para organisahin ang pangungusap.',
-    paliwanag: [
-      'Gamitin ang tandang tanong sa tanong.',
-      'Gamitin ang malaking titik sa simula ng pangungusap at pangalan ng tao.'
-    ],
-    diyagram: [
-      { teksto: '.', label: 'Tuldok' },
-      { teksto: '?', label: 'Tandang tanong' },
-      { teksto: 'A', label: 'Malaking titik' }
-    ],
-    halimbawa: [
-      'Kumain si Ana.',
-      'Saan ka pupunta?',
-      'Si Maria ay kaibigan ko.'
-    ]
-  },
-  {
-    id: 'mga-numero-oras-at-petsa',
-    antas: 'batayan',
-    titulo: 'Mga Numero, Oras, at Petsa',
-    buod: 'Ginagamit ang numero para sa dami, oras, araw, at petsa.',
-    paliwanag: [
-      'Ginagamit ang “ika-” sa numero ng pagkasunod-sunod at “alas” sa oras.',
-      'Halimbawa ng araw ang “Lunes” at “Martes”.'
-    ],
-    diyagram: [
-      { teksto: 'dalawa', label: 'Dami' },
-      { teksto: 'alas-singko', label: 'Oras' },
-      { teksto: 'Lunes', label: 'Araw' }
-    ],
-    halimbawa: [
-      'May dalawang tao.',
-      'Alas-singko ng umaga.',
-      'Bukas ay Lunes.',
-      'Ika-22 ng Disyembre.'
     ]
   },
   {
@@ -996,6 +838,164 @@ const MGA_ARALIN = [
       'Subukan mo ang bagong aralin.',
       'Kaya nating tapusin ito.',
       'Maganda sana kung sama-sama tayo.'
+    ]
+  },
+  {
+    id: 'mga-tungkulin-ng-salita-sa-kilos',
+    antas: 'mabigat',
+    titulo: 'Mga Tungkulin ng Salita sa Kilos',
+    buod: 'Bawat pangngalan sa pangungusap ay may tungkulin, tulad ng gumagawa, tinatamaan, lugar, o benepisyo.',
+    paliwanag: [
+      'Ang pananda na “ang”, “ng”, at “sa” ay tumutulong kilalanin ang relasyong ito.',
+      'Ang pokus ng pandiwa ang nagpapasya kung aling pangngalan ang simuno.'
+    ],
+    diyagram: [
+      { teksto: 'Bumili', label: 'Kilos' },
+      { teksto: 'ng lalaki', label: 'Gumagawa' },
+      { teksto: 'ang saging', label: 'Tinatamaan' }
+    ],
+    halimbawa: [
+      'Bumili ng saging ang lalaki.',
+      'Binili ng lalaki ang saging.',
+      'Bumili ng saging ang lalaki sa tindahan.'
+    ]
+  },
+  {
+    id: 'pokus-ng-lokasyon-at-benepisyo',
+    antas: 'mabigat',
+    titulo: 'Pokus ng Lokasyon at Benepisyo',
+    buod: 'Sa pokus ng lokasyon, ang simuno ay lugar; sa pokus ng benepisyo, ang simuno ang nakikinabang.',
+    paliwanag: [
+      'Madalas gamitin ang “-an” o mga anyong may “pinag-” para sa mga pokus na ito.',
+      'Tingnan kung lugar o tao ang “ang” na simuno.'
+    ],
+    diyagram: [
+      { teksto: 'Binilhan', label: 'Lokasyon' },
+      { teksto: 'ng lalaki', label: 'Gumagawa' },
+      { teksto: 'ang tindahan', label: 'Simuno' }
+    ],
+    halimbawa: [
+      'Binilhan ng lalaki ng saging ang tindahan.',
+      'Ibinili ni Ana ng regalo ang bata.'
+    ]
+  },
+  {
+    id: 'pokus-ng-gamit-at-sanhi',
+    antas: 'mabigat',
+    titulo: 'Pokus ng Gamit at Sanhi',
+    buod: 'May mga pokus na tumutukoy sa gamit, sanhi, o kaugnayan ng kilos, hindi lang gumagawa o tinatanggap.',
+    paliwanag: [
+      'Halimbawa, ang “ipinam-” ay para sa gamit at ang “ikina-” ay para sa sanhi.',
+      'Ang “ang” na simuno ang magpapasya sa pokus.'
+    ],
+    diyagram: [
+      { teksto: 'Ipinamili', label: 'Gamit' },
+      { teksto: 'ng lalaki', label: 'Gumagawa' },
+      { teksto: 'ang pera', label: 'Simuno' }
+    ],
+    halimbawa: [
+      'Ipinamili ng lalaki ng saging ang pera.',
+      'Ikinatuwa ni Ana ang regalo.',
+      'Ikinalungkot ni Ben ang balita.'
+    ]
+  },
+  {
+    id: 'mga-katulong-na-salita',
+    antas: 'mabigat',
+    titulo: 'Mga Katulong na Salita',
+    buod: 'Ang katulong na salita ay nakakabit sa dulo ng ibang salita at nagbabago ng diin, galang, o relasyon.',
+    paliwanag: [
+      'Kabilang dito ang “-ba”, “-man”, “-din/-rin”, “-na”, “-pa”, “-lang”, at “-nga”.',
+      'May panauhang katulong din tulad ng “-ko”, “-mo”, “-niya”, “-namin”, “-niyo”, at “-nila”.'
+    ],
+    diyagram: [
+      { teksto: 'Gusto', label: 'Pandiwa' },
+      { teksto: 'mo', label: 'Panauhan' },
+      { teksto: 'ba', label: 'Tanong' }
+    ],
+    halimbawa: [
+      'Gusto mo ba?',
+      'Kumain na ako.',
+      'Siya rin ang darating.',
+      'Basahin mo ang libro.',
+      'Salamat po.'
+    ]
+  },
+  {
+    id: 'mga-pangngalan-mula-sa-pandiwa',
+    antas: 'mabigat',
+    titulo: 'Pangngalan mula sa Pandiwa',
+    buod: 'Maaari gawing pangngalan ang pandiwa sa pamamagitan ng “pag-” at iba pang unlapi, tulad ng “pagkain” at “pagsulat”.',
+    paliwanag: [
+      'Ang pangngalang ito ay maaaring gamitin bilang paksa o bagay ng pangungusap.',
+      'Tingnan ang ugat ng pandiwa at ang unlapi na ginamit.'
+    ],
+    diyagram: [
+      { teksto: 'pag', label: 'Unlapi' },
+      { teksto: 'kain', label: 'Ugat' },
+      { teksto: 'pagkain', label: 'Pangngalan' }
+    ],
+    halimbawa: [
+      'Mahalaga ang pagkain.',
+      'Nagsulat si Ana ng liham.',
+      'Kailangan ng oras ang pagsulat.'
+    ]
+  },
+  {
+    id: 'mga-pangungusap-na-naglalarawan',
+    antas: 'mabigat',
+    titulo: 'Mga Pangungusap na Naglalarawan',
+    buod: 'Ginagamit ang “na” o “ng” para ikonekta ang pangngalan sa pangungusap na naglalarawan dito.',
+    paliwanag: [
+      'Halimbawa, “Ang libro na binili ko ay bago.”',
+      'Madalas kailangan ang tamang pokus ng pandiwa para maituring na simuno ang inilalarawan.'
+    ],
+    diyagram: [
+      { teksto: 'libro', label: 'Pangngalan' },
+      { teksto: 'na binili ko', label: 'Naglalarawan' }
+    ],
+    halimbawa: [
+      'Ang libro na binili ko ay bago.',
+      'Ang bahay na tinitirhan namin ay malapit sa paaralan.',
+      'Ang bata na kumakain ay si Ana.'
+    ]
+  },
+  {
+    id: 'mga-di-tuwirang-tanong',
+    antas: 'mabigat',
+    titulo: 'Mga Di-tuwirang Tanong',
+    buod: 'Sa di-tuwirang tanong, ginagamit ang tanong na salita o “kung” depende sa uri ng sagot.',
+    paliwanag: [
+      'Gamitin ang “kung” para sa oo o hindi na sagot.',
+      'Gamitin ang tanong na salita para sa tiyak na impormasyon.'
+    ],
+    diyagram: [
+      { teksto: 'Tanong ko', label: 'Pangunahing pangungusap' },
+      { teksto: 'kung kumain ka na', label: 'Di-tuwirang tanong' }
+    ],
+    halimbawa: [
+      'Tanong ko kung kumain ka na.',
+      'Gusto kong malaman kung nasaan ka.',
+      'Hindi ko alam kung sino ang kumuha.'
+    ]
+  },
+  {
+    id: 'paksa-at-komento',
+    antas: 'mabigat',
+    titulo: 'Paksa at Komento',
+    buod: 'Sa maraming pangungusap, ang paksa ang pinag-uusapan at ang komento ang nagsasabi tungkol dito.',
+    paliwanag: [
+      'Maaari baguhin ang ayus para bigyang-diin ang paksa o komento.',
+      'Mahalaga ang pananda at pokus sa pagbabago ng diin.'
+    ],
+    diyagram: [
+      { teksto: 'Masaya', label: 'Komento' },
+      { teksto: 'si Ana', label: 'Paksa' }
+    ],
+    halimbawa: [
+      'Masaya si Ana.',
+      'Si Ana, masaya.',
+      'Si Ben, kumain ng kanin.'
     ]
   }
 ];

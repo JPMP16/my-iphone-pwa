@@ -285,9 +285,9 @@ const MGA_SALITA = [
     "kategorya": "Pagkain 3",
     "kahulugan": "Pagkain na gawa sa bigas.",
     "halimbawa": "Kumain ako ng kanin.",
-    "simbolo": "🍚",
-    "larawan": "https://openmoji.org/data/color/svg/1F35A.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F35A/"
+    "simbolo": "🍛",
+    "larawan": "https://openmoji.org/data/color/svg/1F35B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F35B/"
   },
   {
     "salita": "tsa",
@@ -555,9 +555,9 @@ const MGA_SALITA = [
     "kategorya": "Katawan",
     "kahulugan": "Bahagi ng katawan na nasa ibabaw ng leeg.",
     "halimbawa": "Masakit ang ulo ko.",
-    "simbolo": "🧑",
-    "larawan": "https://openmoji.org/data/color/svg/1F9D1.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F9D1/"
+    "simbolo": "🧠",
+    "larawan": "https://openmoji.org/data/color/svg/1F9E0.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9E0/"
   },
   {
     "salita": "mata",
@@ -855,9 +855,9 @@ const MGA_SALITA = [
     "kategorya": "Bahay 3",
     "kahulugan": "Kagamitan na pinaglalagyan ng pagkain.",
     "halimbawa": "May pinggan sa mesa.",
-    "simbolo": "🍽",
-    "larawan": "https://openmoji.org/data/color/svg/1F37D.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F37D/"
+    "simbolo": "🍱",
+    "larawan": "https://openmoji.org/data/color/svg/1F371.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F371/"
   },
   {
     "salita": "baso",
@@ -865,9 +865,9 @@ const MGA_SALITA = [
     "kategorya": "Bahay 3",
     "kahulugan": "Kagamitan na pinag-uulanan ng inumin.",
     "halimbawa": "May baso sa mesa.",
-    "simbolo": "🥛",
-    "larawan": "https://openmoji.org/data/color/svg/1F95B.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F95B/"
+    "simbolo": "🥃",
+    "larawan": "https://openmoji.org/data/color/svg/1F943.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F943/"
   },
   {
     "salita": "kutsara",
@@ -895,9 +895,9 @@ const MGA_SALITA = [
     "kategorya": "Bahay 3",
     "kahulugan": "Kagamitan na ginagamit sa pagluluto ng sabaw.",
     "halimbawa": "May sabaw sa palayok.",
-    "simbolo": "🍲",
-    "larawan": "https://openmoji.org/data/color/svg/1F372.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F372/"
+    "simbolo": "🏺",
+    "larawan": "https://openmoji.org/data/color/svg/1F3FA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3FA/"
   },
   {
     "salita": "kawali",
@@ -1005,7 +1005,7 @@ const MGA_SALITA = [
     "kategorya": "Kalikasan 1",
     "kahulugan": "Galaw ng hangin sa kapaligiran.",
     "halimbawa": "Malakas ang hangin.",
-    "simbolo": "💨",
+    "simbolo": "🌬️",
     "larawan": "https://openmoji.org/data/color/svg/1F32C.svg",
     "pinagmulan": "https://openmoji.org/library/emoji-1F32C/"
   },
@@ -1055,9 +1055,9 @@ const MGA_SALITA = [
     "kategorya": "Kalikasan 2",
     "kahulugan": "Mainit na bagay na nagliliwanag at nagsusunog.",
     "halimbawa": "May apoy sa kalan.",
-    "simbolo": "🔥",
-    "larawan": "https://openmoji.org/data/color/svg/1F525.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F525/"
+    "simbolo": "🕯️",
+    "larawan": "https://openmoji.org/data/color/svg/1F56F.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F56F/"
   },
   {
     "salita": "lupa",
@@ -1115,9 +1115,9 @@ const MGA_SALITA = [
     "kategorya": "Kalikasan 2",
     "kahulugan": "Malawak na tubig na napapalibutan ng lupa.",
     "halimbawa": "May lawa sa bundok.",
-    "simbolo": "🏞",
-    "larawan": "https://openmoji.org/data/color/svg/1F3DE.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F3DE/"
+    "simbolo": "🏝️",
+    "larawan": "https://openmoji.org/data/color/svg/1F3DD.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3DD/"
   },
   {
     "salita": "talon",
@@ -1125,9 +1125,9 @@ const MGA_SALITA = [
     "kategorya": "Kalikasan 2",
     "kahulugan": "Tubig na bumabagsak mula sa mataas na lugar.",
     "halimbawa": "May talon sa bundok.",
-    "simbolo": "🌊",
-    "larawan": "https://openmoji.org/data/color/svg/1F30A.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F30A/"
+    "simbolo": "💦",
+    "larawan": "https://openmoji.org/data/color/svg/1F4A6.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4A6/"
   },
   {
     "salita": "buhangin",
@@ -1175,7 +1175,7 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 1",
     "kahulugan": "Kilos na paglagay ng pagkain sa bibig.",
     "halimbawa": "Kumain ako ng kanin.",
-    "simbolo": "🍽",
+    "simbolo": "🍔",
     "larawan": "https://openmoji.org/data/color/svg/1F354.svg",
     "pinagmulan": "https://openmoji.org/library/emoji-1F354/"
   },
@@ -1215,9 +1215,9 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 1",
     "kahulugan": "Kilos na paghahanda ng pagkain.",
     "halimbawa": "Magluto ako ng adobo.",
-    "simbolo": "🍳",
-    "larawan": "https://openmoji.org/data/color/svg/1F373.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F373/"
+    "simbolo": "🥘",
+    "larawan": "https://openmoji.org/data/color/svg/1F958.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F958/"
   },
   {
     "salita": "maghugas",
@@ -1225,9 +1225,9 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 1",
     "kahulugan": "Kilos na paglilinis gamit ang tubig at sabon.",
     "halimbawa": "Maghugas ako ng kamay.",
-    "simbolo": "🧼",
-    "larawan": "https://openmoji.org/data/color/svg/1F9FC.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F9FC/"
+    "simbolo": "🧴",
+    "larawan": "https://openmoji.org/data/color/svg/1F9F4.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9F4/"
   },
   {
     "salita": "gumising",
@@ -1325,9 +1325,9 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 2",
     "kahulugan": "Kilos na paglalaba ng damit.",
     "halimbawa": "Maglaba ako ng damit.",
-    "simbolo": "🧺",
-    "larawan": "https://openmoji.org/data/color/svg/1F9FA.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F9FA/"
+    "simbolo": "🫧",
+    "larawan": "https://openmoji.org/data/color/svg/1FAE7.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1FAE7/"
   },
   {
     "salita": "maglinis",
@@ -1345,9 +1345,9 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 2",
     "kahulugan": "Kilos na pagtanim ng halaman.",
     "halimbawa": "Magtanim ako ng halaman.",
-    "simbolo": "🌱",
-    "larawan": "https://openmoji.org/data/color/svg/1F331.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F331/"
+    "simbolo": "🌿",
+    "larawan": "https://openmoji.org/data/color/svg/1F33F.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F33F/"
   },
   {
     "salita": "mag-ani",
@@ -1455,9 +1455,9 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 4",
     "kahulugan": "Kilos na pagkamadali.",
     "halimbawa": "Magmadali ka na.",
-    "simbolo": "🏃",
-    "larawan": "https://openmoji.org/data/color/svg/1F3C3.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F3C3/"
+    "simbolo": "🏎️",
+    "larawan": "https://openmoji.org/data/color/svg/1F3CE.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3CE/"
   },
   {
     "salita": "magsaya",
@@ -1505,9 +1505,9 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 4",
     "kahulugan": "Kilos na pagbati sa iba.",
     "halimbawa": "Bumati ako sa aking kaklase.",
-    "simbolo": "👋",
-    "larawan": "https://openmoji.org/data/color/svg/1F44B.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F44B/"
+    "simbolo": "📣",
+    "larawan": "https://openmoji.org/data/color/svg/1F4E3.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4E3/"
   },
   {
     "salita": "magbilang",
@@ -1585,9 +1585,9 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 5",
     "kahulugan": "Kilos na paglipad sa himpapawid.",
     "halimbawa": "Lumipad ang ibon.",
-    "simbolo": "✈️",
-    "larawan": "https://openmoji.org/data/color/svg/2708.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-2708/"
+    "simbolo": "🕊️",
+    "larawan": "https://openmoji.org/data/color/svg/1F54A.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F54A/"
   },
   {
     "salita": "sumisid",
@@ -1615,9 +1615,9 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 5",
     "kahulugan": "Kilos na pag-upo.",
     "halimbawa": "Umupo ako sa upuan.",
-    "simbolo": "🪑",
-    "larawan": "https://openmoji.org/data/color/svg/1FA91.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1FA91/"
+    "simbolo": "💺",
+    "larawan": "https://openmoji.org/data/color/svg/1F4BA.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4BA/"
   },
   {
     "salita": "humiga",
@@ -1625,9 +1625,9 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 5",
     "kahulugan": "Kilos na pag-hihiga.",
     "halimbawa": "Humiga ako sa kama.",
-    "simbolo": "🛏️",
-    "larawan": "https://openmoji.org/data/color/svg/1F6CF.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F6CF/"
+    "simbolo": "😪",
+    "larawan": "https://openmoji.org/data/color/svg/1F62A.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F62A/"
   },
   {
     "salita": "magpalit",
@@ -1635,9 +1635,9 @@ const MGA_SALITA = [
     "kategorya": "Pandiwa 5",
     "kahulugan": "Kilos na pagpapalit ng damit.",
     "halimbawa": "Magpalit ako ng damit.",
-    "simbolo": "👕",
-    "larawan": "https://openmoji.org/data/color/svg/1F455.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F455/"
+    "simbolo": "👗",
+    "larawan": "https://openmoji.org/data/color/svg/1F457.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F457/"
   },
   {
     "salita": "magsuklay",
@@ -1725,9 +1725,9 @@ const MGA_SALITA = [
     "kategorya": "Klase",
     "kahulugan": "Kagamitan na ginagamit sa pagbilang.",
     "halimbawa": "Gamitin ang abako sa pagbilang.",
-    "simbolo": "🧮",
-    "larawan": "https://openmoji.org/data/color/svg/1F9EE.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F9EE/"
+    "simbolo": "🔟",
+    "larawan": "https://openmoji.org/data/color/svg/1F51F.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F51F/"
   },
   {
     "salita": "mapa",
@@ -1815,9 +1815,9 @@ const MGA_SALITA = [
     "kategorya": "Kulay",
     "kahulugan": "Kulay ng tsokolate o lupa.",
     "halimbawa": "Kayumanggi ang kulay ng tsokolate.",
-    "simbolo": "🟤",
-    "larawan": "https://openmoji.org/data/color/svg/1F7E4.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F7E4/"
+    "simbolo": "🤎",
+    "larawan": "https://openmoji.org/data/color/svg/1F90E.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F90E/"
   },
   {
     "salita": "lila",
@@ -1905,9 +1905,9 @@ const MGA_SALITA = [
     "kategorya": "Trabaho",
     "kahulugan": "Kagamitan na ginagamit sa pagwawalis.",
     "halimbawa": "Walis ang ginamit ko sa paglinis.",
-    "simbolo": "🧹",
-    "larawan": "https://openmoji.org/data/color/svg/1F9F9.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F9F9/"
+    "simbolo": "🧽",
+    "larawan": "https://openmoji.org/data/color/svg/1F9FD.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9FD/"
   },
   {
     "salita": "lubid",
@@ -1925,9 +1925,9 @@ const MGA_SALITA = [
     "kategorya": "Trabaho",
     "kahulugan": "Matigas na papel na ginagamit sa pag-iimpake.",
     "halimbawa": "Karton ang ginamit sa kahon.",
-    "simbolo": "📦",
-    "larawan": "https://openmoji.org/data/color/svg/1F4E6.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F4E6/"
+    "simbolo": "🗃️",
+    "larawan": "https://openmoji.org/data/color/svg/1F5C3.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F5C3/"
   },
   {
     "salita": "pluma",
@@ -1935,9 +1935,9 @@ const MGA_SALITA = [
     "kategorya": "Trabaho",
     "kahulugan": "Kagamitan na ginagamit sa pagsusulat.",
     "halimbawa": "Pluma ang ginamit ko.",
-    "simbolo": "🖊️",
-    "larawan": "https://openmoji.org/data/color/svg/1F58A.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F58A/"
+    "simbolo": "🖋️",
+    "larawan": "https://openmoji.org/data/color/svg/1F58B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F58B/"
   },
   {
     "salita": "lakaran",
@@ -1945,9 +1945,9 @@ const MGA_SALITA = [
     "kategorya": "Trabaho",
     "kahulugan": "Isang aklat na ginagamit sa pagsusulat at pagtatala.",
     "halimbawa": "Lakaran ang ginamit sa klase.",
-    "simbolo": "📓",
-    "larawan": "https://openmoji.org/data/color/svg/1F4D3.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F4D3/"
+    "simbolo": "📒",
+    "larawan": "https://openmoji.org/data/color/svg/1F4D2.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4D2/"
   },
   {
     "salita": "bagyo",
@@ -1995,9 +1995,9 @@ const MGA_SALITA = [
     "kategorya": "Panahon",
     "kahulugan": "Maliliit na patak ng tubig sa halaman.",
     "halimbawa": "May hamog sa mga dahon.",
-    "simbolo": "💧",
-    "larawan": "https://openmoji.org/data/color/svg/1F4A7.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F4A7/"
+    "simbolo": "🌫️",
+    "larawan": "https://openmoji.org/data/color/svg/1F32B.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F32B/"
   },
   {
     "salita": "init",
@@ -2005,9 +2005,9 @@ const MGA_SALITA = [
     "kategorya": "Panahon",
     "kahulugan": "Mainit na kondisyon ng hangin o panahon.",
     "halimbawa": "Init ang hangin ngayong hapon.",
-    "simbolo": "🔥",
-    "larawan": "https://openmoji.org/data/color/svg/1F525.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F525/"
+    "simbolo": "🌡️",
+    "larawan": "https://openmoji.org/data/color/svg/1F321.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F321/"
   },
   {
     "salita": "lamig",
@@ -2025,9 +2025,9 @@ const MGA_SALITA = [
     "kategorya": "Panahon",
     "kahulugan": "May sikat ng araw at kaunting ulap.",
     "halimbawa": "Maaraw ang araw ngayong umaga.",
-    "simbolo": "☀️",
-    "larawan": "https://openmoji.org/data/color/svg/2600.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-2600/"
+    "simbolo": "🌤️",
+    "larawan": "https://openmoji.org/data/color/svg/1F324.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F324/"
   },
   {
     "salita": "maulan",
@@ -2035,9 +2035,9 @@ const MGA_SALITA = [
     "kategorya": "Panahon",
     "kahulugan": "May malakas na ulan.",
     "halimbawa": "Maulan ang panahon bukas.",
-    "simbolo": "🌧️",
-    "larawan": "https://openmoji.org/data/color/svg/1F327.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F327/"
+    "simbolo": "⛈️",
+    "larawan": "https://openmoji.org/data/color/svg/26C8.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-26C8/"
   },
   {
     "salita": "maalap",
@@ -2045,9 +2045,9 @@ const MGA_SALITA = [
     "kategorya": "Panahon",
     "kahulugan": "Maraming ulap sa langit.",
     "halimbawa": "Maalap ang langit kanina.",
-    "simbolo": "☁️",
-    "larawan": "https://openmoji.org/data/color/svg/2601.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-2601/"
+    "simbolo": "🌥️",
+    "larawan": "https://openmoji.org/data/color/svg/1F325.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F325/"
   },
   {
     "salita": "sasakyan",
@@ -2055,9 +2055,9 @@ const MGA_SALITA = [
     "kategorya": "Transportasyon",
     "kahulugan": "Isang bagay na ginagamit sa pagbibiyahe.",
     "halimbawa": "Sasakyan ang bus.",
-    "simbolo": "🚗",
-    "larawan": "https://openmoji.org/data/color/svg/1F697.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F697/"
+    "simbolo": "🚙",
+    "larawan": "https://openmoji.org/data/color/svg/1F699.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F699/"
   },
   {
     "salita": "bus",
@@ -2095,9 +2095,9 @@ const MGA_SALITA = [
     "kategorya": "Transportasyon",
     "kahulugan": "Isang sasakyan na lumilipad sa himpapawid.",
     "halimbawa": "Eroplano ang ginamit namin.",
-    "simbolo": "✈️",
-    "larawan": "https://openmoji.org/data/color/svg/2708.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-2708/"
+    "simbolo": "🛩️",
+    "larawan": "https://openmoji.org/data/color/svg/1F6E9.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F6E9/"
   },
   {
     "salita": "bisikleta",
@@ -2225,9 +2225,9 @@ const MGA_SALITA = [
     "kategorya": "Panghalip",
     "kahulugan": "Panghalip na nangangahulugang sa iyo o pag-aari mo.",
     "halimbawa": "Iyo na ang turno.",
-    "simbolo": "🎁",
-    "larawan": "https://openmoji.org/data/color/svg/1F381.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F381/"
+    "simbolo": "🖐️",
+    "larawan": "https://openmoji.org/data/color/svg/1F590.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F590/"
   },
   {
     "salita": "kanya",
@@ -2295,9 +2295,9 @@ const MGA_SALITA = [
     "kategorya": "Pang-uri",
     "kahulugan": "Mabilis ang kilos o paggana.",
     "halimbawa": "Mabilis tumakbo ang bata.",
-    "simbolo": "⚡",
-    "larawan": "https://openmoji.org/data/color/svg/26A1.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-26A1/"
+    "simbolo": "🚀",
+    "larawan": "https://openmoji.org/data/color/svg/1F680.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F680/"
   },
   {
     "salita": "mabagal",
@@ -2305,9 +2305,9 @@ const MGA_SALITA = [
     "kategorya": "Pang-uri",
     "kahulugan": "Mabagal ang kilos o paggana.",
     "halimbawa": "Mabagal maglakad ang matanda.",
-    "simbolo": "🐢",
-    "larawan": "https://openmoji.org/data/color/svg/1F422.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F422/"
+    "simbolo": "🦥",
+    "larawan": "https://openmoji.org/data/color/svg/1F9A5.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9A5/"
   },
   {
     "salita": "bago",
@@ -2385,9 +2385,9 @@ const MGA_SALITA = [
     "kategorya": "Pang-ukol at Pangatnig",
     "kahulugan": "Pangatnig na ginagamit upang magpakita ng pagpipilian.",
     "halimbawa": "Kape o tsa?",
-    "simbolo": "❓",
-    "larawan": "https://openmoji.org/data/color/svg/2753.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-2753/"
+    "simbolo": "🔀",
+    "larawan": "https://openmoji.org/data/color/svg/1F500.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F500/"
   },
   {
     "salita": "mula",
@@ -2395,9 +2395,9 @@ const MGA_SALITA = [
     "kategorya": "Pang-ukol at Pangatnig",
     "kahulugan": "Pang-ukol na nagsasaad ng pinanggalingan.",
     "halimbawa": "Mula Maynila ang paketeng ito.",
-    "simbolo": "🚪",
-    "larawan": "https://openmoji.org/data/color/svg/1F6AA.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F6AA/"
+    "simbolo": "🧭",
+    "larawan": "https://openmoji.org/data/color/svg/1F9ED.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F9ED/"
   },
   {
     "salita": "hanggang",
@@ -2405,9 +2405,9 @@ const MGA_SALITA = [
     "kategorya": "Pang-ukol at Pangatnig",
     "kahulugan": "Pang-ukol na nagsasaad ng hangganan ng panahon o lugar.",
     "halimbawa": "Maghintay hanggang bukas.",
-    "simbolo": "⏳",
-    "larawan": "https://openmoji.org/data/color/svg/23F3.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-23F3/"
+    "simbolo": "🏁",
+    "larawan": "https://openmoji.org/data/color/svg/1F3C1.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3C1/"
   },
   {
     "salita": "tungkol",
@@ -2415,9 +2415,9 @@ const MGA_SALITA = [
     "kategorya": "Pang-ukol at Pangatnig",
     "kahulugan": "Pang-ukol na nagsasaad ng paksa ng usapan.",
     "halimbawa": "Usap tayo tungkol sa klase.",
-    "simbolo": "💬",
-    "larawan": "https://openmoji.org/data/color/svg/1F4AC.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F4AC/"
+    "simbolo": "📋️",
+    "larawan": "https://openmoji.org/data/color/svg/1F4CB.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F4CB/"
   },
   {
     "salita": "para",
@@ -2425,9 +2425,9 @@ const MGA_SALITA = [
     "kategorya": "Pang-ukol at Pangatnig",
     "kahulugan": "Pang-ukol na nagsasaad ng tatanggap o layunin.",
     "halimbawa": "Para sa iyo ang regalong ito.",
-    "simbolo": "🎁",
-    "larawan": "https://openmoji.org/data/color/svg/1F381.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F381/"
+    "simbolo": "🎯",
+    "larawan": "https://openmoji.org/data/color/svg/1F3AF.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F3AF/"
   },
   {
     "salita": "kasama",
@@ -2435,9 +2435,9 @@ const MGA_SALITA = [
     "kategorya": "Pang-ukol at Pangatnig",
     "kahulugan": "Pang-ukol na nagsasaad ng kasamang tao.",
     "halimbawa": "Kasama ko si Ana.",
-    "simbolo": "🤝",
-    "larawan": "https://openmoji.org/data/color/svg/1F91D.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F91D/"
+    "simbolo": "👭",
+    "larawan": "https://openmoji.org/data/color/svg/1F46D.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F46D/"
   },
   {
     "salita": "kaysa",
@@ -2475,9 +2475,9 @@ const MGA_SALITA = [
     "kategorya": "Araw-araw",
     "kahulugan": "Panahon ng araw pagkatapos ng paglubog ng araw.",
     "halimbawa": "Matulog na ako sa gabi.",
-    "simbolo": "🌙",
-    "larawan": "https://openmoji.org/data/color/svg/1F319.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F319/"
+    "simbolo": "🌃",
+    "larawan": "https://openmoji.org/data/color/svg/1F303.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F303/"
   },
   {
     "salita": "ngayon",
@@ -2485,9 +2485,9 @@ const MGA_SALITA = [
     "kategorya": "Araw-araw",
     "kahulugan": "Kasalukuyang oras o sandali.",
     "halimbawa": "Ngayon ay oras ng klase.",
-    "simbolo": "⏰",
-    "larawan": "https://openmoji.org/data/color/svg/23F0.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-23F0/"
+    "simbolo": "🕐️",
+    "larawan": "https://openmoji.org/data/color/svg/1F550.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F550/"
   },
   {
     "salita": "kahapon",
@@ -2515,9 +2515,9 @@ const MGA_SALITA = [
     "kategorya": "Araw-araw",
     "kahulugan": "Nangyayari nang maaga o bago ang itinakda.",
     "halimbawa": "Maaga kong gumising.",
-    "simbolo": "🏃",
-    "larawan": "https://openmoji.org/data/color/svg/1F3C3.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F3C3/"
+    "simbolo": "🌄",
+    "larawan": "https://openmoji.org/data/color/svg/1F304.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F304/"
   },
   {
     "salita": "mamaya",
@@ -2525,9 +2525,9 @@ const MGA_SALITA = [
     "kategorya": "Araw-araw",
     "kahulugan": "Sa isang oras pagkatapos ng kasalukuyan.",
     "halimbawa": "Tawagan kita mamaya.",
-    "simbolo": "⏳",
-    "larawan": "https://openmoji.org/data/color/svg/23F3.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-23F3/"
+    "simbolo": "🕒️",
+    "larawan": "https://openmoji.org/data/color/svg/1F552.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F552/"
   },
   {
     "salita": "linggo",
@@ -2555,9 +2555,9 @@ const MGA_SALITA = [
     "kategorya": "Pagbati",
     "kahulugan": "Bating ginagamit upang magtanong ng kalagayan.",
     "halimbawa": "Kumusta ka?",
-    "simbolo": "💬",
-    "larawan": "https://openmoji.org/data/color/svg/1F4AC.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F4AC/"
+    "simbolo": "🙂",
+    "larawan": "https://openmoji.org/data/color/svg/1F642.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F642/"
   },
   {
     "salita": "salamat",
@@ -2565,9 +2565,9 @@ const MGA_SALITA = [
     "kategorya": "Pagbati",
     "kahulugan": "Salitang ginagamit upang magpasalamat.",
     "halimbawa": "Salamat sa iyong tulong.",
-    "simbolo": "🙏",
-    "larawan": "https://openmoji.org/data/color/svg/1F64F.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F64F/"
+    "simbolo": "💐",
+    "larawan": "https://openmoji.org/data/color/svg/1F490.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F490/"
   },
   {
     "salita": "paalam",
@@ -2575,9 +2575,9 @@ const MGA_SALITA = [
     "kategorya": "Pagbati",
     "kahulugan": "Salitang ginagamit sa pag-paalam.",
     "halimbawa": "Paalam sa ngayon.",
-    "simbolo": "👋",
-    "larawan": "https://openmoji.org/data/color/svg/1F44B.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F44B/"
+    "simbolo": "🫂",
+    "larawan": "https://openmoji.org/data/color/svg/1FAC2.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1FAC2/"
   },
   {
     "salita": "oo",
@@ -2585,9 +2585,9 @@ const MGA_SALITA = [
     "kategorya": "Pagbati",
     "kahulugan": "Sagot na nagsasaad ng pagsunod o pagkapagkasundo.",
     "halimbawa": "Oo, handa na ako.",
-    "simbolo": "✅",
-    "larawan": "https://openmoji.org/data/color/svg/2705.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-2705/"
+    "simbolo": "🆗",
+    "larawan": "https://openmoji.org/data/color/svg/1F197.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F197/"
   },
   {
     "salita": "hindi",
@@ -2605,9 +2605,9 @@ const MGA_SALITA = [
     "kategorya": "Pagbati",
     "kahulugan": "Partikulong ginagamit upang igalang ang kausap.",
     "halimbawa": "Salamat po.",
-    "simbolo": "🙏",
-    "larawan": "https://openmoji.org/data/color/svg/1F64F.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F64F/"
+    "simbolo": "🙌",
+    "larawan": "https://openmoji.org/data/color/svg/1F64C.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F64C/"
   },
   {
     "salita": "opo",
@@ -2615,9 +2615,9 @@ const MGA_SALITA = [
     "kategorya": "Pagbati",
     "kahulugan": "Magalang na sagot na oo.",
     "halimbawa": "Opo, guro.",
-    "simbolo": "👍",
-    "larawan": "https://openmoji.org/data/color/svg/1F44D.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F44D/"
+    "simbolo": "🙆",
+    "larawan": "https://openmoji.org/data/color/svg/1F646.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F646/"
   },
   {
     "salita": "sige",
@@ -2645,8 +2645,8 @@ const MGA_SALITA = [
     "kategorya": "Pagbati",
     "kahulugan": "Bating ginagamit sa umaga.",
     "halimbawa": "Magandang umaga, guro!",
-    "simbolo": "🌅",
-    "larawan": "https://openmoji.org/data/color/svg/1F305.svg",
-    "pinagmulan": "https://openmoji.org/library/emoji-1F305/"
+    "simbolo": "🌞",
+    "larawan": "https://openmoji.org/data/color/svg/1F31E.svg",
+    "pinagmulan": "https://openmoji.org/library/emoji-1F31E/"
   }
 ];

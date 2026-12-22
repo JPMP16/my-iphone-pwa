@@ -69,6 +69,8 @@ jobs:
           fields = {'salita', 'bigkas', 'kategorya', 'kahulugan', 'halimbawa', 'simbolo', 'larawan', 'pinagmulan'}
           assert all(fields <= set(word) for word in words)
           assert len({word['salita'] for word in words}) == 265
+          assert len({word['larawan'] for word in words}) == 265
+          assert len({word['simbolo'] for word in words}) == 265
           category_counts = {}
           for word in words:
               category_counts[word['kategorya']] = category_counts.get(word['kategorya'], 0) + 1

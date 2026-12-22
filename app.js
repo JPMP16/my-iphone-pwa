@@ -103,6 +103,7 @@ let indeks = 0;
 let nakabaliktad = false;
 let currentView = 'cards';
 let collectionWord = null;
+let collectionScrollPosition = 0;
 let testCategory = 'Lahat';
 let testWord = null;
 let testAnswered = false;
@@ -1086,6 +1087,9 @@ function renderCollectionLegend() {
 }
 
 function openCollectionWord(word) {
+  if (currentView === 'collection') {
+    collectionScrollPosition = window.scrollY || document.documentElement.scrollTop || 0;
+  }
   collectionWord = word;
   const levelInfo = KOLEKSYON_ANTAS[getCollectionLevel(word)];
   wordCard.className = `word-card ${levelInfo.klase}`;
@@ -1399,6 +1403,8 @@ function loadInitialCard() {
 
 function switchView(view) {
   clearTestAdvance();
+  const previousView = currentView;
+  const preserveCollection = view === 'collection' && previousView === 'word' && collectionList.children.length > 0;
   currentView = view;
   const isCards = view === 'cards';
   const isTest = view === 'test';
@@ -1445,7 +1451,17 @@ function switchView(view) {
     }
   } else if (isCollection) {
     itigilPagsasalita();
-    renderCollection();
+    if (preserveCollection) {
+      const scrollPosition = collectionScrollPosition;
+      const restoreScroll = () => window.scrollTo(0, scrollPosition);
+      if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(restoreScroll);
+      } else {
+        restoreScroll();
+      }
+    } else {
+      renderCollection();
+    }
   } else if (isWord) {
     itigilPagsasalita();
   } else if (isNotifications) {

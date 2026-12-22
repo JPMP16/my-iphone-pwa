@@ -62,15 +62,17 @@ jobs:
           prefix = 'const MGA_SALITA = '
           assert text.startswith(prefix) and text.rstrip().endswith(';')
           words = json.loads(text[len(prefix):].rstrip()[:-1])
-          assert len(words) == 215
+          assert len(words) == 265
           fields = {'salita', 'bigkas', 'kategorya', 'kahulugan', 'halimbawa', 'simbolo', 'larawan', 'pinagmulan'}
           assert all(fields <= set(word) for word in words)
-          assert len({word['salita'] for word in words}) == 215
-          assert sum(word['kategorya'] == 'Pandiwa' for word in words) == 35
-          assert sum(word['kategorya'] == 'Panahon' for word in words) == 10
-          assert sum(word['kategorya'] == 'Transportasyon' for word in words) == 10
-          assert sum(word['kategorya'] == 'Kulay' for word in words) == 10
-          assert sum(word['kategorya'] == 'Trabaho' for word in words) == 10
+          assert len({word['salita'] for word in words}) == 265
+          category_counts = {}
+          for word in words:
+              category_counts[word['kategorya']] = category_counts.get(word['kategorya'], 0) + 1
+          assert len(category_counts) == 27
+          assert all(0 < count <= 10 for count in category_counts.values())
+          assert sum(count == 10 for count in category_counts.values()) == 26
+          assert sum(count == 5 for count in category_counts.values()) == 1
 
           manifest = json.loads(Path('manifest.json').read_text(encoding='utf-8'))
           assert manifest['display'] == 'standalone'

@@ -65,29 +65,27 @@ jobs:
           prefix = 'const MGA_SALITA = '
           assert text.startswith(prefix) and text.rstrip().endswith(';')
           words = json.loads(text[len(prefix):].rstrip()[:-1])
-          assert len(words) == 265
+          assert len(words) == 300
           fields = {'salita', 'bigkas', 'kategorya', 'kahulugan', 'halimbawa', 'simbolo', 'larawan', 'pinagmulan'}
           assert all(fields <= set(word) for word in words)
-          assert len({word['salita'] for word in words}) == 265
-          assert len({word['larawan'] for word in words}) == 265
-          assert len({word['simbolo'] for word in words}) == 265
+          assert len({word['salita'] for word in words}) == 300
+          assert len({word['larawan'] for word in words}) == 300
+          assert len({word['simbolo'] for word in words}) == 300
           category_counts = {}
           for word in words:
               category_counts[word['kategorya']] = category_counts.get(word['kategorya'], 0) + 1
-          assert len(category_counts) == 27
-          assert all(0 < count <= 10 for count in category_counts.values())
-          assert sum(count == 10 for count in category_counts.values()) == 26
-          assert sum(count == 5 for count in category_counts.values()) == 1
+          assert len(category_counts) == 30
+          assert all(count == 10 for count in category_counts.values())
 
           audio_manifest_text = Path('audio-manifest.js').read_text(encoding='utf-8')
           audio_prefix = 'self.AUDIO_FILES = '
           assert audio_manifest_text.startswith(audio_prefix) and audio_manifest_text.rstrip().endswith(';')
           audio_files = json.loads(audio_manifest_text[len(audio_prefix):].rstrip()[:-1])
-          assert len(audio_files) == 530
-          assert len(set(audio_files)) == 530
+          assert len(audio_files) == 600
+          assert len(set(audio_files)) == 600
           assert all(Path(name).is_file() for name in audio_files)
-          assert len(list(Path('audio').glob('*/*.mp3'))) == 530
-          assert len(list(Path('dist/audio').glob('*/*.mp3'))) == 530
+          assert len(list(Path('audio').glob('*/*.mp3'))) == 600
+          assert len(list(Path('dist/audio').glob('*/*.mp3'))) == 600
 
           manifest = json.loads(Path('manifest.json').read_text(encoding='utf-8'))
           assert manifest['display'] == 'standalone'

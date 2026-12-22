@@ -6,6 +6,11 @@ const KEY_DICTIONARY_CACHE = 'tagalog-kard-dictionary-cache-v1';
 const KEY_NOTIFICATION_FREQUENCY = 'tagalog-kard-notification-frequency-v1';
 const KEY_REPORTS = 'tagalog-kard-reports-v1';
 const MAX_REPORTS = 100;
+const LEVEL_LABELS = {
+  batayan: 'Batayan',
+  katamtaman: 'Katamtaman',
+  mabigat: 'Mabigat'
+};
 const AUDIO_CACHE_NAME = 'tagalog-kard-audio-v1';
 const INTERVALS = [1, 1, 1, 2, 4, 7, 14, 28];
 const KOLEKSYON_ANTAS = [
@@ -42,12 +47,10 @@ const balasahinButton = document.getElementById('balasahin');
 const alamButton = document.getElementById('alam');
 const pakingganButton = document.getElementById('pakinggan');
 const pakingganHalimbawaButton = document.getElementById('pakinggan-halimbawa');
+const sectionMenu = document.getElementById('section-menu');
 const cardsView = document.getElementById('cards-view');
 const testView = document.getElementById('test-view');
 const profileView = document.getElementById('profile-view');
-const tabCards = document.getElementById('tab-cards');
-const tabTest = document.getElementById('tab-test');
-const tabProfiles = document.getElementById('tab-profiles');
 const cardCategoryButton = document.getElementById('card-category-button');
 const cardCategoryList = document.getElementById('card-category-list');
 const testCategoryButton = document.getElementById('test-category-button');
@@ -68,14 +71,12 @@ const profileNameInput = document.getElementById('profile-name-input');
 const profileAdd = document.getElementById('profile-add');
 const profileStatus = document.getElementById('profile-status');
 const dictionaryView = document.getElementById('dictionary-view');
-const tabDictionary = document.getElementById('tab-dictionary');
 const dictionaryInput = document.getElementById('dictionary-input');
 const dictionarySearch = document.getElementById('dictionary-search');
 const dictionaryBack = document.getElementById('dictionary-back');
 const dictionaryStatus = document.getElementById('dictionary-status');
 const dictionaryResults = document.getElementById('dictionary-results');
 const collectionView = document.getElementById('collection-view');
-const tabCollection = document.getElementById('tab-collection');
 const collectionProfile = document.getElementById('collection-profile');
 const collectionLegend = document.getElementById('collection-legend');
 const collectionList = document.getElementById('collection-list');
@@ -88,17 +89,16 @@ const wordSymbol = document.getElementById('word-symbol');
 const wordImage = document.getElementById('word-image');
 const wordDefinition = document.getElementById('word-definition');
 const notificationView = document.getElementById('notification-view');
-const tabNotifications = document.getElementById('tab-notifications');
 const notificationFrequency = document.getElementById('notification-frequency');
 const notificationEnable = document.getElementById('notification-enable');
 const notificationDisable = document.getElementById('notification-disable');
 const notificationStatus = document.getElementById('notification-status');
 const grammarView = document.getElementById('grammar-view');
-const tabGrammar = document.getElementById('tab-grammar');
+const grammarLevel = document.getElementById('grammar-level');
+const grammarCount = document.getElementById('grammar-count');
 const grammarList = document.getElementById('grammar-list');
 const grammarSources = document.getElementById('grammar-sources');
 const reportsView = document.getElementById('reports-view');
-const tabReports = document.getElementById('tab-reports');
 const reportList = document.getElementById('report-list');
 const reportModal = document.getElementById('report-modal');
 const reportForm = document.getElementById('report-form');
@@ -1229,11 +1229,23 @@ function renderCollection() {
 function renderGrammar() {
   grammarList.replaceChildren();
   grammarSources.replaceChildren();
-  MGA_ARALIN.forEach((lesson, index) => {
+  const selectedLevel = grammarLevel.value;
+  const lessons = MGA_ARALIN
+    .map((lesson, index) => ({ lesson, number: index + 1 }))
+    .filter(item => selectedLevel === 'all' || item.lesson.antas === selectedLevel);
+  grammarCount.textContent = `${lessons.length} aralin`;
+  lessons.forEach(({ lesson, number }) => {
     const details = document.createElement('details');
     details.className = 'grammar-lesson';
     const summary = document.createElement('summary');
-    summary.textContent = `${index + 1}. ${lesson.titulo}`;
+    const summaryTitle = document.createElement('span');
+    summaryTitle.textContent = `${number}. ${lesson.titulo}`;
+    const levelBadge = document.createElement('span');
+    const level = lesson.antas || 'batayan';
+    levelBadge.className = `grammar-level ${level}`;
+    levelBadge.textContent = LEVEL_LABELS[level] || LEVEL_LABELS.batayan;
+    summary.appendChild(summaryTitle);
+    summary.appendChild(levelBadge);
     const content = document.createElement('div');
     content.className = 'grammar-content';
     const summaryText = document.createElement('p');
@@ -1291,6 +1303,12 @@ function renderGrammar() {
     details.appendChild(content);
     grammarList.appendChild(details);
   });
+  if (!lessons.length) {
+    const empty = document.createElement('p');
+    empty.className = 'test-meta';
+    empty.textContent = 'Wala pang aralin sa antas na ito.';
+    grammarList.appendChild(empty);
+  }
   MGA_SANGGUNIAN.forEach(source => {
     const paragraph = document.createElement('p');
     const link = document.createElement('a');
@@ -1441,7 +1459,7 @@ function submitReport(event) {
   statusElement.textContent = 'Naka-imbak ang ulat sa aparatong ito. Ipadala ang ulat sa GitHub.';
   const opened = window.open(report.issueUrl, '_blank', 'noopener,noreferrer');
   if (!opened) {
-    statusElement.textContent = 'Naka-imbak ang ulat. Buksan ang link sa GitHub sa tab na Mga Ulat.';
+    statusElement.textContent = 'Naka-imbak ang ulat. Buksan ang link sa GitHub sa seksyon na Mga Ulat.';
   }
 }
 
@@ -1711,7 +1729,7 @@ function switchView(view) {
   const isCollection = view === 'collection';
   const isWord = view === 'word';
   const isNotifications = view === 'notifications';
-  const showCollectionTab = isCollection || isWord;
+  sectionMenu.value = isWord ? 'collection' : view;
   cardsView.hidden = !isCards;
   testView.hidden = !isTest;
   profileView.hidden = !isProfiles;
@@ -1721,22 +1739,6 @@ function switchView(view) {
   collectionView.hidden = !isCollection;
   wordView.hidden = !isWord;
   notificationView.hidden = !isNotifications;
-  tabCards.classList.toggle('active', isCards);
-  tabTest.classList.toggle('active', isTest);
-  tabProfiles.classList.toggle('active', isProfiles);
-  tabDictionary.classList.toggle('active', isDictionary);
-  tabGrammar.classList.toggle('active', isGrammar);
-  tabReports.classList.toggle('active', isReports);
-  tabCollection.classList.toggle('active', showCollectionTab);
-  tabNotifications.classList.toggle('active', isNotifications);
-  tabCards.setAttribute('aria-selected', String(isCards));
-  tabTest.setAttribute('aria-selected', String(isTest));
-  tabProfiles.setAttribute('aria-selected', String(isProfiles));
-  tabDictionary.setAttribute('aria-selected', String(isDictionary));
-  tabGrammar.setAttribute('aria-selected', String(isGrammar));
-  tabReports.setAttribute('aria-selected', String(isReports));
-  tabCollection.setAttribute('aria-selected', String(showCollectionTab));
-  tabNotifications.setAttribute('aria-selected', String(isNotifications));
   if (isCards) {
     render();
   } else if (isTest) {
@@ -1875,14 +1877,8 @@ salita.addEventListener('click', event => {
 });
 cardCategoryButton.addEventListener('click', () => toggleCategoryList(cardCategoryButton, cardCategoryList));
 testCategoryButton.addEventListener('click', () => toggleCategoryList(testCategoryButton, testCategoryList));
-tabCards.addEventListener('click', () => switchView('cards'));
-tabTest.addEventListener('click', () => switchView('test'));
-tabProfiles.addEventListener('click', () => switchView('profiles'));
-tabDictionary.addEventListener('click', () => switchView('dictionary'));
-tabCollection.addEventListener('click', () => switchView('collection'));
-tabNotifications.addEventListener('click', () => switchView('notifications'));
-tabGrammar.addEventListener('click', () => switchView('grammar'));
-tabReports.addEventListener('click', () => switchView('reports'));
+sectionMenu.addEventListener('change', () => switchView(sectionMenu.value));
+grammarLevel.addEventListener('change', renderGrammar);
 reportCardButton.addEventListener('click', () => openReport(lista[indeks]));
 wordReportButton.addEventListener('click', () => openReport(collectionWord));
 reportForm.addEventListener('submit', submitReport);

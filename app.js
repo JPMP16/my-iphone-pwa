@@ -539,6 +539,15 @@ function itigilPagsasalita() {
   });
 }
 
+function speechSlug(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function bundledSpeechPath(word, type) {
+  return `audio/${type}/${speechSlug(word.salita)}.mp3`;
+}
+
 function speechCacheKey(text) {
   const url = new URL('api/speech', window.location.href);
   url.searchParams.set('text', text);
@@ -580,12 +589,37 @@ async function saveSpeech(key, blob, contentType) {
   }
 }
 
-function getSpeechAudio(text) {
+async function getBundledSpeech(audioPath) {
+  if (!audioPath) {
+    return null;
+  }
+  try {
+    const response = await fetch(audioPath, { headers: { Accept: 'audio/mpeg' } });
+    if (!response.ok) {
+      return null;
+    }
+    const contentType = response.headers.get('Content-Type') || '';
+    if (!contentType.toLowerCase().startsWith('audio/')) {
+      return null;
+    }
+    const blob = await response.blob();
+    return blob.size ? blob : null;
+  } catch {
+    return null;
+  }
+}
+
+function getSpeechAudio(text, audioPath) {
   const key = speechCacheKey(text);
-  if (pendingSpeech.has(key)) {
-    return pendingSpeech.get(key);
+  const requestKey = audioPath ? new URL(audioPath, window.location.href).href : key;
+  if (pendingSpeech.has(requestKey)) {
+    return pendingSpeech.get(requestKey);
   }
   const request = (async () => {
+    const bundled = await getBundledSpeech(audioPath);
+    if (bundled) {
+      return bundled;
+    }
     const cached = await getCachedSpeech(key);
     if (cached) {
       return cached;
@@ -612,17 +646,18 @@ function getSpeechAudio(text) {
       return null;
     }
   })();
-  pendingSpeech.set(key, request);
-  request.then(() => pendingSpeech.delete(key), () => pendingSpeech.delete(key));
+  pendingSpeech.set(requestKey, request);
+  request.then(() => pendingSpeech.delete(requestKey), () => pendingSpeech.delete(requestKey));
   return request;
 }
 
-function prefetchSpeech(text) {
-  if (!text || navigator.onLine === false || prefetchedSpeech.has(text)) {
+function prefetchSpeech(text, audioPath) {
+  const prefetchKey = audioPath || text;
+  if (!text || navigator.onLine === false || prefetchedSpeech.has(prefetchKey)) {
     return;
   }
-  prefetchedSpeech.add(text);
-  getSpeechAudio(text).catch(() => {
+  prefetchedSpeech.add(prefetchKey);
+  getSpeechAudio(text, audioPath).catch(() => {
   });
 }
 
@@ -710,12 +745,12 @@ function magsalitaSaAparato(text, element, currentId) {
   window.speechSynthesis.speak(utterance);
 }
 
-async function magsalita(text, element) {
+async function magsalita(text, element, audioPath) {
   itigilPagsasalita();
   const currentId = speechId;
   let blob = null;
   try {
-    blob = await getSpeechAudio(text);
+    blob = await getSpeechAudio(text, audioPath);
   } catch {
   }
   if (currentId !== speechId) {
@@ -768,8 +803,8 @@ function render() {
   alamButton.setAttribute('aria-pressed', String(isLearned));
   statusElement.textContent = '';
   updateFlip();
-  prefetchSpeech(word.salita);
-  prefetchSpeech(word.halimbawa);
+  prefetchSpeech(word.salita, bundledSpeechPath(word, 'words'));
+  prefetchSpeech(word.halimbawa, bundledSpeechPath(word, 'examples'));
 }
 
 function toggleFlip() {
@@ -1499,7 +1534,7 @@ kardElement.addEventListener('click', event => {
   }
   if (!suppressClick) {
     toggleFlip();
-    magsalita(lista[indeks].salita, kardElement);
+    magsalita(lista[indeks].salita, kardElement, bundledSpeechPath(lista[indeks], 'words'));
   }
 });
 
@@ -1511,7 +1546,7 @@ kardElement.addEventListener('keydown', event => {
     event.preventDefault();
     if (!suppressClick) {
       toggleFlip();
-      magsalita(lista[indeks].salita, kardElement);
+      magsalita(lista[indeks].salita, kardElement, bundledSpeechPath(lista[indeks], 'words'));
     }
   }
 });
@@ -1552,10 +1587,10 @@ susunodButton.addEventListener('click', nextCard);
 balasahinButton.addEventListener('click', shuffleCards);
 alamButton.addEventListener('click', markLearned);
 pakingganButton.addEventListener('click', () => {
-  magsalita(lista[indeks].salita, pakingganButton);
+  magsalita(lista[indeks].salita, pakingganButton, bundledSpeechPath(lista[indeks], 'words'));
 });
 pakingganHalimbawaButton.addEventListener('click', () => {
-  magsalita(lista[indeks].halimbawa, pakingganHalimbawaButton);
+  magsalita(lista[indeks].halimbawa, pakingganHalimbawaButton, bundledSpeechPath(lista[indeks], 'examples'));
 });
 salita.addEventListener('click', event => {
   event.stopPropagation();

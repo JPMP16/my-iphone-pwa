@@ -31,6 +31,7 @@ jobs:
           node --check app.js
           node --check words.js
           node --check sw.js
+          node --check audio-manifest.js
           node --check api/dictionary.js
           node --check api/speech.js
           node --check api/notifications/index.js
@@ -38,6 +39,8 @@ jobs:
           node --check lib/push-store.js
           node --check lib/push-utils.js
           node --check lib/speech-utils.js
+          node --check scripts/build.js
+          node --check scripts/generate-speech.js
       - name: Run tests
         run: npm test
       - name: Build static PWA
@@ -50,10 +53,10 @@ jobs:
 
           required = [
               'index.html', 'style.css', 'app.js', 'words.js', 'manifest.json',
-              'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'api/dictionary.js',
+              'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'audio-manifest.js', 'api/dictionary.js',
               'api/speech.js', 'api/notifications/index.js', 'api/notifications/send.js',
               'lib/push-store.js', 'lib/push-utils.js', 'lib/speech-utils.js', 'package.json', 'package-lock.json',
-              'vercel.json', 'scripts/build.js'
+              'vercel.json', 'scripts/build.js', 'scripts/generate-speech.js'
           ]
           for name in required:
               assert Path(name).is_file(), name
@@ -73,6 +76,16 @@ jobs:
           assert all(0 < count <= 10 for count in category_counts.values())
           assert sum(count == 10 for count in category_counts.values()) == 26
           assert sum(count == 5 for count in category_counts.values()) == 1
+
+          audio_manifest_text = Path('audio-manifest.js').read_text(encoding='utf-8')
+          audio_prefix = 'self.AUDIO_FILES = '
+          assert audio_manifest_text.startswith(audio_prefix) and audio_manifest_text.rstrip().endswith(';')
+          audio_files = json.loads(audio_manifest_text[len(audio_prefix):].rstrip()[:-1])
+          assert len(audio_files) == 530
+          assert len(set(audio_files)) == 530
+          assert all(Path(name).is_file() for name in audio_files)
+          assert len(list(Path('audio').glob('*/*.mp3'))) == 530
+          assert len(list(Path('dist/audio').glob('*/*.mp3'))) == 530
 
           manifest = json.loads(Path('manifest.json').read_text(encoding='utf-8'))
           assert manifest['display'] == 'standalone'

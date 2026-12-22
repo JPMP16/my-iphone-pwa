@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tagalog-kard-v14';
+const CACHE_NAME = 'tagalog-kard-v15';
 const AUDIO_CACHE_NAME = 'tagalog-kard-audio-v1';
 const APP_SHELL = [
   './',

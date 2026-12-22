@@ -17,6 +17,9 @@ test('grammar library contains 50 complete lessons across three levels and sourc
   assert.equal(new Set(lessons.map(lesson => lesson.id)).size, lessons.length);
   const levels = new Set(lessons.map(lesson => lesson.antas));
   assert.deepEqual([...levels].sort(), ['batayan', 'katamtaman', 'mabigat']);
+  assert.deepEqual([...new Set(lessons.map(lesson => lesson.antas))], ['batayan', 'katamtaman', 'mabigat']);
+  assert.equal(lessons[0].id, 'ayus-ng-pangungusap');
+  assert.equal(lessons[lessons.length - 1].id, 'paksa-at-komento');
   lessons.forEach(lesson => {
     assert.ok(levels.has(lesson.antas));
     assert.ok(lesson.titulo);

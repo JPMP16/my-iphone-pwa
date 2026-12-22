@@ -37,14 +37,12 @@ const kahulugan = document.getElementById('kahulugan');
 const halimbawa = document.getElementById('halimbawa');
 const bilang = document.getElementById('bilang');
 const pagUnlad = document.getElementById('pag-unlad');
-const nalalamanCount = document.getElementById('nalalaman');
 const statusElement = document.getElementById('status');
 const pinagmulan = document.getElementById('pinagmulan');
 const ipakitaButton = document.getElementById('ipakita');
 const nakaraanButton = document.getElementById('nakaraan');
 const susunodButton = document.getElementById('susunod');
 const balasahinButton = document.getElementById('balasahin');
-const alamButton = document.getElementById('alam');
 const pakingganButton = document.getElementById('pakinggan');
 const pakingganHalimbawaButton = document.getElementById('pakinggan-halimbawa');
 const sectionMenu = document.getElementById('section-menu');
@@ -78,6 +76,7 @@ const dictionaryStatus = document.getElementById('dictionary-status');
 const dictionaryResults = document.getElementById('dictionary-results');
 const collectionView = document.getElementById('collection-view');
 const collectionProfile = document.getElementById('collection-profile');
+const collectionProgress = document.getElementById('collection-progress');
 const collectionLegend = document.getElementById('collection-legend');
 const collectionList = document.getElementById('collection-list');
 const wordView = document.getElementById('word-view');
@@ -294,11 +293,6 @@ function initializeProfiles() {
   renderProfileList();
 }
 
-function saveLearned() {
-  syncCurrentProfile();
-  return saveProfiles();
-}
-
 function saveAntas() {
   syncCurrentProfile();
   return saveProfiles();
@@ -408,7 +402,7 @@ function capitalize(text) {
 
 function renderClickableText(element, text) {
   element.replaceChildren();
-  text.split(/(\s+)/).forEach(part => {
+  String(text || '').split(/(\s+)/).forEach(part => {
     if (!part) {
       return;
     }
@@ -416,16 +410,19 @@ function renderClickableText(element, text) {
       element.appendChild(document.createTextNode(part));
       return;
     }
+    const lookup = part.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+    if (!lookup) {
+      element.appendChild(document.createTextNode(part));
+      return;
+    }
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'word-link';
     button.textContent = part;
+    button.setAttribute('aria-label', `Hanapin ang ${lookup} sa Diksyunaryo`);
     button.addEventListener('click', event => {
       event.stopPropagation();
-      const lookup = part.replace(/^[^A-Za-z0-9À-ÿ]+|[^A-Za-z0-9À-ÿ]+$/g, '');
-      if (lookup) {
-        openDictionary(lookup);
-      }
+      openDictionary(lookup);
     });
     element.appendChild(button);
   });
@@ -825,10 +822,12 @@ function updateFlip() {
 function render() {
   itigilPagsasalita();
   const word = lista[indeks];
+  const levelInfo = KOLEKSYON_ANTAS[getCollectionLevel(word)];
+  harap.className = `kard-mukha kard-harap kard-nivel ${levelInfo.klase}`;
+  likod.className = `kard-mukha kard-likod kard-nivel ${levelInfo.klase}`;
   bilang.textContent = `${indeks + 1} / ${lista.length}`;
   pagUnlad.max = lista.length;
   pagUnlad.value = indeks + 1;
-  nalalamanCount.textContent = `Nalaman na: ${nalalaman.size} / ${MGA_SALITA.length}`;
   kategorya.textContent = word.kategorya;
   kategoryaLikod.textContent = word.kategorya;
   simbolo.textContent = word.simbolo;
@@ -840,9 +839,6 @@ function render() {
   renderClickableText(kahulugan, word.kahulugan);
   renderClickableText(halimbawa, word.halimbawa);
   pinagmulan.href = word.pinagmulan;
-  const isLearned = nalalaman.has(word.salita);
-  alamButton.classList.toggle('nalalaman', isLearned);
-  alamButton.setAttribute('aria-pressed', String(isLearned));
   statusElement.textContent = '';
   updateFlip();
   prefetchSpeech(word.salita, bundledSpeechPath(word, 'words'));
@@ -906,18 +902,6 @@ function shuffleCards() {
   }
   loadCategory(newIndex, true);
   statusElement.textContent = `Napili ang kategoryang ${kategories[categoryIndex]}.`;
-}
-
-function markLearned() {
-  const word = lista[indeks];
-  if (nalalaman.has(word.salita)) {
-    statusElement.textContent = 'Nalaman na ito.';
-    return;
-  }
-  nalalaman.add(word.salita);
-  const saved = saveLearned();
-  render();
-  statusElement.textContent = saved ? `Nalaman na ang “${word.salita}”.` : 'Nalaman na, pero hindi ma-imbak sa aparatong ito.';
 }
 
 function categoryLabel(category) {
@@ -1171,12 +1155,12 @@ function openCollectionWord(word) {
   const levelInfo = KOLEKSYON_ANTAS[getCollectionLevel(word)];
   wordCard.className = `word-card ${levelInfo.klase}`;
   wordCategory.textContent = word.kategorya;
-  wordTitle.textContent = capitalize(word.salita);
+  renderClickableText(wordTitle, capitalize(word.salita));
   wordSymbol.textContent = word.simbolo;
   wordImage.style.display = 'block';
   wordImage.alt = `Larawan ng ${word.salita}`;
   wordImage.src = word.larawan;
-  wordDefinition.textContent = word.kahulugan;
+  renderClickableText(wordDefinition, word.kahulugan);
   switchView('word');
 }
 
@@ -1185,6 +1169,8 @@ function renderCollection() {
   saveProfiles();
   const profile = getCurrentProfile();
   collectionProfile.textContent = profile ? `Tao: ${profile.pangalan}` : '';
+  const leveled = MGA_SALITA.filter(word => getCollectionLevel(word) > 0).length;
+  collectionProgress.textContent = `Pag-unlad: ${leveled} / ${MGA_SALITA.length}`;
   renderCollectionLegend();
   collectionList.replaceChildren();
   kategories.forEach(category => {
@@ -1250,12 +1236,12 @@ function renderGrammar() {
     content.className = 'grammar-content';
     const summaryText = document.createElement('p');
     summaryText.className = 'grammar-summary';
-    summaryText.textContent = lesson.buod;
+    renderClickableText(summaryText, lesson.buod);
     content.appendChild(summaryText);
     lesson.paliwanag.forEach(text => {
       const paragraph = document.createElement('p');
       paragraph.className = 'teksto';
-      paragraph.textContent = text;
+      renderClickableText(paragraph, text);
       content.appendChild(paragraph);
     });
     if (lesson.diyagram.length) {
@@ -1278,7 +1264,7 @@ function renderGrammar() {
         item.className = 'grammar-step';
         const word = document.createElement('span');
         word.className = 'grammar-word';
-        word.textContent = step.teksto;
+        renderClickableText(word, step.teksto);
         const label = document.createElement('small');
         label.textContent = step.label;
         item.appendChild(word);
@@ -1295,7 +1281,7 @@ function renderGrammar() {
     examples.className = 'grammar-examples';
     lesson.halimbawa.forEach(example => {
       const item = document.createElement('li');
-      item.textContent = example;
+      renderClickableText(item, example);
       examples.appendChild(item);
     });
     content.appendChild(examples);
@@ -1864,7 +1850,6 @@ ipakitaButton.addEventListener('click', toggleFlip);
 nakaraanButton.addEventListener('click', previousCard);
 susunodButton.addEventListener('click', nextCard);
 balasahinButton.addEventListener('click', shuffleCards);
-alamButton.addEventListener('click', markLearned);
 pakingganButton.addEventListener('click', () => {
   magsalita(lista[indeks].salita, pakingganButton, bundledSpeechPath(lista[indeks], 'words'));
 });

@@ -150,6 +150,10 @@ progress {
   -webkit-backface-visibility: hidden;
 }
 
+.kard-mukha.kard-nivel {
+  border-width: 3px;
+}
+
 .kard-likod {
   overflow-y: auto;
   transform: rotateY(180deg);
@@ -322,7 +326,6 @@ progress {
 
 #ipakita,
 #balasahin,
-#alam,
 #report-card {
   grid-column: 1 / -1;
 }

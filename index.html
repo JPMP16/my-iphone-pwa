@@ -14,6 +14,8 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
   <script src="words.js" defer></script>
+  <script src="grammar.js" defer></script>
+  <script src="report-utils.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -26,6 +28,8 @@
     <button id="tab-test" class="tab" type="button" aria-selected="false">Pagsusulit</button>
     <button id="tab-profiles" class="tab" type="button" aria-selected="false">Mga Tao</button>
     <button id="tab-dictionary" class="tab" type="button" aria-selected="false">Diksyunaryo</button>
+    <button id="tab-grammar" class="tab" type="button" aria-selected="false">Balarila</button>
+    <button id="tab-reports" class="tab" type="button" aria-selected="false">Mga Ulat</button>
     <button id="tab-collection" class="tab" type="button" aria-selected="false">Koleksyon</button>
     <button id="tab-notifications" class="tab" type="button" aria-selected="false">Abiso</button>
   </nav>
@@ -82,6 +86,7 @@
         <button id="susunod" type="button">Susunod</button>
         <button id="balasahin" type="button">Balasahin</button>
         <button id="alam" type="button" class="nalalaman-button">Alam Ko Na</button>
+        <button id="report-card" type="button">Iulat ang Kard</button>
       </nav>
     </div>
     <section id="test-view" class="test-view" aria-label="Pagsusulit" hidden>
@@ -125,6 +130,18 @@
       <p id="dictionary-status" class="status" role="status" aria-live="polite">Hanapin ang salita.</p>
       <div id="dictionary-results" class="dictionary-results"></div>
     </section>
+    <section id="grammar-view" class="grammar-view" aria-label="Balarila ng Tagalog" hidden>
+      <h2>Balarila ng Tagalog</h2>
+      <p class="test-meta">Mga simpleng aralin na may mga halimbawa at diyagram.</p>
+      <div id="grammar-list" class="grammar-list"></div>
+      <h3 class="label">Sanggunian</h3>
+      <div id="grammar-sources" class="grammar-sources"></div>
+    </section>
+    <section id="reports-view" class="reports-view" aria-label="Mga Ulat ng Kard" hidden>
+      <h2>Mga Ulat ng Kard</h2>
+      <p class="test-meta">Naka-imbak ang mga ulat sa aparatong ito. Buksan ang link sa GitHub at ipadala ang ulat doon.</p>
+      <div id="report-list" class="report-list"></div>
+    </section>
     <section id="collection-view" class="collection-view" aria-label="Koleksyon ng Kard" hidden>
       <h2>Koleksyon ng Kard</h2>
       <p id="collection-profile" class="test-meta"></p>
@@ -144,6 +161,7 @@
         <p class="label">Kahulugan</p>
         <p id="word-definition" class="teksto"></p>
       </article>
+      <button id="word-report" type="button">Iulat ang Kard</button>
     </section>
     <section id="notification-view" class="notification-view" aria-label="Abiso ng Salita ng Araw" hidden>
       <h2>Salita ng Araw</h2>
@@ -162,6 +180,24 @@
     </section>
     <p id="status" class="status" role="status" aria-live="polite"></p>
   </main>
+  <div id="report-modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="report-title" aria-describedby="report-word">
+      <h2 id="report-title">Iulat ang Kard</h2>
+      <p id="report-word" class="test-meta"></p>
+      <form id="report-form">
+        <label for="report-type" class="label">Ano ang dapat baguhin?</label>
+        <select id="report-type" class="test-input">
+          <option value="image">Larawan</option>
+          <option value="description">Kahulugan</option>
+        </select>
+        <label for="report-note" class="label">Dagdag na detalye (kung gusto)</label>
+        <textarea id="report-note" class="test-input" rows="4" maxlength="1000" placeholder="Ilarawan ang problema."></textarea>
+        <button id="report-submit" type="submit" class="pangunahin">Itabi at Buksan ang GitHub</button>
+        <button id="report-cancel" type="button">Kanselahin</button>
+      </form>
+      <p id="report-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
   <footer>
     <p>Gumagana kahit walang internet.</p>
   </footer>

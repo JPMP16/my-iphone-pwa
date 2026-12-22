@@ -4,6 +4,8 @@ const KEY_PROFILES = 'tagalog-kard-profiles-v1';
 const KEY_CURRENT_PROFILE = 'tagalog-kard-current-profile-v1';
 const KEY_DICTIONARY_CACHE = 'tagalog-kard-dictionary-cache-v1';
 const KEY_NOTIFICATION_FREQUENCY = 'tagalog-kard-notification-frequency-v1';
+const KEY_REPORTS = 'tagalog-kard-reports-v1';
+const MAX_REPORTS = 100;
 const AUDIO_CACHE_NAME = 'tagalog-kard-audio-v1';
 const INTERVALS = [1, 1, 1, 2, 4, 7, 14, 28];
 const KOLEKSYON_ANTAS = [
@@ -91,6 +93,22 @@ const notificationFrequency = document.getElementById('notification-frequency');
 const notificationEnable = document.getElementById('notification-enable');
 const notificationDisable = document.getElementById('notification-disable');
 const notificationStatus = document.getElementById('notification-status');
+const grammarView = document.getElementById('grammar-view');
+const tabGrammar = document.getElementById('tab-grammar');
+const grammarList = document.getElementById('grammar-list');
+const grammarSources = document.getElementById('grammar-sources');
+const reportsView = document.getElementById('reports-view');
+const tabReports = document.getElementById('tab-reports');
+const reportList = document.getElementById('report-list');
+const reportModal = document.getElementById('report-modal');
+const reportForm = document.getElementById('report-form');
+const reportWordLabel = document.getElementById('report-word');
+const reportType = document.getElementById('report-type');
+const reportNote = document.getElementById('report-note');
+const reportStatus = document.getElementById('report-status');
+const reportCancel = document.getElementById('report-cancel');
+const reportCardButton = document.getElementById('report-card');
+const wordReportButton = document.getElementById('word-report');
 
 const kategories = [...new Set(MGA_SALITA.map(word => word.kategorya))];
 let profiles = [];
@@ -119,6 +137,9 @@ const prefetchedSpeech = new Set();
 let dictionarySearchId = 0;
 let dictionaryCache = loadDictionaryCache();
 let notificationSyncTimer = null;
+let reports = [];
+let reportWord = null;
+let reportReturnFocus = null;
 
 function loadDictionaryCache() {
   try {
@@ -136,6 +157,27 @@ function saveDictionaryCache() {
       queries.slice(0, queries.length - 100).forEach(query => delete dictionaryCache[query]);
     }
     localStorage.setItem(KEY_DICTIONARY_CACHE, JSON.stringify(dictionaryCache));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function loadReports() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY_REPORTS) || '[]');
+    if (!Array.isArray(saved)) {
+      return [];
+    }
+    return saved.map(item => normalizeReport(item)).filter(Boolean).slice(0, MAX_REPORTS);
+  } catch {
+    return [];
+  }
+}
+
+function saveReports(items) {
+  try {
+    localStorage.setItem(KEY_REPORTS, JSON.stringify(items));
     return true;
   } catch {
     return false;
@@ -1184,6 +1226,225 @@ function renderCollection() {
   });
 }
 
+function renderGrammar() {
+  grammarList.replaceChildren();
+  grammarSources.replaceChildren();
+  MGA_ARALIN.forEach((lesson, index) => {
+    const details = document.createElement('details');
+    details.className = 'grammar-lesson';
+    const summary = document.createElement('summary');
+    summary.textContent = `${index + 1}. ${lesson.titulo}`;
+    const content = document.createElement('div');
+    content.className = 'grammar-content';
+    const summaryText = document.createElement('p');
+    summaryText.className = 'grammar-summary';
+    summaryText.textContent = lesson.buod;
+    content.appendChild(summaryText);
+    lesson.paliwanag.forEach(text => {
+      const paragraph = document.createElement('p');
+      paragraph.className = 'teksto';
+      paragraph.textContent = text;
+      content.appendChild(paragraph);
+    });
+    if (lesson.diyagram.length) {
+      const diagramLabel = document.createElement('p');
+      diagramLabel.className = 'label';
+      diagramLabel.textContent = 'Diyagram';
+      content.appendChild(diagramLabel);
+      const diagram = document.createElement('div');
+      diagram.className = 'grammar-diagram';
+      diagram.setAttribute('aria-label', 'Diyagram ng aralin');
+      lesson.diyagram.forEach((step, stepIndex) => {
+        if (stepIndex > 0) {
+          const arrow = document.createElement('span');
+          arrow.className = 'grammar-arrow';
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = '→';
+          diagram.appendChild(arrow);
+        }
+        const item = document.createElement('div');
+        item.className = 'grammar-step';
+        const word = document.createElement('span');
+        word.className = 'grammar-word';
+        word.textContent = step.teksto;
+        const label = document.createElement('small');
+        label.textContent = step.label;
+        item.appendChild(word);
+        item.appendChild(label);
+        diagram.appendChild(item);
+      });
+      content.appendChild(diagram);
+    }
+    const exampleLabel = document.createElement('p');
+    exampleLabel.className = 'label';
+    exampleLabel.textContent = 'Halimbawa';
+    content.appendChild(exampleLabel);
+    const examples = document.createElement('ul');
+    examples.className = 'grammar-examples';
+    lesson.halimbawa.forEach(example => {
+      const item = document.createElement('li');
+      item.textContent = example;
+      examples.appendChild(item);
+    });
+    content.appendChild(examples);
+    details.appendChild(summary);
+    details.appendChild(content);
+    grammarList.appendChild(details);
+  });
+  MGA_SANGGUNIAN.forEach(source => {
+    const paragraph = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = source.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = source.label;
+    paragraph.appendChild(link);
+    grammarSources.appendChild(paragraph);
+  });
+}
+
+function formatReportDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+  try {
+    return date.toLocaleString('tl-PH', { dateStyle: 'medium', timeStyle: 'short' });
+  } catch {
+    return date.toLocaleString();
+  }
+}
+
+function renderReports() {
+  reportList.replaceChildren();
+  if (!reports.length) {
+    const empty = document.createElement('p');
+    empty.className = 'test-meta';
+    empty.textContent = 'Wala pang ulat.';
+    reportList.appendChild(empty);
+    return;
+  }
+  reports.forEach(report => {
+    const item = document.createElement('article');
+    item.className = 'report-item';
+    const heading = document.createElement('h3');
+    heading.textContent = `${capitalize(report.salita)} — ${reportFieldLabel(report.bahagi)}`;
+    item.appendChild(heading);
+    const meta = document.createElement('p');
+    meta.className = 'test-meta';
+    meta.textContent = `${report.kategorya} · ${formatReportDate(report.createdAt)}`;
+    item.appendChild(meta);
+    if (report.detalye) {
+      const detailLabel = document.createElement('p');
+      detailLabel.className = 'label';
+      detailLabel.textContent = 'Detalye';
+      const detail = document.createElement('p');
+      detail.className = 'teksto';
+      detail.textContent = report.detalye;
+      item.appendChild(detailLabel);
+      item.appendChild(detail);
+    }
+    if (report.bahagi === 'description') {
+      const originalLabel = document.createElement('p');
+      originalLabel.className = 'label';
+      originalLabel.textContent = 'Orihinal na kahulugan';
+      const original = document.createElement('p');
+      original.className = 'teksto';
+      original.textContent = report.kahulugan || 'Wala.';
+      item.appendChild(originalLabel);
+      item.appendChild(original);
+    } else {
+      const originalLabel = document.createElement('p');
+      originalLabel.className = 'label';
+      originalLabel.textContent = 'Orihinal na larawan';
+      item.appendChild(originalLabel);
+      if (report.larawan) {
+        const imageLink = document.createElement('a');
+        imageLink.className = 'dictionary-external';
+        imageLink.href = report.larawan;
+        imageLink.target = '_blank';
+        imageLink.rel = 'noopener noreferrer';
+        imageLink.textContent = 'Buksan ang orihinal na larawan';
+        item.appendChild(imageLink);
+      } else {
+        const missing = document.createElement('p');
+        missing.className = 'teksto';
+        missing.textContent = 'Wala.';
+        item.appendChild(missing);
+      }
+    }
+    const issueLink = document.createElement('a');
+    issueLink.className = 'dictionary-external';
+    issueLink.href = report.issueUrl;
+    issueLink.target = '_blank';
+    issueLink.rel = 'noopener noreferrer';
+    issueLink.textContent = 'Buksan ang pahina ng GitHub';
+    item.appendChild(issueLink);
+    reportList.appendChild(item);
+  });
+}
+
+function openReport(word) {
+  if (!word) {
+    return;
+  }
+  reportWord = word;
+  reportReturnFocus = document.activeElement;
+  reportWordLabel.textContent = `Kard: ${capitalize(word.salita)} · ${word.kategorya}`;
+  reportType.value = 'image';
+  reportNote.value = '';
+  reportStatus.textContent = '';
+  reportStatus.classList.remove('error');
+  reportModal.hidden = false;
+  reportType.focus();
+}
+
+function closeReport() {
+  reportModal.hidden = true;
+  reportWord = null;
+  reportStatus.textContent = '';
+  reportStatus.classList.remove('error');
+  if (reportReturnFocus && typeof reportReturnFocus.focus === 'function') {
+    reportReturnFocus.focus();
+  }
+  reportReturnFocus = null;
+}
+
+function submitReport(event) {
+  event.preventDefault();
+  if (!reportWord) {
+    reportStatus.textContent = 'Piliin muna ang kard.';
+    reportStatus.classList.add('error');
+    return;
+  }
+  const report = createCardReport(
+    reportWord,
+    reportType.value,
+    reportNote.value,
+    generateProfileId(),
+    new Date().toISOString()
+  );
+  if (!report) {
+    reportStatus.textContent = 'Hindi mabasa ang ulat. Subukang muli.';
+    reportStatus.classList.add('error');
+    return;
+  }
+  const updated = [report, ...reports].slice(0, MAX_REPORTS);
+  if (!saveReports(updated)) {
+    reportStatus.textContent = 'Hindi ma-imbak ang ulat sa aparatong ito. Subukang muli.';
+    reportStatus.classList.add('error');
+    return;
+  }
+  reports = updated;
+  renderReports();
+  closeReport();
+  statusElement.textContent = 'Naka-imbak ang ulat sa aparatong ito. Ipadala ang ulat sa GitHub.';
+  const opened = window.open(report.issueUrl, '_blank', 'noopener,noreferrer');
+  if (!opened) {
+    statusElement.textContent = 'Naka-imbak ang ulat. Buksan ang link sa GitHub sa tab na Mga Ulat.';
+  }
+}
+
 function getNotificationFrequency() {
   try {
     const saved = localStorage.getItem(KEY_NOTIFICATION_FREQUENCY);
@@ -1445,6 +1706,8 @@ function switchView(view) {
   const isTest = view === 'test';
   const isProfiles = view === 'profiles';
   const isDictionary = view === 'dictionary';
+  const isGrammar = view === 'grammar';
+  const isReports = view === 'reports';
   const isCollection = view === 'collection';
   const isWord = view === 'word';
   const isNotifications = view === 'notifications';
@@ -1453,6 +1716,8 @@ function switchView(view) {
   testView.hidden = !isTest;
   profileView.hidden = !isProfiles;
   dictionaryView.hidden = !isDictionary;
+  grammarView.hidden = !isGrammar;
+  reportsView.hidden = !isReports;
   collectionView.hidden = !isCollection;
   wordView.hidden = !isWord;
   notificationView.hidden = !isNotifications;
@@ -1460,12 +1725,16 @@ function switchView(view) {
   tabTest.classList.toggle('active', isTest);
   tabProfiles.classList.toggle('active', isProfiles);
   tabDictionary.classList.toggle('active', isDictionary);
+  tabGrammar.classList.toggle('active', isGrammar);
+  tabReports.classList.toggle('active', isReports);
   tabCollection.classList.toggle('active', showCollectionTab);
   tabNotifications.classList.toggle('active', isNotifications);
   tabCards.setAttribute('aria-selected', String(isCards));
   tabTest.setAttribute('aria-selected', String(isTest));
   tabProfiles.setAttribute('aria-selected', String(isProfiles));
   tabDictionary.setAttribute('aria-selected', String(isDictionary));
+  tabGrammar.setAttribute('aria-selected', String(isGrammar));
+  tabReports.setAttribute('aria-selected', String(isReports));
   tabCollection.setAttribute('aria-selected', String(showCollectionTab));
   tabNotifications.setAttribute('aria-selected', String(isNotifications));
   if (isCards) {
@@ -1484,6 +1753,14 @@ function switchView(view) {
       dictionaryResults.replaceChildren();
       dictionaryStatus.textContent = 'Hanapin ang salita.';
     }
+  } else if (isGrammar) {
+    itigilPagsasalita();
+    if (!grammarList.children.length) {
+      renderGrammar();
+    }
+  } else if (isReports) {
+    itigilPagsasalita();
+    renderReports();
   } else if (isCollection) {
     itigilPagsasalita();
     if (preserveCollection) {
@@ -1604,6 +1881,22 @@ tabProfiles.addEventListener('click', () => switchView('profiles'));
 tabDictionary.addEventListener('click', () => switchView('dictionary'));
 tabCollection.addEventListener('click', () => switchView('collection'));
 tabNotifications.addEventListener('click', () => switchView('notifications'));
+tabGrammar.addEventListener('click', () => switchView('grammar'));
+tabReports.addEventListener('click', () => switchView('reports'));
+reportCardButton.addEventListener('click', () => openReport(lista[indeks]));
+wordReportButton.addEventListener('click', () => openReport(collectionWord));
+reportForm.addEventListener('submit', submitReport);
+reportCancel.addEventListener('click', closeReport);
+reportModal.addEventListener('click', event => {
+  if (event.target === reportModal) {
+    closeReport();
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !reportModal.hidden) {
+    closeReport();
+  }
+});
 notificationEnable.addEventListener('click', enableNotifications);
 notificationDisable.addEventListener('click', disableNotifications);
 notificationFrequency.addEventListener('change', changeNotificationFrequency);
@@ -1648,6 +1941,9 @@ if ('serviceWorker' in navigator) {
 buildCategoryOptions(cardCategoryList, false, selectCardCategory);
 buildCategoryOptions(testCategoryList, true, selectTestCategory);
 testCategoryButton.textContent = 'Lahat ng Kategorya';
+reports = loadReports();
+renderGrammar();
+renderReports();
 initializeProfiles();
 loadInitialCard();
 renderNotificationSettings();

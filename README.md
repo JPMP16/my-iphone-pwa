@@ -41,6 +41,12 @@ To regenerate the clips, run `npm run generate:speech`. Set either `SPEECH_API_U
 
 The optional `/api/speech` fallback uses the Filipino neural voice and returns MP3 audio. To configure it in Vercel, set `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, and optionally `AZURE_SPEECH_VOICE`. Without these settings it returns a safe configuration error and the app continues to use bundled audio or the device voice. Do not expose the key in browser code.
 
+## Offline dictionary
+
+The **Diksyunaryo** section bundles 1,029 base entries and mappings for all 1,109 clickable forms in the app, including grammar and definition text. Search works offline before any network request. Results show the Tagalog definition first; **Isalin sa Ingles** toggles the English headword meaning, and **Ipakita ang Kahulugan** returns to the Tagalog definition. Missing Tagalog definitions use synonym or grammar fallback where available and remain blank otherwise. The back button restores the previous section, including its scroll, filters, open lessons, collection state, and current quiz question.
+
+The generated data and its sources are documented in [DICTIONARY_DATA_SOURCES.md](DICTIONARY_DATA_SOURCES.md). Regenerate it with `node scripts/generate-dictionary-data.js /path/tgl_dictionary.json /path/tagalog-words.csv`.
+
 ## Balarila and card reports
 
 The section switcher is a single dropdown instead of a row of tabs. The **Balarila** section contains 50 offline lesson panels covering sentence order, markers, pronouns, questions, negation, aspects, verb focus and affixes, particles, existence, nouns and plurals, adjectives and comparison, requests, connectors, adverbs, demonstratives, clause types, reported speech, nominalization, relative clauses, word formation, pronunciation, numbers and dates, politeness, obligation, ability, and suggestions. Lessons are ordered by level and related topic, labeled **Batayan**, **Katamtaman**, or **Mabigat**, and can be filtered by level. They use original Tagalog explanations, examples, and text diagrams. `grammar.js` also lists the literature used to choose the topics. Words in grammar explanations, examples, and diagrams open dictionary search, as do collection word titles and definitions. The flashcard learned counter and button have been removed; **Koleksyon** now shows quiz-level progress, and both flashcard faces use the word's collection-level border color.

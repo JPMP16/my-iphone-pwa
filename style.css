@@ -582,6 +582,12 @@ button:disabled {
   font-weight: 700;
 }
 
+.dictionary-translate {
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
 .word-view {
   max-width: 26rem;
   margin: 0 auto;

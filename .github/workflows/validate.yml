@@ -31,6 +31,7 @@ jobs:
           node --check app.js
           node --check words.js
           node --check grammar.js
+          node --check dictionary-data.js
           node --check report-utils.js
           node --check sw.js
           node --check audio-manifest.js
@@ -42,6 +43,7 @@ jobs:
           node --check lib/push-utils.js
           node --check lib/speech-utils.js
           node --check scripts/build.js
+          node --check scripts/generate-dictionary-data.js
           node --check scripts/generate-speech.js
       - name: Run tests
         run: npm test
@@ -54,14 +56,16 @@ jobs:
           from pathlib import Path
 
           required = [
-              'index.html', 'style.css', 'app.js', 'words.js', 'grammar.js', 'report-utils.js', 'manifest.json',
+              'index.html', 'style.css', 'app.js', 'words.js', 'grammar.js', 'dictionary-data.js', 'report-utils.js', 'manifest.json',
               'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'audio-manifest.js', 'api/dictionary.js',
               'api/speech.js', 'api/notifications/index.js', 'api/notifications/send.js',
               'lib/push-store.js', 'lib/push-utils.js', 'lib/speech-utils.js', 'package.json', 'package-lock.json',
-              'vercel.json', 'scripts/build.js', 'scripts/generate-speech.js'
+              'vercel.json', 'scripts/build.js', 'scripts/generate-dictionary-data.js', 'scripts/generate-speech.js'
           ]
           for name in required:
               assert Path(name).is_file(), name
+          assert Path('dist/dictionary-data.js').is_file()
+          assert 'dictionary-data.js' in Path('sw.js').read_text(encoding='utf-8')
 
           text = Path('words.js').read_text(encoding='utf-8')
           prefix = 'const MGA_SALITA = '
@@ -96,7 +100,7 @@ jobs:
               assert Path(icon['src']).is_file(), icon['src']
 
           html = Path('index.html').read_text(encoding='utf-8')
-          for label in ['Ipakita ang Kahulugan', 'Susunod', 'Nakaraan', 'Balasahin', 'Pakinggan', 'Pakinggan ang Halimbawa', 'Mga Kard', 'Pagsusulit', 'Suriin', 'I-type ang salita', 'Sagot', 'Piliin ang Kategorya', 'Mga Tao', 'Pangalan', 'Magdagdag ng Tao', 'I-type ang pangalan', 'Diksyunaryo', 'Hanapin ang salita', 'Hanapin', 'Bumalik sa Kard', 'Koleksyon', 'Kulay ng Antas', 'Abiso', 'Salita ng Araw', 'Dalas ng Abiso', 'Buksan ang Abiso', 'Itigil ang Abiso', 'Bumalik sa Koleksyon', 'Balarila', 'Balarila ng Tagalog', 'Mga Ulat', 'Mga Ulat ng Kard', 'Iulat ang Kard', 'Sanggunian', 'Itabi at Buksan ang GitHub', 'Kanselahin', 'Piliin ang Sekyon', 'Antas ng Aralin', 'Lahat ng Antas', 'Batayan', 'Katamtaman', 'Mabigat']:
+          for label in ['Ipakita ang Kahulugan', 'Susunod', 'Nakaraan', 'Balasahin', 'Pakinggan', 'Pakinggan ang Halimbawa', 'Mga Kard', 'Pagsusulit', 'Suriin', 'I-type ang salita', 'Sagot', 'Piliin ang Kategorya', 'Mga Tao', 'Pangalan', 'Magdagdag ng Tao', 'I-type ang pangalan', 'Diksyunaryo', 'Hanapin ang salita', 'Hanapin', 'Bumalik sa Nakaraan', 'Koleksyon', 'Kulay ng Antas', 'Abiso', 'Salita ng Araw', 'Dalas ng Abiso', 'Buksan ang Abiso', 'Itigil ang Abiso', 'Bumalik sa Koleksyon', 'Balarila', 'Balarila ng Tagalog', 'Mga Ulat', 'Mga Ulat ng Kard', 'Iulat ang Kard', 'Sanggunian', 'Itabi at Buksan ang GitHub', 'Kanselahin', 'Piliin ang Sekyon', 'Antas ng Aralin', 'Lahat ng Antas', 'Batayan', 'Katamtaman', 'Mabigat']:
               assert label in html, label
 
           print('PWA validation passed')

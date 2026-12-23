@@ -9,6 +9,7 @@ const files = [
   'app.js',
   'words.js',
   'grammar.js',
+  'dictionary-data.js',
   'report-utils.js',
   'audio-manifest.js',
   'manifest.json',

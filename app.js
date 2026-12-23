@@ -11,6 +11,17 @@ const LEVEL_LABELS = {
   katamtaman: 'Katamtaman',
   mabigat: 'Mabigat'
 };
+const VIEW_LABELS = {
+  cards: 'Mga Kard',
+  test: 'Pagsusulit',
+  profiles: 'Mga Tao',
+  dictionary: 'Diksyunaryo',
+  grammar: 'Balarila',
+  reports: 'Mga Ulat',
+  collection: 'Koleksyon',
+  word: 'Kard ng Salita',
+  notifications: 'Abiso'
+};
 const AUDIO_CACHE_NAME = 'tagalog-kard-audio-v1';
 const INTERVALS = [1, 1, 1, 2, 4, 7, 14, 28];
 const KOLEKSYON_ANTAS = [
@@ -125,6 +136,7 @@ let testCategory = 'Lahat';
 let testWord = null;
 let testAnswered = false;
 let testAdvanceTimer = null;
+let testAdvanceStartedAt = 0;
 let touchStart = null;
 let suppressClick = false;
 let speechId = 0;
@@ -134,6 +146,7 @@ let activeAudioUrl = null;
 const pendingSpeech = new Map();
 const prefetchedSpeech = new Set();
 let dictionarySearchId = 0;
+let dictionaryReturnState = null;
 let dictionaryCache = loadDictionaryCache();
 let notificationSyncTimer = null;
 let reports = [];
@@ -428,6 +441,37 @@ function renderClickableText(element, text) {
   });
 }
 
+function normalizeDictionaryKey(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+function offlineDictionaryEntry(query) {
+  const key = normalizeDictionaryKey(query);
+  if (!key) return null;
+  const entries = typeof MGA_DIKSIYONARYO === 'object' ? MGA_DIKSIYONARYO : {};
+  const forms = typeof MGA_DIKSIYONARYO_FORMS === 'object' ? MGA_DIKSIYONARYO_FORMS : {};
+  const baseKey = forms[key] || key;
+  const entry = entries[baseKey];
+  if (!entry) return null;
+  return { ...entry, salita: query, ugat: baseKey !== key ? entry.salita : '' };
+}
+
+function offlineDictionaryMatches(query) {
+  const exact = offlineDictionaryEntry(query);
+  if (exact) return [exact];
+  const key = normalizeDictionaryKey(query);
+  if (!key) return [];
+  const entries = typeof MGA_DIKSIYONARYO === 'object' ? MGA_DIKSIYONARYO : {};
+  return Object.entries(entries)
+    .filter(([baseKey, entry]) => normalizeDictionaryKey(baseKey).includes(key) || normalizeDictionaryKey(entry.salita).includes(key))
+    .slice(0, 20)
+    .map(([, entry]) => ({ ...entry }));
+}
+
 function openDictionary(word) {
   dictionaryInput.value = word;
   switchView('dictionary');
@@ -439,6 +483,12 @@ async function performDictionarySearch() {
   if (!query) {
     dictionaryResults.replaceChildren();
     dictionaryStatus.textContent = 'I-type ang salita.';
+    return;
+  }
+  const offlineResults = offlineDictionaryMatches(query);
+  if (offlineResults.length) {
+    renderDictionaryResults(offlineResults, query);
+    dictionaryStatus.textContent = `${offlineResults.length} naka-imbak na resulta.`;
     return;
   }
   const exact = MGA_SALITA.filter(word => word.salita.toLowerCase() === query);
@@ -495,22 +545,38 @@ function renderDictionaryResults(results, query) {
     const heading = document.createElement('h3');
     heading.textContent = capitalize(word.salita);
     card.appendChild(heading);
-    const metaParts = [word.kategorya, word.bigkas].filter(Boolean);
+    const metaParts = [word.kategorya, word.bigkas, word.ugat ? `Ugat: ${word.ugat}` : ''].filter(Boolean);
     if (metaParts.length) {
       const meta = document.createElement('p');
       meta.className = 'test-meta';
       meta.textContent = metaParts.join(' · ');
       card.appendChild(meta);
     }
-    if (word.kahulugan) {
+    if (word.kahulugan || word.english) {
       const definitionLabel = document.createElement('p');
       definitionLabel.className = 'label';
-      definitionLabel.textContent = 'Kahulugan';
       const definition = document.createElement('p');
       definition.className = 'teksto';
-      definition.textContent = word.kahulugan;
+      const translateButton = document.createElement('button');
+      translateButton.type = 'button';
+      translateButton.className = 'dictionary-translate';
+      translateButton.hidden = !word.english;
+      let showingEnglish = false;
+      const updateDefinition = () => {
+        definitionLabel.textContent = showingEnglish ? 'Ingles' : 'Kahulugan';
+        definition.textContent = showingEnglish ? word.english : word.kahulugan;
+        translateButton.textContent = showingEnglish ? 'Ipakita ang Kahulugan' : 'Isalin sa Ingles';
+        translateButton.setAttribute('aria-pressed', String(showingEnglish));
+      };
+      translateButton.addEventListener('click', () => {
+        if (!word.english) return;
+        showingEnglish = !showingEnglish;
+        updateDefinition();
+      });
+      updateDefinition();
       card.appendChild(definitionLabel);
       card.appendChild(definition);
+      card.appendChild(translateButton);
     }
     if (word.halimbawa) {
       const exampleLabel = document.createElement('p');
@@ -528,7 +594,7 @@ function renderDictionaryResults(results, query) {
       link.href = word.dictionarySource;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = 'Pinagmulan: Diksiyonaryo.ph';
+      link.textContent = `Pinagmulan: ${word.dictionarySourceLabel || 'Diksiyonaryo.ph'}`;
       card.appendChild(link);
     }
     dictionaryResults.appendChild(card);
@@ -962,6 +1028,7 @@ function clearTestAdvance() {
     clearTimeout(testAdvanceTimer);
     testAdvanceTimer = null;
   }
+  testAdvanceStartedAt = 0;
 }
 
 function renderTest() {
@@ -1027,8 +1094,10 @@ function checkTestAnswer() {
     testFeedback.textContent = result.leveledUp ? `Tama! Antas na: ${result.antas}.` : 'Tama!';
     testNext.hidden = true;
     clearTestAdvance();
+    testAdvanceStartedAt = Date.now();
     testAdvanceTimer = setTimeout(() => {
       testAdvanceTimer = null;
+      testAdvanceStartedAt = 0;
       pickTestWord();
     }, 800);
   } else {
@@ -1701,9 +1770,58 @@ function loadInitialCard() {
   loadCategory(Math.floor(Math.random() * kategories.length), false, false, true);
 }
 
-function switchView(view) {
-  clearTestAdvance();
+function captureDictionaryReturn(view) {
+  const scrollPosition = window.scrollY || document.documentElement.scrollTop || 0;
+  const testAdvanceRemaining = testAdvanceTimer !== null
+    ? Math.max(0, 800 - (Date.now() - testAdvanceStartedAt))
+    : null;
+  dictionaryReturnState = {
+    view,
+    scrollPosition,
+    testAdvanceRemaining,
+    returnFocus: document.activeElement?.classList?.contains('word-link') ? document.activeElement : null
+  };
+  dictionaryBack.textContent = `Bumalik sa ${VIEW_LABELS[view] || 'Nakaraan'}`;
+}
+
+function restoreDictionaryReturn() {
+  const state = dictionaryReturnState;
+  if (!state) {
+    switchView('cards');
+    return;
+  }
+  dictionaryReturnState = null;
+  switchView(state.view, true);
+  if (state.view === 'test' && state.testAdvanceRemaining !== null) {
+    testAdvanceStartedAt = Date.now();
+    testAdvanceTimer = setTimeout(() => {
+      testAdvanceTimer = null;
+      testAdvanceStartedAt = 0;
+      pickTestWord();
+    }, state.testAdvanceRemaining);
+  }
+  const restore = () => {
+    window.scrollTo(0, state.scrollPosition);
+    if (state.returnFocus && typeof state.returnFocus.focus === 'function') {
+      state.returnFocus.focus();
+    }
+  };
+  if (typeof window.requestAnimationFrame === 'function') {
+    window.requestAnimationFrame(restore);
+  } else {
+    restore();
+  }
+}
+
+function switchView(view, restoreState = false) {
   const previousView = currentView;
+  if (view === 'dictionary' && previousView !== 'dictionary' && !restoreState) {
+    captureDictionaryReturn(previousView);
+  }
+  if (previousView === 'dictionary' && view !== 'dictionary' && !restoreState) {
+    dictionaryReturnState = null;
+  }
+  clearTestAdvance();
   const preserveCollection = view === 'collection' && previousView === 'word' && collectionList.children.length > 0;
   currentView = view;
   const isCards = view === 'cards';
@@ -1725,6 +1843,9 @@ function switchView(view) {
   collectionView.hidden = !isCollection;
   wordView.hidden = !isWord;
   notificationView.hidden = !isNotifications;
+  if (restoreState) {
+    return;
+  }
   if (isCards) {
     render();
   } else if (isTest) {
@@ -1897,7 +2018,7 @@ profileNameInput.addEventListener('keydown', event => {
   }
 });
 dictionarySearch.addEventListener('click', performDictionarySearch);
-dictionaryBack.addEventListener('click', () => switchView('cards'));
+dictionaryBack.addEventListener('click', restoreDictionaryReturn);
 wordBack.addEventListener('click', () => switchView('collection'));
 dictionaryInput.addEventListener('keydown', event => {
   if (event.key === 'Enter') {
